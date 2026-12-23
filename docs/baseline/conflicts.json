@@ -1,0 +1,32 @@
+[
+  {
+    "conflict_key": "c73a48b6ba1adb1c4c50553395c7564f09603c0b9d0082004bdf380b013a4f17",
+    "model": "FHIR",
+    "record_ids": [
+      "4b6ae265322d3aebfcd59293",
+      "ff80510ab6a84e51717e52bc"
+    ],
+    "status": "pending",
+    "identity": "[\"FHIR\",\"Observation\",\"synthetic_fixture\",[\"obs3\"]]"
+  },
+  {
+    "conflict_key": "d106f1d04393e747f560709a196f689cc970729ce4255e0d39ebbe96e44599e9",
+    "model": "OMOP",
+    "record_ids": [
+      "7f0459ccac792dc29922a20a",
+      "caa2cb1030089b75b63d3c4e"
+    ],
+    "status": "pending",
+    "identity": "[\"OMOP\",\"MEASUREMENT\",\"synthetic_fixture\",[\"3\"]]"
+  },
+  {
+    "conflict_key": "d077c63ffda4e41c3c0146a026336215a3785756417b9ad690f6add93c13fc7c",
+    "model": "SDTM",
+    "record_ids": [
+      "1ab66b81ac29aa54ad254235",
+      "77fcb8829d74cf203ff2ca78"
+    ],
+    "status": "pending",
+    "identity": "[\"SDTM\",\"LB\",\"synthetic_fixture\",[\"SYN-001\",\"SYN-002\",\"1\"]]"
+  }
+]

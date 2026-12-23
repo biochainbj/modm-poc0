@@ -1,0 +1,28 @@
+[
+  {
+    "resourceType": "Observation",
+    "id": "obs7",
+    "meta": {
+      "versionId": "1"
+    },
+    "status": "final",
+    "code": {
+      "coding": [
+        {
+          "system": "urn:synthetic:local",
+          "code": "GLUC"
+        }
+      ]
+    },
+    "subject": {
+      "reference": "Patient/syn-5"
+    },
+    "effectiveDateTime": "2026-01-03",
+    "valueQuantity": {
+      "value": 95,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+    }
+  }
+]

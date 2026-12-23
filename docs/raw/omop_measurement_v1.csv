@@ -1,0 +1,7 @@
+measurement_id,person_id,measurement_concept_id,measurement_date,measurement_type_concept_id,value_as_number,unit_concept_id,unit_source_value,measurement_source_value
+1,1,0,2026-01-01,0,90,0,mg/dL,SYN-GLUC
+2,1,0,2026-01-02,0,95,0,mg/dl,SYN-GLUC
+3,2,0,2026-01-01,0,92,0,mg/dL,SYN-GLUC
+4,3,0,2026-01-01,0,80,0,,SYN-GLUC
+5,999,0,2026-01-01,0,90,0,mg/dL,SYN-GLUC
+6,5,0,2026-01-03,0,94,0,mg/dL,SYN-GLUC

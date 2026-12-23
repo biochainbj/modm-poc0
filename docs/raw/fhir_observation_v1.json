@@ -1,0 +1,158 @@
+[
+  {
+    "resourceType": "Observation",
+    "id": "obs1",
+    "meta": {
+      "versionId": "1"
+    },
+    "status": "final",
+    "code": {
+      "coding": [
+        {
+          "system": "urn:synthetic:local",
+          "code": "GLUC"
+        }
+      ]
+    },
+    "subject": {
+      "reference": "Patient/syn-1"
+    },
+    "effectiveDateTime": "2026-01-01",
+    "valueQuantity": {
+      "value": 90,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+    }
+  },
+  {
+    "resourceType": "Observation",
+    "id": "obs2",
+    "meta": {
+      "versionId": "1"
+    },
+    "status": "final",
+    "code": {
+      "coding": [
+        {
+          "system": "urn:synthetic:local",
+          "code": "GLUC"
+        }
+      ]
+    },
+    "subject": {
+      "reference": "Patient/syn-1"
+    },
+    "effectiveDateTime": "2026-01-02",
+    "valueQuantity": {
+      "value": 95,
+      "unit": "mg/dl",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dl"
+    }
+  },
+  {
+    "resourceType": "Observation",
+    "id": "obs3",
+    "meta": {
+      "versionId": "1"
+    },
+    "status": "final",
+    "code": {
+      "coding": [
+        {
+          "system": "urn:synthetic:local",
+          "code": "GLUC"
+        }
+      ]
+    },
+    "subject": {
+      "reference": "Patient/syn-2"
+    },
+    "effectiveDateTime": "2026-01-01",
+    "valueQuantity": {
+      "value": 92,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+    }
+  },
+  {
+    "resourceType": "Observation",
+    "id": "obs4",
+    "meta": {
+      "versionId": "1"
+    },
+    "status": "final",
+    "code": {
+      "coding": [
+        {
+          "system": "urn:synthetic:local",
+          "code": "GLUC"
+        }
+      ]
+    },
+    "subject": {
+      "reference": "Patient/syn-3"
+    },
+    "effectiveDateTime": "2026-01-01",
+    "valueQuantity": {
+      "value": 80,
+      "unit": "",
+      "system": "http://unitsofmeasure.org",
+      "code": ""
+    }
+  },
+  {
+    "resourceType": "Observation",
+    "id": "obs5",
+    "meta": {
+      "versionId": "1"
+    },
+    "status": "final",
+    "code": {
+      "coding": [
+        {
+          "system": "urn:synthetic:local",
+          "code": "GLUC"
+        }
+      ]
+    },
+    "subject": {
+      "reference": "Patient/unknown"
+    },
+    "effectiveDateTime": "2026-01-01",
+    "valueQuantity": {
+      "value": 90,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+    }
+  },
+  {
+    "resourceType": "Observation",
+    "id": "obs6",
+    "meta": {
+      "versionId": "1"
+    },
+    "status": "preliminary",
+    "code": {
+      "coding": [
+        {
+          "system": "urn:synthetic:local",
+          "code": "GLUC"
+        }
+      ]
+    },
+    "subject": {
+      "reference": "Patient/syn-5"
+    },
+    "effectiveDateTime": "2026-01-02",
+    "valueQuantity": {
+      "value": 94,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+    }
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "resourceType": "Patient",
+    "id": "syn-1"
+  },
+  {
+    "resourceType": "Patient",
+    "id": "syn-2"
+  },
+  {
+    "resourceType": "Patient",
+    "id": "syn-3"
+  },
+  {
+    "resourceType": "Patient",
+    "id": "syn-4"
+  },
+  {
+    "resourceType": "Patient",
+    "id": "syn-5"
+  }
+]

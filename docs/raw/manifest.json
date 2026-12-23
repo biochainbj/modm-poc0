@@ -1,0 +1,183 @@
+[
+  {
+    "model": "SDTM",
+    "domain": "DM",
+    "file": "sdtm_dm.csv",
+    "origin": "synthetic_fixture",
+    "version": "1",
+    "scope": "demo_only",
+    "confidence": 1.0,
+    "sha256": "5eb01a3d349b97237fd5bd0299f4c940db0046f1e3410c2aa6824c83b7517a6d"
+  },
+  {
+    "model": "SDTM",
+    "domain": "LB",
+    "file": "sdtm_lb_v1.csv",
+    "origin": "synthetic_fixture",
+    "version": "1",
+    "scope": "demo_only",
+    "confidence": 1.0,
+    "sha256": "1f9fae0966811c041c7866aef4f901cb913e24ee550e890a02f323b7e16f916d"
+  },
+  {
+    "model": "SDTM",
+    "domain": "LB",
+    "file": "sdtm_lb_v2.csv",
+    "origin": "synthetic_fixture",
+    "version": "2",
+    "scope": "demo_only",
+    "confidence": 1.0,
+    "sha256": "80ac0568cb3b68db1c99ea2b120d9a651ea8c394b5355f00ec887a82217cd4c8"
+  },
+  {
+    "model": "SDTM",
+    "domain": "LB",
+    "file": "sdtm_lb_low_conf.csv",
+    "origin": "synthetic_fixture",
+    "version": "1",
+    "scope": "demo_only",
+    "confidence": 0.55,
+    "sha256": "d0c4203b0b326bc254427b613ff1413ac266d1d1c3718163746c254afdc483fe"
+  },
+  {
+    "model": "SDTM",
+    "domain": "AE",
+    "file": "sdtm_ae.csv",
+    "origin": "synthetic_fixture",
+    "version": "1",
+    "scope": "demo_only",
+    "confidence": 1.0,
+    "sha256": "f5a57a2ac20d0f6419f8ee351b838cc28f19f953ec014412234516032945f287"
+  },
+  {
+    "model": "SDTM",
+    "domain": "VS",
+    "file": "sdtm_vs.csv",
+    "origin": "synthetic_fixture",
+    "version": "1",
+    "scope": "demo_only",
+    "confidence": 1.0,
+    "sha256": "7cd186ac008a1ba19a8e3efddb5765d74726188e91d920d6c5d06e86f26885fb"
+  },
+  {
+    "model": "ADaM",
+    "domain": "ADSL",
+    "file": "adam_adsl.csv",
+    "origin": "synthetic_fixture",
+    "version": "1",
+    "scope": "demo_only",
+    "confidence": 1.0,
+    "sha256": "2bc0b61250977e59c0c7000113772015c317b3dd76a35c05f7aae6ab6cfb6697"
+  },
+  {
+    "model": "ADaM",
+    "domain": "ADLB",
+    "file": "adam_adlb_v1.csv",
+    "origin": "synthetic_fixture",
+    "version": "1",
+    "scope": "demo_only",
+    "confidence": 1.0,
+    "sha256": "99aec3f033239cd259e06fc48ab93fab6fb7fb7ea968cbd8ef7aa1bda8f5ff6a"
+  },
+  {
+    "model": "ADaM",
+    "domain": "ADLB",
+    "file": "adam_adlb_low_conf.csv",
+    "origin": "synthetic_fixture",
+    "version": "1",
+    "scope": "demo_only",
+    "confidence": 0.6,
+    "sha256": "2728e28c338d086ccdc5f933a6d290ea5f98c6b20006ce299045d906c78d454a"
+  },
+  {
+    "model": "OMOP",
+    "domain": "PERSON",
+    "file": "omop_person.csv",
+    "origin": "synthetic_fixture",
+    "version": "1",
+    "scope": "demo_only",
+    "confidence": 1.0,
+    "sha256": "4a23a285be4f880921b389a7893b6713a4dac35c4f53be743cc47c1d063fa82d"
+  },
+  {
+    "model": "OMOP",
+    "domain": "MEASUREMENT",
+    "file": "omop_measurement_v1.csv",
+    "origin": "synthetic_fixture",
+    "version": "1",
+    "scope": "demo_only",
+    "confidence": 1.0,
+    "sha256": "e4b5b1431a63d9962be52e2fa8ced347c413415765d90ea5489783c21cb15ed7"
+  },
+  {
+    "model": "OMOP",
+    "domain": "MEASUREMENT",
+    "file": "omop_measurement_v2.csv",
+    "origin": "synthetic_fixture",
+    "version": "2",
+    "scope": "demo_only",
+    "confidence": 1.0,
+    "sha256": "eb1d4b7ab4315a58ad3e15fd9ccfab7273f82d1c6eb0fd916f32a153168ae831"
+  },
+  {
+    "model": "OMOP",
+    "domain": "MEASUREMENT",
+    "file": "omop_measurement_low_conf.csv",
+    "origin": "synthetic_fixture",
+    "version": "1",
+    "scope": "demo_only",
+    "confidence": 0.5,
+    "sha256": "f847469bbe1be31e040407815a65ad12df1935e2fcc74f710df4469ec56c08f6"
+  },
+  {
+    "model": "FHIR",
+    "domain": "Patient",
+    "file": "fhir_patient.json",
+    "origin": "synthetic_fixture",
+    "version": "1",
+    "scope": "demo_only",
+    "confidence": 1.0,
+    "sha256": "806f4e9656a2059da69607bf54168d7907ccaa0c8791dbac1d97afd94a406fca"
+  },
+  {
+    "model": "FHIR",
+    "domain": "Observation",
+    "file": "fhir_observation_v1.json",
+    "origin": "synthetic_fixture",
+    "version": "1",
+    "scope": "demo_only",
+    "confidence": 1.0,
+    "sha256": "ab98f214ddad1e276533079d35976796845df46cbf663948b552ade884fb71ad"
+  },
+  {
+    "model": "FHIR",
+    "domain": "Observation",
+    "file": "fhir_observation_v2.json",
+    "origin": "synthetic_fixture",
+    "version": "2",
+    "scope": "demo_only",
+    "confidence": 1.0,
+    "sha256": "ee20cceb6a95db3a7888761e7f061d6ca819875a03aa25047d536cb6e51f361a"
+  },
+  {
+    "model": "FHIR",
+    "domain": "Observation",
+    "file": "fhir_observation_low_conf.json",
+    "origin": "synthetic_fixture",
+    "version": "1",
+    "scope": "demo_only",
+    "confidence": 0.5,
+    "sha256": "c30c6262559db8bf6447a7233c311df2e530ba85edb11fd484ab8ba4a85b6fe6"
+  },
+  {
+    "model": "FHIR",
+    "domain": "Observation",
+    "file": "hl7_r4_observation_example.json",
+    "origin": "HL7_public_example",
+    "version": "R4",
+    "scope": "reference_only",
+    "confidence": 1.0,
+    "sha256": "95b2b641707cd473902670a65c20008282c09b7e71731d1010a3db6ce24fce7f",
+    "source_url": "https://hl7.org/fhir/R4/observation-example.json"
+  }
+]
