@@ -1,0 +1,206 @@
+{
+  "SDTM": {
+    "source_url": "https://evs.nci.nih.gov/ftp1/CDISC/SDTM/",
+    "source_file": "SDTM Terminology.txt",
+    "sha256": "9e8117a90e28e5aade3ac2d52fe1b60adfcccc92a8894891f04ad05c7cf1f88d",
+    "terminology": {
+      "GLUC": "C105585",
+      "GLUCPE": "C163446",
+      "GLUCWBE": "C176296"
+    },
+    "authored_candidate_mapping_cases": [
+      {
+        "raw": "血糖 / GLU",
+        "context": "血清；普通生化测量",
+        "candidate": "GLUC",
+        "nci_code": "C105585",
+        "disposition": "候选映射，待业务规则确认",
+        "preserve": "保留 LBSPEC、检测方法、时间及原始名称",
+        "origin": "合成场景：明确通用葡萄糖测量"
+      },
+      {
+        "raw": "CGM estimated glucose",
+        "context": "组织液；算法给出血浆等效值",
+        "candidate": "GLUCPE",
+        "nci_code": "C163446",
+        "disposition": "候选映射，待业务规则确认",
+        "preserve": "保留设备、算法、时间、标本",
+        "origin": "基于 CDISC 公开 CGM 实例设计的测试"
+      },
+      {
+        "raw": "Whole blood equivalent glucose",
+        "context": "明确全血等效结果",
+        "candidate": "GLUCWBE",
+        "nci_code": "C176296",
+        "disposition": "候选映射，待业务规则确认",
+        "preserve": "保留等效口径，不与血浆等效值自动合并",
+        "origin": "合成场景：明确全血等效量"
+      },
+      {
+        "raw": "血糖",
+        "context": "标本、检测方法、口径未提供",
+        "candidate": null,
+        "nci_code": null,
+        "disposition": "待专家复核",
+        "preserve": "不自行推断；请求原报告、设备或方法",
+        "origin": "合成场景：术语歧义"
+      }
+    ],
+    "official_cgm_reference": "https://www.cdisc.org/kb/examples/adam-bds-average-glucose-measurements-113590324",
+    "notes": "术语来自实际下载 NCI 表；映射场景由项目构造，非正式自动术语模型或 CDISC 数据集转换。"
+  },
+  "ADaM": {
+    "source_url": "https://www.cdisc.org/kb/examples/adam-bds-average-glucose-measurements-113590324",
+    "printed_example_arithmetic_checks": [
+      {
+        "parameter": "AVGGL24H",
+        "AVAL": "107.7",
+        "BASE": "113.7",
+        "published_CHG": "-6.2",
+        "recomputed_CHG": "-6.0",
+        "difference": "0.2",
+        "status": "显示值不一致：待核查"
+      },
+      {
+        "parameter": "AVGGL4H",
+        "AVAL": "107.8",
+        "BASE": "112.5",
+        "published_CHG": "-4.7",
+        "recomputed_CHG": "-4.7",
+        "difference": "0.0",
+        "status": "显示值一致"
+      },
+      {
+        "parameter": "AVGGL2W",
+        "AVAL": "101.6",
+        "BASE": "104.0",
+        "published_CHG": "-2.4",
+        "recomputed_CHG": "-2.4",
+        "difference": "0.0",
+        "status": "显示值一致"
+      }
+    ],
+    "source_scope": "CDISC网页公开示例中的3个事实数字组合，仅核对显示值；没有完整CGM输入、分析程序或更高精度数据；不判定源数据错误。"
+  },
+  "OMOP": {
+    "source_url": "https://github.com/OHDSI/EunomiaDatasets/tree/main/datasets/Synthea27Nj",
+    "file": "Synthea27Nj_5.4.zip",
+    "sha256": "cdd3971be325e17b0e872bf4560711ab4c346917ecb079e2faf32badb55cb693",
+    "cdm_version": "5.4",
+    "vocabulary_version": "v5.0 09-APR-22* (shard)",
+    "counts": {
+      "persons": 28,
+      "measurements": 10040,
+      "visit_records": 1791,
+      "measurement_concept_link": 10040,
+      "standard_measurement_concept": 10040,
+      "person_link": 10040,
+      "visit_link": 10040,
+      "unit_zero": 1637,
+      "unit_zero_with_source": 736,
+      "unit_zero_no_source": 901
+    },
+    "selected_measurement_field_extracts": [
+      {
+        "measurement_id": "1",
+        "person_id": "1",
+        "measurement_date": "2013-05-17",
+        "measurement_source_value": "29463-7",
+        "measurement_concept_id": "3025315",
+        "value_as_number": "48.1",
+        "unit_source_value": "kg",
+        "unit_concept_id": "9529",
+        "visit_occurrence_id": "38"
+      },
+      {
+        "measurement_id": "1229",
+        "person_id": "7",
+        "measurement_date": "2018-04-13",
+        "measurement_source_value": "1920-8",
+        "measurement_concept_id": "3013721",
+        "value_as_number": "26.4",
+        "unit_source_value": "U/L",
+        "unit_concept_id": "0",
+        "visit_occurrence_id": "203"
+      },
+      {
+        "measurement_id": "2",
+        "person_id": "1",
+        "measurement_date": "2015-05-29",
+        "measurement_source_value": "72514-3",
+        "measurement_concept_id": "43055141",
+        "value_as_number": "1.0",
+        "unit_source_value": "{score}",
+        "unit_concept_id": "0",
+        "visit_occurrence_id": "31"
+      },
+      {
+        "measurement_id": "62",
+        "person_id": "1",
+        "measurement_date": "2005-05-07",
+        "measurement_source_value": "117015009",
+        "measurement_concept_id": "4024958",
+        "value_as_number": "",
+        "unit_source_value": "",
+        "unit_concept_id": "0",
+        "visit_occurrence_id": "16"
+      }
+    ],
+    "unit_zero_source_categories": {
+      "{score}": 471,
+      "n/a": 7,
+      "（空）": 901,
+      "kU/L": 75,
+      "U/L": 156,
+      "{T-score}": 3,
+      "{nominal}": 24
+    },
+    "notes": "OHDSI 自带的 Synthea 公开合成人群，不是实际患者。只在本地检查归档，不转载整包或标准词表。0 不等于错误。"
+  },
+  "FHIR": {
+    "source_url": "https://hl7.org/fhir/R4/observation-example-bloodpressure.json.html",
+    "file": "observation-example-bloodpressure.json",
+    "sha256": "458ed58f88940fd4479bc7e9a2b8340f7353549ae40ac8c9146eef77b500e06c",
+    "panel_code": "85354-9",
+    "subject_ref": "Patient/example",
+    "performer_ref": "Practitioner/example",
+    "body_site_code": "368209003",
+    "components": [
+      {
+        "parent_resource": "blood-pressure",
+        "subject_ref": "Patient/example",
+        "effective": "2012-09-17",
+        "status": "final",
+        "loinc": "8480-6",
+        "value": 107,
+        "unit": "mmHg",
+        "unit_code": "mm[Hg]",
+        "unit_system": "http://unitsofmeasure.org",
+        "coding_systems": [
+          "http://loinc.org",
+          "http://snomed.info/sct",
+          "http://acme.org/devices/clinical-codes"
+        ],
+        "interpretation_code": "N",
+        "source_path": "Observation.component[0]"
+      },
+      {
+        "parent_resource": "blood-pressure",
+        "subject_ref": "Patient/example",
+        "effective": "2012-09-17",
+        "status": "final",
+        "loinc": "8462-4",
+        "value": 60,
+        "unit": "mmHg",
+        "unit_code": "mm[Hg]",
+        "unit_system": "http://unitsofmeasure.org",
+        "coding_systems": [
+          "http://loinc.org"
+        ],
+        "interpretation_code": "L",
+        "source_path": "Observation.component[1]"
+      }
+    ],
+    "notes": "官方说明性示例，提取组件并保留父资源与编码系统，未加载独立 Patient/Practitioner 资源；仅参考，不释放训练。"
+  }
+}

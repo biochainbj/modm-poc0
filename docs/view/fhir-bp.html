@@ -1,0 +1,46 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HL7® FHIR® R4 官方血压示例｜组件检查</title><link rel="stylesheet" href="../style.css"></head><body><header><nav><strong>MODM / POC0</strong><a href="../">总览</a><a href="../sdtm/">SDTM</a><a href="../adam/">ADaM</a><a href="../omop/">OMOP</a><a href="../fhir/">FHIR</a></nav></header><main><p><a href="../">返回总览</a></p><div class="eyebrow">SOURCE / 在线数据检视</div><h1>HL7® FHIR® R4 官方血压示例｜组件检查</h1><div class="notice">实际下载的 HL7 官方信息性示例。这里只呈现提取的最小字段与检查结果，完整 JSON 在官方页面在线浏览；不开展患者识别或正式临床判断。</div><div class="tablewrap"><table class=""><thead><tr><th>父资源</th><th>对象引用</th><th>日期</th><th>组件 LOINC</th><th>值</th><th>UCUM</th><th>来源路径</th></tr></thead><tbody><tr><td>blood-pressure</td><td>Patient/example</td><td>2012-09-17</td><td>8480-6</td><td>107</td><td>mm[Hg]</td><td>Observation.component[0]</td></tr><tr><td>blood-pressure</td><td>Patient/example</td><td>2012-09-17</td><td>8462-4</td><td>60</td><td>mm[Hg]</td><td>Observation.component[1]</td></tr></tbody></table></div><p>逐个提取 Observation.component 中 LOINC 编码及 valueQuantity，保留原始数组位置、父资源、状态、subject 和 effectiveDateTime；仅验证两个组件存在及值/代码可提取，不是完整 Profile 或临床验证。</p><pre class="codeblock">{
+  &quot;source_url&quot;: &quot;https://hl7.org/fhir/R4/observation-example-bloodpressure.json.html&quot;,
+  &quot;file&quot;: &quot;observation-example-bloodpressure.json&quot;,
+  &quot;sha256&quot;: &quot;458ed58f88940fd4479bc7e9a2b8340f7353549ae40ac8c9146eef77b500e06c&quot;,
+  &quot;panel_code&quot;: &quot;85354-9&quot;,
+  &quot;subject_ref&quot;: &quot;Patient/example&quot;,
+  &quot;performer_ref&quot;: &quot;Practitioner/example&quot;,
+  &quot;body_site_code&quot;: &quot;368209003&quot;,
+  &quot;components&quot;: [
+    {
+      &quot;parent_resource&quot;: &quot;blood-pressure&quot;,
+      &quot;subject_ref&quot;: &quot;Patient/example&quot;,
+      &quot;effective&quot;: &quot;2012-09-17&quot;,
+      &quot;status&quot;: &quot;final&quot;,
+      &quot;loinc&quot;: &quot;8480-6&quot;,
+      &quot;value&quot;: 107,
+      &quot;unit&quot;: &quot;mmHg&quot;,
+      &quot;unit_code&quot;: &quot;mm[Hg]&quot;,
+      &quot;unit_system&quot;: &quot;http://unitsofmeasure.org&quot;,
+      &quot;coding_systems&quot;: [
+        &quot;http://loinc.org&quot;,
+        &quot;http://snomed.info/sct&quot;,
+        &quot;http://acme.org/devices/clinical-codes&quot;
+      ],
+      &quot;interpretation_code&quot;: &quot;N&quot;,
+      &quot;source_path&quot;: &quot;Observation.component[0]&quot;
+    },
+    {
+      &quot;parent_resource&quot;: &quot;blood-pressure&quot;,
+      &quot;subject_ref&quot;: &quot;Patient/example&quot;,
+      &quot;effective&quot;: &quot;2012-09-17&quot;,
+      &quot;status&quot;: &quot;final&quot;,
+      &quot;loinc&quot;: &quot;8462-4&quot;,
+      &quot;value&quot;: 60,
+      &quot;unit&quot;: &quot;mmHg&quot;,
+      &quot;unit_code&quot;: &quot;mm[Hg]&quot;,
+      &quot;unit_system&quot;: &quot;http://unitsofmeasure.org&quot;,
+      &quot;coding_systems&quot;: [
+        &quot;http://loinc.org&quot;
+      ],
+      &quot;interpretation_code&quot;: &quot;L&quot;,
+      &quot;source_path&quot;: &quot;Observation.component[1]&quot;
+    }
+  ],
+  &quot;notes&quot;: &quot;官方说明性示例，提取组件并保留父资源与编码系统，未加载独立 Patient/Practitioner 资源；仅参考，不释放训练。&quot;
+}</pre><p><a href="https://hl7.org/fhir/R4/observation-example-bloodpressure.json.html" target="_blank" rel="noopener">HL7 官方完整 JSON 在线展示 ↗</a> · <a href="https://hl7.org/fhir/R4/license.html" target="_blank" rel="noopener">许可及第三方词表说明 ↗</a></p><footer>MODM POC0 v0.3 · 公开样例与治理试验展示。未进行全面标准合规验证、临床判定或训练授权。HL7®、FHIR® 为 Health Level Seven International 注册商标，不代表其背书。</footer></main></body></html>

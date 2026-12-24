@@ -1,0 +1,57 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>hl7_r4_observation_example.json</title><link rel="stylesheet" href="../style.css"></head><body><header><nav><strong>MODM / POC0</strong><a href="../">总览</a><a href="../sdtm/">SDTM</a><a href="../adam/">ADaM</a><a href="../omop/">OMOP</a><a href="../fhir/">FHIR</a></nav></header><main><p><a href="../">返回总览</a></p><div class="eyebrow">SOURCE / 在线数据检视</div><h1>hl7_r4_observation_example.json</h1><div class="notice">HL7 官方说明性原始 JSON（并非真实患者数据）。<a href="https://hl7.org/fhir/R4/observation-example.json.html">官方在线页面</a>。<br>SHA-256: <code>95b2b641707cd473902670a65c20008282c09b7e71731d1010a3db6ce24fce7f</code></div><pre class="codeblock highlight" id="r1">{
+  &quot;resourceType&quot;: &quot;Observation&quot;,
+  &quot;id&quot;: &quot;example&quot;,
+  &quot;text&quot;: {
+    &quot;status&quot;: &quot;generated&quot;,
+    &quot;div&quot;: &quot;&lt;div xmlns=\&quot;http://www.w3.org/1999/xhtml\&quot;&gt;&lt;p&gt;&lt;b&gt;Generated Narrative with Details&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;id&lt;/b&gt;: example&lt;/p&gt;&lt;p&gt;&lt;b&gt;status&lt;/b&gt;: final&lt;/p&gt;&lt;p&gt;&lt;b&gt;category&lt;/b&gt;: Vital Signs &lt;span&gt;(Details : {http://terminology.hl7.org/CodeSystem/observation-category code &#x27;vital-signs&#x27; = &#x27;Vital Signs&#x27;, given as &#x27;Vital Signs&#x27;})&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;code&lt;/b&gt;: Body Weight &lt;span&gt;(Details : {LOINC code &#x27;29463-7&#x27; = &#x27;Body weight&#x27;, given as &#x27;Body Weight&#x27;}; {LOINC code &#x27;3141-9&#x27; = &#x27;Body weight Measured&#x27;, given as &#x27;Body weight Measured&#x27;}; {SNOMED CT code &#x27;27113001&#x27; = &#x27;Body weight&#x27;, given as &#x27;Body weight&#x27;}; {http://acme.org/devices/clinical-codes code &#x27;body-weight&#x27; = &#x27;body-weight&#x27;, given as &#x27;Body Weight&#x27;})&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;subject&lt;/b&gt;: &lt;a&gt;Patient/example&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;encounter&lt;/b&gt;: &lt;a&gt;Encounter/example&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;effective&lt;/b&gt;: 28/03/2016&lt;/p&gt;&lt;p&gt;&lt;b&gt;value&lt;/b&gt;: 185 lbs&lt;span&gt; (Details: UCUM code [lb_av] = &#x27;lb_av&#x27;)&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&quot;
+  },
+  &quot;status&quot;: &quot;final&quot;,
+  &quot;category&quot;: [
+    {
+      &quot;coding&quot;: [
+        {
+          &quot;system&quot;: &quot;http://terminology.hl7.org/CodeSystem/observation-category&quot;,
+          &quot;code&quot;: &quot;vital-signs&quot;,
+          &quot;display&quot;: &quot;Vital Signs&quot;
+        }
+      ]
+    }
+  ],
+  &quot;code&quot;: {
+    &quot;coding&quot;: [
+      {
+        &quot;system&quot;: &quot;http://loinc.org&quot;,
+        &quot;code&quot;: &quot;29463-7&quot;,
+        &quot;display&quot;: &quot;Body Weight&quot;
+      },
+      {
+        &quot;system&quot;: &quot;http://loinc.org&quot;,
+        &quot;code&quot;: &quot;3141-9&quot;,
+        &quot;display&quot;: &quot;Body weight Measured&quot;
+      },
+      {
+        &quot;system&quot;: &quot;http://snomed.info/sct&quot;,
+        &quot;code&quot;: &quot;27113001&quot;,
+        &quot;display&quot;: &quot;Body weight&quot;
+      },
+      {
+        &quot;system&quot;: &quot;http://acme.org/devices/clinical-codes&quot;,
+        &quot;code&quot;: &quot;body-weight&quot;,
+        &quot;display&quot;: &quot;Body Weight&quot;
+      }
+    ]
+  },
+  &quot;subject&quot;: {
+    &quot;reference&quot;: &quot;Patient/example&quot;
+  },
+  &quot;encounter&quot;: {
+    &quot;reference&quot;: &quot;Encounter/example&quot;
+  },
+  &quot;effectiveDateTime&quot;: &quot;2016-03-28&quot;,
+  &quot;valueQuantity&quot;: {
+    &quot;value&quot;: 185,
+    &quot;unit&quot;: &quot;lbs&quot;,
+    &quot;system&quot;: &quot;http://unitsofmeasure.org&quot;,
+    &quot;code&quot;: &quot;[lb_av]&quot;
+  }
+}</pre><script>if(location.hash){const q=document.getElementById(location.hash.slice(1));if(q&&q.tagName==="DETAILS")q.open=true;}</script><p><a href="../raw/hl7_r4_observation_example.json" download>另行下载原文件</a></p><footer>MODM POC0 v0.3 · 公开样例与治理试验展示。未进行全面标准合规验证、临床判定或训练授权。HL7®、FHIR® 为 Health Level Seven International 注册商标，不代表其背书。</footer></main></body></html>

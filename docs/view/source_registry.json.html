@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>source_registry.json</title><link rel="stylesheet" href="../style.css"></head><body><header><nav><strong>MODM / POC0</strong><a href="../">总览</a><a href="../sdtm/">SDTM</a><a href="../adam/">ADaM</a><a href="../omop/">OMOP</a><a href="../fhir/">FHIR</a></nav></header><main><p><a href="../">返回总览</a></p><div class="eyebrow">SOURCE / 在线数据检视</div><h1>source_registry.json</h1><div class="notice">此前已公开的 POC0 文件；除标注 HL7 的原始示例外，均为合成样例或演示治理输出。<br>SHA-256: <code>0fa65c6d0d1a24e0ea1a7d36ce5c8c629c42bc9104160c6a20db6e2b49f41657</code></div><details class="highlight" id="r1" open><summary>记录 1</summary><pre class="codeblock">{
+  &quot;model&quot;: &quot;SDTM&quot;,
+  &quot;standard&quot;: &quot;SDTMIG 3.4&quot;,
+  &quot;official&quot;: &quot;https://www.cdisc.org/standards/foundational/sdtmig/sdtmig-v3-4&quot;,
+  &quot;example&quot;: &quot;https://github.com/cdisc-org/sdtm-adam-pilot-project&quot;,
+  &quot;status&quot;: &quot;待授权与版本核对；CDISC pilot includes terms restrictions (review before use). Synthetic fixture only in this POC.&quot;
+}</pre></details><details class="highlight" id="r2" open><summary>记录 2</summary><pre class="codeblock">{
+  &quot;model&quot;: &quot;ADaM&quot;,
+  &quot;standard&quot;: &quot;ADaMIG 1.3&quot;,
+  &quot;official&quot;: &quot;https://www.cdisc.org/standards/foundational/adam&quot;,
+  &quot;example&quot;: &quot;https://github.com/cdisc-org/sdtm-adam-pilot-project&quot;,
+  &quot;status&quot;: &quot;同上；分析回查只演示合成样本&quot;
+}</pre></details><details class="highlight" id="r3" ><summary>记录 3</summary><pre class="codeblock">{
+  &quot;model&quot;: &quot;OMOP&quot;,
+  &quot;standard&quot;: &quot;OMOP CDM 5.4&quot;,
+  &quot;official&quot;: &quot;https://ohdsi.github.io/CommonDataModel/cdm54.html&quot;,
+  &quot;example&quot;: &quot;https://github.com/OHDSI/EunomiaDatasets&quot;,
+  &quot;status&quot;: &quot;Apache-2.0 repo; demo data not downloaded; check individual data/vocabulary licenses. Synthetic fixture only.&quot;
+}</pre></details><details class="highlight" id="r4" ><summary>记录 4</summary><pre class="codeblock">{
+  &quot;model&quot;: &quot;FHIR&quot;,
+  &quot;standard&quot;: &quot;HL7 FHIR R4 4.0.1&quot;,
+  &quot;official&quot;: &quot;https://hl7.org/fhir/R4/observation.html&quot;,
+  &quot;example&quot;: &quot;https://hl7.org/fhir/R4/observation-example.json&quot;,
+  &quot;license&quot;: &quot;https://hl7.org/fhir/R4/license.html&quot;,
+  &quot;status&quot;: &quot;已获取官方原始 JSON；参考用途，Patient 引用未加载，门禁保留缺引用提醒。&quot;,
+  &quot;downloaded_file&quot;: &quot;hl7_r4_observation_example.json&quot;,
+  &quot;sha256&quot;: &quot;95b2b641707cd473902670a65c20008282c09b7e71731d1010a3db6ce24fce7f&quot;
+}</pre></details><script>if(location.hash){const q=document.getElementById(location.hash.slice(1));if(q&&q.tagName==="DETAILS")q.open=true;}</script><p><a href="../source_registry.json" download>另行下载原文件</a></p><footer>MODM POC0 v0.3 · 公开样例与治理试验展示。未进行全面标准合规验证、临床判定或训练授权。HL7®、FHIR® 为 Health Level Seven International 注册商标，不代表其背书。</footer></main></body></html>

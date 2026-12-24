@@ -1,0 +1,3515 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>report.json</title><link rel="stylesheet" href="../style.css"></head><body><header><nav><strong>MODM / POC0</strong><a href="../">总览</a><a href="../sdtm/">SDTM</a><a href="../adam/">ADaM</a><a href="../omop/">OMOP</a><a href="../fhir/">FHIR</a></nav></header><main><p><a href="../">返回总览</a></p><div class="eyebrow">SOURCE / 在线数据检视</div><h1>report.json</h1><div class="notice">此前已公开的 POC0 文件；除标注 HL7 的原始示例外，均为合成样例或演示治理输出。<br>SHA-256: <code>2be2a532f466e436e9517bc620f712e755cd8a7aac7bb6168b8ae4608078889f</code></div><pre class="codeblock">{
+  &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+  &quot;stats&quot;: {
+    &quot;SDTM&quot;: {
+      &quot;records&quot;: 17,
+      &quot;decisions&quot;: {
+        &quot;demo_eligible&quot;: 13,
+        &quot;blocked&quot;: 3,
+        &quot;rejected&quot;: 1
+      },
+      &quot;flags&quot;: {
+        &quot;E&quot;: 1,
+        &quot;A&quot;: 6,
+        &quot;B&quot;: 1,
+        &quot;C&quot;: 2,
+        &quot;D&quot;: 2
+      },
+      &quot;domains&quot;: {
+        &quot;AE&quot;: 1,
+        &quot;DM&quot;: 5,
+        &quot;LB&quot;: 10,
+        &quot;VS&quot;: 1
+      },
+      &quot;origins&quot;: {
+        &quot;synthetic_fixture&quot;: 17
+      },
+      &quot;training_release&quot;: 0
+    },
+    &quot;ADaM&quot;: {
+      &quot;records&quot;: 12,
+      &quot;decisions&quot;: {
+        &quot;blocked&quot;: 3,
+        &quot;demo_eligible&quot;: 9
+      },
+      &quot;flags&quot;: {
+        &quot;E&quot;: 1,
+        &quot;D&quot;: 3,
+        &quot;A&quot;: 4
+      },
+      &quot;domains&quot;: {
+        &quot;ADLB&quot;: 7,
+        &quot;ADSL&quot;: 5
+      },
+      &quot;origins&quot;: {
+        &quot;synthetic_fixture&quot;: 12
+      },
+      &quot;training_release&quot;: 0
+    },
+    &quot;OMOP&quot;: {
+      &quot;records&quot;: 13,
+      &quot;decisions&quot;: {
+        &quot;blocked&quot;: 3,
+        &quot;reference_only&quot;: 3,
+        &quot;pending&quot;: 2,
+        &quot;demo_eligible&quot;: 5
+      },
+      &quot;flags&quot;: {
+        &quot;E&quot;: 1,
+        &quot;A&quot;: 4,
+        &quot;B&quot;: 1,
+        &quot;C&quot;: 2,
+        &quot;D&quot;: 2
+      },
+      &quot;domains&quot;: {
+        &quot;MEASUREMENT&quot;: 8,
+        &quot;PERSON&quot;: 5
+      },
+      &quot;origins&quot;: {
+        &quot;synthetic_fixture&quot;: 13
+      },
+      &quot;training_release&quot;: 0
+    },
+    &quot;FHIR&quot;: {
+      &quot;records&quot;: 14,
+      &quot;decisions&quot;: {
+        &quot;blocked&quot;: 5,
+        &quot;demo_eligible&quot;: 7,
+        &quot;pending&quot;: 2
+      },
+      &quot;flags&quot;: {
+        &quot;E&quot;: 1,
+        &quot;A&quot;: 4,
+        &quot;B&quot;: 1,
+        &quot;C&quot;: 2,
+        &quot;D&quot;: 4
+      },
+      &quot;domains&quot;: {
+        &quot;Observation&quot;: 9,
+        &quot;Patient&quot;: 5
+      },
+      &quot;origins&quot;: {
+        &quot;synthetic_fixture&quot;: 13,
+        &quot;HL7_public_example&quot;: 1
+      },
+      &quot;training_release&quot;: 0
+    }
+  },
+  &quot;rows&quot;: [
+    {
+      &quot;record_id&quot;: &quot;9798a130bab1f48c4e5c663c&quot;,
+      &quot;model&quot;: &quot;ADaM&quot;,
+      &quot;domain&quot;: &quot;ADLB&quot;,
+      &quot;source_file&quot;: &quot;adam_adlb_low_conf.csv&quot;,
+      &quot;source_sha&quot;: &quot;2728e28c338d086ccdc5f933a6d290ea5f98c6b20006ce299045d906c78d454a&quot;,
+      &quot;source_row&quot;: 1,
+      &quot;source_version&quot;: &quot;1&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 0.6,
+      &quot;raw&quot;: {
+        &quot;STUDYID&quot;: &quot;SYN-001&quot;,
+        &quot;USUBJID&quot;: &quot;SYN-003&quot;,
+        &quot;ASEQ&quot;: &quot;1&quot;,
+        &quot;PARAMCD&quot;: &quot;GLUC&quot;,
+        &quot;PARAM&quot;: &quot;Glucose (mg/dL)&quot;,
+        &quot;AVISITN&quot;: &quot;1&quot;,
+        &quot;ADT&quot;: &quot;2026-01-01&quot;,
+        &quot;AVAL&quot;: &quot;5&quot;,
+        &quot;BASE&quot;: &quot;5&quot;,
+        &quot;CHG&quot;: &quot;0&quot;,
+        &quot;AVALU&quot;: &quot;mg/dL&quot;,
+        &quot;SRCDOM&quot;: &quot;LB&quot;,
+        &quot;SRCVAR&quot;: &quot;LBSTRESN&quot;,
+        &quot;SRCSEQ&quot;: &quot;1&quot;
+      },
+      &quot;flags&quot;: [
+        &quot;E&quot;,
+        &quot;D&quot;
+      ],
+      &quot;issues&quot;: [
+        &quot;extraction confidence below demonstrator threshold&quot;,
+        &quot;source value missing or does not match AVAL&quot;
+      ],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;SYN-001/SYN-003&quot;,
+      &quot;identity&quot;: &quot;[\&quot;ADaM\&quot;,\&quot;ADLB\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;SYN-001\&quot;,\&quot;SYN-003\&quot;,\&quot;1\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[\&quot;GLUC\&quot;,\&quot;2026-01-01\&quot;,\&quot;1\&quot;]&quot;,
+      &quot;value&quot;: &quot;5&quot;,
+      &quot;normal_value&quot;: &quot;5&quot;,
+      &quot;normal_unit&quot;: &quot;mg/dL&quot;,
+      &quot;test&quot;: &quot;GLUC&quot;,
+      &quot;time&quot;: &quot;2026-01-01&quot;,
+      &quot;evidence_type&quot;: &quot;derived_analysis&quot;,
+      &quot;decision&quot;: &quot;blocked&quot;,
+      &quot;refs&quot;: [
+        &quot;d7d40e46414957dc5f2d855c&quot;
+      ],
+      &quot;raw_unit&quot;: &quot;mg/dL&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;7a8f8b0d8f1e3b1dfe05f861&quot;,
+      &quot;model&quot;: &quot;ADaM&quot;,
+      &quot;domain&quot;: &quot;ADLB&quot;,
+      &quot;source_file&quot;: &quot;adam_adlb_v1.csv&quot;,
+      &quot;source_sha&quot;: &quot;99aec3f033239cd259e06fc48ab93fab6fb7fb7ea968cbd8ef7aa1bda8f5ff6a&quot;,
+      &quot;source_row&quot;: 1,
+      &quot;source_version&quot;: &quot;1&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 1.0,
+      &quot;raw&quot;: {
+        &quot;STUDYID&quot;: &quot;SYN-001&quot;,
+        &quot;USUBJID&quot;: &quot;SYN-001&quot;,
+        &quot;ASEQ&quot;: &quot;1&quot;,
+        &quot;PARAMCD&quot;: &quot;GLUC&quot;,
+        &quot;PARAM&quot;: &quot;Glucose (mg/dL)&quot;,
+        &quot;AVISITN&quot;: &quot;1&quot;,
+        &quot;ADT&quot;: &quot;2026-01-01&quot;,
+        &quot;AVAL&quot;: &quot;90&quot;,
+        &quot;BASE&quot;: &quot;90&quot;,
+        &quot;CHG&quot;: &quot;0&quot;,
+        &quot;AVALU&quot;: &quot;mg/dL&quot;,
+        &quot;SRCDOM&quot;: &quot;LB&quot;,
+        &quot;SRCVAR&quot;: &quot;LBSTRESN&quot;,
+        &quot;SRCSEQ&quot;: &quot;1&quot;
+      },
+      &quot;flags&quot;: [
+        &quot;A&quot;
+      ],
+      &quot;issues&quot;: [
+        &quot;same subject/test, different observation conditions; retain separately&quot;
+      ],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;SYN-001/SYN-001&quot;,
+      &quot;identity&quot;: &quot;[\&quot;ADaM\&quot;,\&quot;ADLB\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;SYN-001\&quot;,\&quot;SYN-001\&quot;,\&quot;1\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[\&quot;GLUC\&quot;,\&quot;2026-01-01\&quot;,\&quot;1\&quot;]&quot;,
+      &quot;value&quot;: &quot;90&quot;,
+      &quot;normal_value&quot;: &quot;9E+1&quot;,
+      &quot;normal_unit&quot;: &quot;mg/dL&quot;,
+      &quot;test&quot;: &quot;GLUC&quot;,
+      &quot;time&quot;: &quot;2026-01-01&quot;,
+      &quot;evidence_type&quot;: &quot;derived_analysis&quot;,
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;refs&quot;: [
+        &quot;63a9a544950c68b61b7425d3&quot;
+      ],
+      &quot;raw_unit&quot;: &quot;mg/dL&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;572b06b3eb7f9861774d3e1a&quot;,
+      &quot;model&quot;: &quot;ADaM&quot;,
+      &quot;domain&quot;: &quot;ADLB&quot;,
+      &quot;source_file&quot;: &quot;adam_adlb_v1.csv&quot;,
+      &quot;source_sha&quot;: &quot;99aec3f033239cd259e06fc48ab93fab6fb7fb7ea968cbd8ef7aa1bda8f5ff6a&quot;,
+      &quot;source_row&quot;: 2,
+      &quot;source_version&quot;: &quot;1&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 1.0,
+      &quot;raw&quot;: {
+        &quot;STUDYID&quot;: &quot;SYN-001&quot;,
+        &quot;USUBJID&quot;: &quot;SYN-001&quot;,
+        &quot;ASEQ&quot;: &quot;2&quot;,
+        &quot;PARAMCD&quot;: &quot;GLUC&quot;,
+        &quot;PARAM&quot;: &quot;Glucose (mg/dL)&quot;,
+        &quot;AVISITN&quot;: &quot;2&quot;,
+        &quot;ADT&quot;: &quot;2026-01-02&quot;,
+        &quot;AVAL&quot;: &quot;96&quot;,
+        &quot;BASE&quot;: &quot;90&quot;,
+        &quot;CHG&quot;: &quot;6&quot;,
+        &quot;AVALU&quot;: &quot;mg/dL&quot;,
+        &quot;SRCDOM&quot;: &quot;LB&quot;,
+        &quot;SRCVAR&quot;: &quot;LBSTRESN&quot;,
+        &quot;SRCSEQ&quot;: &quot;2&quot;
+      },
+      &quot;flags&quot;: [
+        &quot;A&quot;
+      ],
+      &quot;issues&quot;: [
+        &quot;same subject/test, different observation conditions; retain separately&quot;
+      ],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;SYN-001/SYN-001&quot;,
+      &quot;identity&quot;: &quot;[\&quot;ADaM\&quot;,\&quot;ADLB\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;SYN-001\&quot;,\&quot;SYN-001\&quot;,\&quot;2\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[\&quot;GLUC\&quot;,\&quot;2026-01-02\&quot;,\&quot;2\&quot;]&quot;,
+      &quot;value&quot;: &quot;96&quot;,
+      &quot;normal_value&quot;: &quot;96&quot;,
+      &quot;normal_unit&quot;: &quot;mg/dL&quot;,
+      &quot;test&quot;: &quot;GLUC&quot;,
+      &quot;time&quot;: &quot;2026-01-02&quot;,
+      &quot;evidence_type&quot;: &quot;derived_analysis&quot;,
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;refs&quot;: [
+        &quot;ce9b97281588041383f7414e&quot;
+      ],
+      &quot;raw_unit&quot;: &quot;mg/dL&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;503a345a9fdb175e1f6e0f9b&quot;,
+      &quot;model&quot;: &quot;ADaM&quot;,
+      &quot;domain&quot;: &quot;ADLB&quot;,
+      &quot;source_file&quot;: &quot;adam_adlb_v1.csv&quot;,
+      &quot;source_sha&quot;: &quot;99aec3f033239cd259e06fc48ab93fab6fb7fb7ea968cbd8ef7aa1bda8f5ff6a&quot;,
+      &quot;source_row&quot;: 3,
+      &quot;source_version&quot;: &quot;1&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 1.0,
+      &quot;raw&quot;: {
+        &quot;STUDYID&quot;: &quot;SYN-001&quot;,
+        &quot;USUBJID&quot;: &quot;SYN-002&quot;,
+        &quot;ASEQ&quot;: &quot;1&quot;,
+        &quot;PARAMCD&quot;: &quot;GLUC&quot;,
+        &quot;PARAM&quot;: &quot;Glucose (mg/dL)&quot;,
+        &quot;AVISITN&quot;: &quot;1&quot;,
+        &quot;ADT&quot;: &quot;2026-01-01&quot;,
+        &quot;AVAL&quot;: &quot;92&quot;,
+        &quot;BASE&quot;: &quot;92&quot;,
+        &quot;CHG&quot;: &quot;0&quot;,
+        &quot;AVALU&quot;: &quot;mg/dL&quot;,
+        &quot;SRCDOM&quot;: &quot;LB&quot;,
+        &quot;SRCVAR&quot;: &quot;LBSTRESN&quot;,
+        &quot;SRCSEQ&quot;: &quot;1&quot;
+      },
+      &quot;flags&quot;: [],
+      &quot;issues&quot;: [],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;SYN-001/SYN-002&quot;,
+      &quot;identity&quot;: &quot;[\&quot;ADaM\&quot;,\&quot;ADLB\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;SYN-001\&quot;,\&quot;SYN-002\&quot;,\&quot;1\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[\&quot;GLUC\&quot;,\&quot;2026-01-01\&quot;,\&quot;1\&quot;]&quot;,
+      &quot;value&quot;: &quot;92&quot;,
+      &quot;normal_value&quot;: &quot;92&quot;,
+      &quot;normal_unit&quot;: &quot;mg/dL&quot;,
+      &quot;test&quot;: &quot;GLUC&quot;,
+      &quot;time&quot;: &quot;2026-01-01&quot;,
+      &quot;evidence_type&quot;: &quot;derived_analysis&quot;,
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;refs&quot;: [
+        &quot;77fcb8829d74cf203ff2ca78&quot;,
+        &quot;1ab66b81ac29aa54ad254235&quot;
+      ],
+      &quot;raw_unit&quot;: &quot;mg/dL&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;905ffe12e630f1fe4579c1b2&quot;,
+      &quot;model&quot;: &quot;ADaM&quot;,
+      &quot;domain&quot;: &quot;ADLB&quot;,
+      &quot;source_file&quot;: &quot;adam_adlb_v1.csv&quot;,
+      &quot;source_sha&quot;: &quot;99aec3f033239cd259e06fc48ab93fab6fb7fb7ea968cbd8ef7aa1bda8f5ff6a&quot;,
+      &quot;source_row&quot;: 4,
+      &quot;source_version&quot;: &quot;1&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 1.0,
+      &quot;raw&quot;: {
+        &quot;STUDYID&quot;: &quot;SYN-001&quot;,
+        &quot;USUBJID&quot;: &quot;SYN-005&quot;,
+        &quot;ASEQ&quot;: &quot;1&quot;,
+        &quot;PARAMCD&quot;: &quot;GLUC&quot;,
+        &quot;PARAM&quot;: &quot;Glucose (mg/dL)&quot;,
+        &quot;AVISITN&quot;: &quot;2&quot;,
+        &quot;ADT&quot;: &quot;2026-01-02&quot;,
+        &quot;AVAL&quot;: &quot;94&quot;,
+        &quot;BASE&quot;: &quot;90&quot;,
+        &quot;CHG&quot;: &quot;4&quot;,
+        &quot;AVALU&quot;: &quot;mg/dL&quot;,
+        &quot;SRCDOM&quot;: &quot;LB&quot;,
+        &quot;SRCVAR&quot;: &quot;LBSTRESN&quot;,
+        &quot;SRCSEQ&quot;: &quot;2&quot;
+      },
+      &quot;flags&quot;: [
+        &quot;A&quot;
+      ],
+      &quot;issues&quot;: [
+        &quot;same subject/test, different observation conditions; retain separately&quot;
+      ],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;SYN-001/SYN-005&quot;,
+      &quot;identity&quot;: &quot;[\&quot;ADaM\&quot;,\&quot;ADLB\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;SYN-001\&quot;,\&quot;SYN-005\&quot;,\&quot;1\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[\&quot;GLUC\&quot;,\&quot;2026-01-02\&quot;,\&quot;2\&quot;]&quot;,
+      &quot;value&quot;: &quot;94&quot;,
+      &quot;normal_value&quot;: &quot;94&quot;,
+      &quot;normal_unit&quot;: &quot;mg/dL&quot;,
+      &quot;test&quot;: &quot;GLUC&quot;,
+      &quot;time&quot;: &quot;2026-01-02&quot;,
+      &quot;evidence_type&quot;: &quot;derived_analysis&quot;,
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;refs&quot;: [
+        &quot;a7a817ef67419751b41ebde6&quot;
+      ],
+      &quot;raw_unit&quot;: &quot;mg/dL&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;d516a743ae06efc1f97e101b&quot;,
+      &quot;model&quot;: &quot;ADaM&quot;,
+      &quot;domain&quot;: &quot;ADLB&quot;,
+      &quot;source_file&quot;: &quot;adam_adlb_v1.csv&quot;,
+      &quot;source_sha&quot;: &quot;99aec3f033239cd259e06fc48ab93fab6fb7fb7ea968cbd8ef7aa1bda8f5ff6a&quot;,
+      &quot;source_row&quot;: 5,
+      &quot;source_version&quot;: &quot;1&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 1.0,
+      &quot;raw&quot;: {
+        &quot;STUDYID&quot;: &quot;SYN-001&quot;,
+        &quot;USUBJID&quot;: &quot;SYN-005&quot;,
+        &quot;ASEQ&quot;: &quot;2&quot;,
+        &quot;PARAMCD&quot;: &quot;GLUC&quot;,
+        &quot;PARAM&quot;: &quot;Glucose (mg/dL)&quot;,
+        &quot;AVISITN&quot;: &quot;3&quot;,
+        &quot;ADT&quot;: &quot;2026-01-03&quot;,
+        &quot;AVAL&quot;: &quot;95&quot;,
+        &quot;BASE&quot;: &quot;90&quot;,
+        &quot;CHG&quot;: &quot;999&quot;,
+        &quot;AVALU&quot;: &quot;mg/dL&quot;,
+        &quot;SRCDOM&quot;: &quot;LB&quot;,
+        &quot;SRCVAR&quot;: &quot;LBSTRESN&quot;,
+        &quot;SRCSEQ&quot;: &quot;3&quot;
+      },
+      &quot;flags&quot;: [
+        &quot;D&quot;,
+        &quot;A&quot;
+      ],
+      &quot;issues&quot;: [
+        &quot;CHG != AVAL - BASE&quot;,
+        &quot;same subject/test, different observation conditions; retain separately&quot;
+      ],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;SYN-001/SYN-005&quot;,
+      &quot;identity&quot;: &quot;[\&quot;ADaM\&quot;,\&quot;ADLB\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;SYN-001\&quot;,\&quot;SYN-005\&quot;,\&quot;2\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[\&quot;GLUC\&quot;,\&quot;2026-01-03\&quot;,\&quot;3\&quot;]&quot;,
+      &quot;value&quot;: &quot;95&quot;,
+      &quot;normal_value&quot;: &quot;95&quot;,
+      &quot;normal_unit&quot;: &quot;mg/dL&quot;,
+      &quot;test&quot;: &quot;GLUC&quot;,
+      &quot;time&quot;: &quot;2026-01-03&quot;,
+      &quot;evidence_type&quot;: &quot;derived_analysis&quot;,
+      &quot;decision&quot;: &quot;blocked&quot;,
+      &quot;refs&quot;: [
+        &quot;d4a08425e5f3720aee814e3d&quot;
+      ],
+      &quot;raw_unit&quot;: &quot;mg/dL&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;d8cafa3ae421d88b422ff1fc&quot;,
+      &quot;model&quot;: &quot;ADaM&quot;,
+      &quot;domain&quot;: &quot;ADLB&quot;,
+      &quot;source_file&quot;: &quot;adam_adlb_v1.csv&quot;,
+      &quot;source_sha&quot;: &quot;99aec3f033239cd259e06fc48ab93fab6fb7fb7ea968cbd8ef7aa1bda8f5ff6a&quot;,
+      &quot;source_row&quot;: 6,
+      &quot;source_version&quot;: &quot;1&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 1.0,
+      &quot;raw&quot;: {
+        &quot;STUDYID&quot;: &quot;SYN-001&quot;,
+        &quot;USUBJID&quot;: &quot;SYN-004&quot;,
+        &quot;ASEQ&quot;: &quot;1&quot;,
+        &quot;PARAMCD&quot;: &quot;GLUC&quot;,
+        &quot;PARAM&quot;: &quot;Glucose (mg/dL)&quot;,
+        &quot;AVISITN&quot;: &quot;1&quot;,
+        &quot;ADT&quot;: &quot;2026-01-01&quot;,
+        &quot;AVAL&quot;: &quot;80&quot;,
+        &quot;BASE&quot;: &quot;80&quot;,
+        &quot;CHG&quot;: &quot;0&quot;,
+        &quot;AVALU&quot;: &quot;mg/dL&quot;,
+        &quot;SRCDOM&quot;: &quot;LB&quot;,
+        &quot;SRCVAR&quot;: &quot;LBSTRESN&quot;,
+        &quot;SRCSEQ&quot;: &quot;1&quot;
+      },
+      &quot;flags&quot;: [
+        &quot;D&quot;
+      ],
+      &quot;issues&quot;: [
+        &quot;source LB reference absent, ambiguous or blocked&quot;
+      ],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;SYN-001/SYN-004&quot;,
+      &quot;identity&quot;: &quot;[\&quot;ADaM\&quot;,\&quot;ADLB\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;SYN-001\&quot;,\&quot;SYN-004\&quot;,\&quot;1\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[\&quot;GLUC\&quot;,\&quot;2026-01-01\&quot;,\&quot;1\&quot;]&quot;,
+      &quot;value&quot;: &quot;80&quot;,
+      &quot;normal_value&quot;: &quot;8E+1&quot;,
+      &quot;normal_unit&quot;: &quot;mg/dL&quot;,
+      &quot;test&quot;: &quot;GLUC&quot;,
+      &quot;time&quot;: &quot;2026-01-01&quot;,
+      &quot;evidence_type&quot;: &quot;derived_analysis&quot;,
+      &quot;decision&quot;: &quot;blocked&quot;,
+      &quot;refs&quot;: [
+        &quot;07adca3eba809ffd87d33bac&quot;
+      ],
+      &quot;raw_unit&quot;: &quot;mg/dL&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;dd1aa891d45bafec391af120&quot;,
+      &quot;model&quot;: &quot;ADaM&quot;,
+      &quot;domain&quot;: &quot;ADSL&quot;,
+      &quot;source_file&quot;: &quot;adam_adsl.csv&quot;,
+      &quot;source_sha&quot;: &quot;2bc0b61250977e59c0c7000113772015c317b3dd76a35c05f7aae6ab6cfb6697&quot;,
+      &quot;source_row&quot;: 1,
+      &quot;source_version&quot;: &quot;1&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 1.0,
+      &quot;raw&quot;: {
+        &quot;STUDYID&quot;: &quot;SYN-001&quot;,
+        &quot;USUBJID&quot;: &quot;SYN-001&quot;,
+        &quot;TRT01P&quot;: &quot;GROUP A&quot;,
+        &quot;SAFFL&quot;: &quot;Y&quot;,
+        &quot;ITTFL&quot;: &quot;Y&quot;
+      },
+      &quot;flags&quot;: [],
+      &quot;issues&quot;: [],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;SYN-001/SYN-001&quot;,
+      &quot;identity&quot;: &quot;[\&quot;ADaM\&quot;,\&quot;ADSL\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;SYN-001\&quot;,\&quot;SYN-001\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[]&quot;,
+      &quot;value&quot;: &quot;Y&quot;,
+      &quot;normal_value&quot;: &quot;Y&quot;,
+      &quot;normal_unit&quot;: &quot;&quot;,
+      &quot;test&quot;: &quot;SUBJECT&quot;,
+      &quot;time&quot;: &quot;&quot;,
+      &quot;evidence_type&quot;: &quot;subject_analysis&quot;,
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;refs&quot;: [],
+      &quot;raw_unit&quot;: &quot;&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;53ebac3ea3c7f881c43d1f31&quot;,
+      &quot;model&quot;: &quot;ADaM&quot;,
+      &quot;domain&quot;: &quot;ADSL&quot;,
+      &quot;source_file&quot;: &quot;adam_adsl.csv&quot;,
+      &quot;source_sha&quot;: &quot;2bc0b61250977e59c0c7000113772015c317b3dd76a35c05f7aae6ab6cfb6697&quot;,
+      &quot;source_row&quot;: 2,
+      &quot;source_version&quot;: &quot;1&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 1.0,
+      &quot;raw&quot;: {
+        &quot;STUDYID&quot;: &quot;SYN-001&quot;,
+        &quot;USUBJID&quot;: &quot;SYN-002&quot;,
+        &quot;TRT01P&quot;: &quot;GROUP B&quot;,
+        &quot;SAFFL&quot;: &quot;Y&quot;,
+        &quot;ITTFL&quot;: &quot;Y&quot;
+      },
+      &quot;flags&quot;: [],
+      &quot;issues&quot;: [],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;SYN-001/SYN-002&quot;,
+      &quot;identity&quot;: &quot;[\&quot;ADaM\&quot;,\&quot;ADSL\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;SYN-001\&quot;,\&quot;SYN-002\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[]&quot;,
+      &quot;value&quot;: &quot;Y&quot;,
+      &quot;normal_value&quot;: &quot;Y&quot;,
+      &quot;normal_unit&quot;: &quot;&quot;,
+      &quot;test&quot;: &quot;SUBJECT&quot;,
+      &quot;time&quot;: &quot;&quot;,
+      &quot;evidence_type&quot;: &quot;subject_analysis&quot;,
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;refs&quot;: [],
+      &quot;raw_unit&quot;: &quot;&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;b79d71e850c80a4a53fe2460&quot;,
+      &quot;model&quot;: &quot;ADaM&quot;,
+      &quot;domain&quot;: &quot;ADSL&quot;,
+      &quot;source_file&quot;: &quot;adam_adsl.csv&quot;,
+      &quot;source_sha&quot;: &quot;2bc0b61250977e59c0c7000113772015c317b3dd76a35c05f7aae6ab6cfb6697&quot;,
+      &quot;source_row&quot;: 3,
+      &quot;source_version&quot;: &quot;1&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 1.0,
+      &quot;raw&quot;: {
+        &quot;STUDYID&quot;: &quot;SYN-001&quot;,
+        &quot;USUBJID&quot;: &quot;SYN-003&quot;,
+        &quot;TRT01P&quot;: &quot;GROUP A&quot;,
+        &quot;SAFFL&quot;: &quot;Y&quot;,
+        &quot;ITTFL&quot;: &quot;Y&quot;
+      },
+      &quot;flags&quot;: [],
+      &quot;issues&quot;: [],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;SYN-001/SYN-003&quot;,
+      &quot;identity&quot;: &quot;[\&quot;ADaM\&quot;,\&quot;ADSL\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;SYN-001\&quot;,\&quot;SYN-003\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[]&quot;,
+      &quot;value&quot;: &quot;Y&quot;,
+      &quot;normal_value&quot;: &quot;Y&quot;,
+      &quot;normal_unit&quot;: &quot;&quot;,
+      &quot;test&quot;: &quot;SUBJECT&quot;,
+      &quot;time&quot;: &quot;&quot;,
+      &quot;evidence_type&quot;: &quot;subject_analysis&quot;,
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;refs&quot;: [],
+      &quot;raw_unit&quot;: &quot;&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;fe8af25ebf662e6db67dda38&quot;,
+      &quot;model&quot;: &quot;ADaM&quot;,
+      &quot;domain&quot;: &quot;ADSL&quot;,
+      &quot;source_file&quot;: &quot;adam_adsl.csv&quot;,
+      &quot;source_sha&quot;: &quot;2bc0b61250977e59c0c7000113772015c317b3dd76a35c05f7aae6ab6cfb6697&quot;,
+      &quot;source_row&quot;: 4,
+      &quot;source_version&quot;: &quot;1&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 1.0,
+      &quot;raw&quot;: {
+        &quot;STUDYID&quot;: &quot;SYN-001&quot;,
+        &quot;USUBJID&quot;: &quot;SYN-004&quot;,
+        &quot;TRT01P&quot;: &quot;GROUP B&quot;,
+        &quot;SAFFL&quot;: &quot;Y&quot;,
+        &quot;ITTFL&quot;: &quot;Y&quot;
+      },
+      &quot;flags&quot;: [],
+      &quot;issues&quot;: [],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;SYN-001/SYN-004&quot;,
+      &quot;identity&quot;: &quot;[\&quot;ADaM\&quot;,\&quot;ADSL\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;SYN-001\&quot;,\&quot;SYN-004\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[]&quot;,
+      &quot;value&quot;: &quot;Y&quot;,
+      &quot;normal_value&quot;: &quot;Y&quot;,
+      &quot;normal_unit&quot;: &quot;&quot;,
+      &quot;test&quot;: &quot;SUBJECT&quot;,
+      &quot;time&quot;: &quot;&quot;,
+      &quot;evidence_type&quot;: &quot;subject_analysis&quot;,
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;refs&quot;: [],
+      &quot;raw_unit&quot;: &quot;&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;aa612c4cecae11f7fb4c8588&quot;,
+      &quot;model&quot;: &quot;ADaM&quot;,
+      &quot;domain&quot;: &quot;ADSL&quot;,
+      &quot;source_file&quot;: &quot;adam_adsl.csv&quot;,
+      &quot;source_sha&quot;: &quot;2bc0b61250977e59c0c7000113772015c317b3dd76a35c05f7aae6ab6cfb6697&quot;,
+      &quot;source_row&quot;: 5,
+      &quot;source_version&quot;: &quot;1&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 1.0,
+      &quot;raw&quot;: {
+        &quot;STUDYID&quot;: &quot;SYN-001&quot;,
+        &quot;USUBJID&quot;: &quot;SYN-005&quot;,
+        &quot;TRT01P&quot;: &quot;GROUP A&quot;,
+        &quot;SAFFL&quot;: &quot;Y&quot;,
+        &quot;ITTFL&quot;: &quot;Y&quot;
+      },
+      &quot;flags&quot;: [],
+      &quot;issues&quot;: [],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;SYN-001/SYN-005&quot;,
+      &quot;identity&quot;: &quot;[\&quot;ADaM\&quot;,\&quot;ADSL\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;SYN-001\&quot;,\&quot;SYN-005\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[]&quot;,
+      &quot;value&quot;: &quot;Y&quot;,
+      &quot;normal_value&quot;: &quot;Y&quot;,
+      &quot;normal_unit&quot;: &quot;&quot;,
+      &quot;test&quot;: &quot;SUBJECT&quot;,
+      &quot;time&quot;: &quot;&quot;,
+      &quot;evidence_type&quot;: &quot;subject_analysis&quot;,
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;refs&quot;: [],
+      &quot;raw_unit&quot;: &quot;&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;4ad86e50a77c175b71c8aef0&quot;,
+      &quot;model&quot;: &quot;FHIR&quot;,
+      &quot;domain&quot;: &quot;Observation&quot;,
+      &quot;source_file&quot;: &quot;fhir_observation_low_conf.json&quot;,
+      &quot;source_sha&quot;: &quot;c30c6262559db8bf6447a7233c311df2e530ba85edb11fd484ab8ba4a85b6fe6&quot;,
+      &quot;source_row&quot;: 1,
+      &quot;source_version&quot;: &quot;1&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 0.5,
+      &quot;raw&quot;: {
+        &quot;resourceType&quot;: &quot;Observation&quot;,
+        &quot;id&quot;: &quot;obs7&quot;,
+        &quot;meta&quot;: {
+          &quot;versionId&quot;: &quot;1&quot;
+        },
+        &quot;status&quot;: &quot;final&quot;,
+        &quot;code&quot;: {
+          &quot;coding&quot;: [
+            {
+              &quot;system&quot;: &quot;urn:synthetic:local&quot;,
+              &quot;code&quot;: &quot;GLUC&quot;
+            }
+          ]
+        },
+        &quot;subject&quot;: {
+          &quot;reference&quot;: &quot;Patient/syn-5&quot;
+        },
+        &quot;effectiveDateTime&quot;: &quot;2026-01-03&quot;,
+        &quot;valueQuantity&quot;: {
+          &quot;value&quot;: 95,
+          &quot;unit&quot;: &quot;mg/dL&quot;,
+          &quot;system&quot;: &quot;http://unitsofmeasure.org&quot;,
+          &quot;code&quot;: &quot;mg/dL&quot;
+        }
+      },
+      &quot;flags&quot;: [
+        &quot;E&quot;,
+        &quot;A&quot;
+      ],
+      &quot;issues&quot;: [
+        &quot;extraction confidence below demonstrator threshold&quot;,
+        &quot;same subject/test, different observation conditions; retain separately&quot;
+      ],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;Patient/syn-5&quot;,
+      &quot;identity&quot;: &quot;[\&quot;FHIR\&quot;,\&quot;Observation\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;obs7\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[\&quot;Patient/syn-5\&quot;,\&quot;urn:synthetic:local|GLUC\&quot;,\&quot;2026-01-03\&quot;,\&quot;\&quot;]&quot;,
+      &quot;value&quot;: &quot;95&quot;,
+      &quot;normal_value&quot;: &quot;95&quot;,
+      &quot;normal_unit&quot;: &quot;mg/dL&quot;,
+      &quot;test&quot;: &quot;urn:synthetic:local|GLUC&quot;,
+      &quot;time&quot;: &quot;2026-01-03&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;decision&quot;: &quot;blocked&quot;,
+      &quot;refs&quot;: [],
+      &quot;raw_unit&quot;: &quot;mg/dL&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;df62a70c5af427ab107ba761&quot;,
+      &quot;model&quot;: &quot;FHIR&quot;,
+      &quot;domain&quot;: &quot;Observation&quot;,
+      &quot;source_file&quot;: &quot;fhir_observation_v1.json&quot;,
+      &quot;source_sha&quot;: &quot;ab98f214ddad1e276533079d35976796845df46cbf663948b552ade884fb71ad&quot;,
+      &quot;source_row&quot;: 1,
+      &quot;source_version&quot;: &quot;1&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 1.0,
+      &quot;raw&quot;: {
+        &quot;resourceType&quot;: &quot;Observation&quot;,
+        &quot;id&quot;: &quot;obs1&quot;,
+        &quot;meta&quot;: {
+          &quot;versionId&quot;: &quot;1&quot;
+        },
+        &quot;status&quot;: &quot;final&quot;,
+        &quot;code&quot;: {
+          &quot;coding&quot;: [
+            {
+              &quot;system&quot;: &quot;urn:synthetic:local&quot;,
+              &quot;code&quot;: &quot;GLUC&quot;
+            }
+          ]
+        },
+        &quot;subject&quot;: {
+          &quot;reference&quot;: &quot;Patient/syn-1&quot;
+        },
+        &quot;effectiveDateTime&quot;: &quot;2026-01-01&quot;,
+        &quot;valueQuantity&quot;: {
+          &quot;value&quot;: 90,
+          &quot;unit&quot;: &quot;mg/dL&quot;,
+          &quot;system&quot;: &quot;http://unitsofmeasure.org&quot;,
+          &quot;code&quot;: &quot;mg/dL&quot;
+        }
+      },
+      &quot;flags&quot;: [
+        &quot;A&quot;
+      ],
+      &quot;issues&quot;: [
+        &quot;same subject/test, different observation conditions; retain separately&quot;
+      ],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;Patient/syn-1&quot;,
+      &quot;identity&quot;: &quot;[\&quot;FHIR\&quot;,\&quot;Observation\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;obs1\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[\&quot;Patient/syn-1\&quot;,\&quot;urn:synthetic:local|GLUC\&quot;,\&quot;2026-01-01\&quot;,\&quot;\&quot;]&quot;,
+      &quot;value&quot;: &quot;90&quot;,
+      &quot;normal_value&quot;: &quot;9E+1&quot;,
+      &quot;normal_unit&quot;: &quot;mg/dL&quot;,
+      &quot;test&quot;: &quot;urn:synthetic:local|GLUC&quot;,
+      &quot;time&quot;: &quot;2026-01-01&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;refs&quot;: [],
+      &quot;raw_unit&quot;: &quot;mg/dL&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;4d4fc7382816fde28b2755d4&quot;,
+      &quot;model&quot;: &quot;FHIR&quot;,
+      &quot;domain&quot;: &quot;Observation&quot;,
+      &quot;source_file&quot;: &quot;fhir_observation_v1.json&quot;,
+      &quot;source_sha&quot;: &quot;ab98f214ddad1e276533079d35976796845df46cbf663948b552ade884fb71ad&quot;,
+      &quot;source_row&quot;: 2,
+      &quot;source_version&quot;: &quot;1&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 1.0,
+      &quot;raw&quot;: {
+        &quot;resourceType&quot;: &quot;Observation&quot;,
+        &quot;id&quot;: &quot;obs2&quot;,
+        &quot;meta&quot;: {
+          &quot;versionId&quot;: &quot;1&quot;
+        },
+        &quot;status&quot;: &quot;final&quot;,
+        &quot;code&quot;: {
+          &quot;coding&quot;: [
+            {
+              &quot;system&quot;: &quot;urn:synthetic:local&quot;,
+              &quot;code&quot;: &quot;GLUC&quot;
+            }
+          ]
+        },
+        &quot;subject&quot;: {
+          &quot;reference&quot;: &quot;Patient/syn-1&quot;
+        },
+        &quot;effectiveDateTime&quot;: &quot;2026-01-02&quot;,
+        &quot;valueQuantity&quot;: {
+          &quot;value&quot;: 95,
+          &quot;unit&quot;: &quot;mg/dl&quot;,
+          &quot;system&quot;: &quot;http://unitsofmeasure.org&quot;,
+          &quot;code&quot;: &quot;mg/dl&quot;
+        }
+      },
+      &quot;flags&quot;: [
+        &quot;B&quot;,
+        &quot;A&quot;
+      ],
+      &quot;issues&quot;: [
+        &quot;explicit lexical unit alias; original retained&quot;,
+        &quot;same subject/test, different observation conditions; retain separately&quot;
+      ],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;Patient/syn-1&quot;,
+      &quot;identity&quot;: &quot;[\&quot;FHIR\&quot;,\&quot;Observation\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;obs2\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[\&quot;Patient/syn-1\&quot;,\&quot;urn:synthetic:local|GLUC\&quot;,\&quot;2026-01-02\&quot;,\&quot;\&quot;]&quot;,
+      &quot;value&quot;: &quot;95&quot;,
+      &quot;normal_value&quot;: &quot;95&quot;,
+      &quot;normal_unit&quot;: &quot;mg/dL&quot;,
+      &quot;test&quot;: &quot;urn:synthetic:local|GLUC&quot;,
+      &quot;time&quot;: &quot;2026-01-02&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;refs&quot;: [],
+      &quot;raw_unit&quot;: &quot;mg/dl&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;4b6ae265322d3aebfcd59293&quot;,
+      &quot;model&quot;: &quot;FHIR&quot;,
+      &quot;domain&quot;: &quot;Observation&quot;,
+      &quot;source_file&quot;: &quot;fhir_observation_v1.json&quot;,
+      &quot;source_sha&quot;: &quot;ab98f214ddad1e276533079d35976796845df46cbf663948b552ade884fb71ad&quot;,
+      &quot;source_row&quot;: 3,
+      &quot;source_version&quot;: &quot;1&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 1.0,
+      &quot;raw&quot;: {
+        &quot;resourceType&quot;: &quot;Observation&quot;,
+        &quot;id&quot;: &quot;obs3&quot;,
+        &quot;meta&quot;: {
+          &quot;versionId&quot;: &quot;1&quot;
+        },
+        &quot;status&quot;: &quot;final&quot;,
+        &quot;code&quot;: {
+          &quot;coding&quot;: [
+            {
+              &quot;system&quot;: &quot;urn:synthetic:local&quot;,
+              &quot;code&quot;: &quot;GLUC&quot;
+            }
+          ]
+        },
+        &quot;subject&quot;: {
+          &quot;reference&quot;: &quot;Patient/syn-2&quot;
+        },
+        &quot;effectiveDateTime&quot;: &quot;2026-01-01&quot;,
+        &quot;valueQuantity&quot;: {
+          &quot;value&quot;: 92,
+          &quot;unit&quot;: &quot;mg/dL&quot;,
+          &quot;system&quot;: &quot;http://unitsofmeasure.org&quot;,
+          &quot;code&quot;: &quot;mg/dL&quot;
+        }
+      },
+      &quot;flags&quot;: [
+        &quot;C&quot;
+      ],
+      &quot;issues&quot;: [
+        &quot;same event, differing value/unit; expert review required&quot;
+      ],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;Patient/syn-2&quot;,
+      &quot;identity&quot;: &quot;[\&quot;FHIR\&quot;,\&quot;Observation\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;obs3\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[\&quot;Patient/syn-2\&quot;,\&quot;urn:synthetic:local|GLUC\&quot;,\&quot;2026-01-01\&quot;,\&quot;\&quot;]&quot;,
+      &quot;value&quot;: &quot;92&quot;,
+      &quot;normal_value&quot;: &quot;92&quot;,
+      &quot;normal_unit&quot;: &quot;mg/dL&quot;,
+      &quot;test&quot;: &quot;urn:synthetic:local|GLUC&quot;,
+      &quot;time&quot;: &quot;2026-01-01&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;decision&quot;: &quot;pending&quot;,
+      &quot;refs&quot;: [],
+      &quot;raw_unit&quot;: &quot;mg/dL&quot;,
+      &quot;conflict_key&quot;: &quot;c73a48b6ba1adb1c4c50553395c7564f09603c0b9d0082004bdf380b013a4f17&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;a35515137872c59d221cb51e&quot;,
+      &quot;model&quot;: &quot;FHIR&quot;,
+      &quot;domain&quot;: &quot;Observation&quot;,
+      &quot;source_file&quot;: &quot;fhir_observation_v1.json&quot;,
+      &quot;source_sha&quot;: &quot;ab98f214ddad1e276533079d35976796845df46cbf663948b552ade884fb71ad&quot;,
+      &quot;source_row&quot;: 4,
+      &quot;source_version&quot;: &quot;1&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 1.0,
+      &quot;raw&quot;: {
+        &quot;resourceType&quot;: &quot;Observation&quot;,
+        &quot;id&quot;: &quot;obs4&quot;,
+        &quot;meta&quot;: {
+          &quot;versionId&quot;: &quot;1&quot;
+        },
+        &quot;status&quot;: &quot;final&quot;,
+        &quot;code&quot;: {
+          &quot;coding&quot;: [
+            {
+              &quot;system&quot;: &quot;urn:synthetic:local&quot;,
+              &quot;code&quot;: &quot;GLUC&quot;
+            }
+          ]
+        },
+        &quot;subject&quot;: {
+          &quot;reference&quot;: &quot;Patient/syn-3&quot;
+        },
+        &quot;effectiveDateTime&quot;: &quot;2026-01-01&quot;,
+        &quot;valueQuantity&quot;: {
+          &quot;value&quot;: 80,
+          &quot;unit&quot;: &quot;&quot;,
+          &quot;system&quot;: &quot;http://unitsofmeasure.org&quot;,
+          &quot;code&quot;: &quot;&quot;
+        }
+      },
+      &quot;flags&quot;: [
+        &quot;D&quot;
+      ],
+      &quot;issues&quot;: [
+        &quot;missing time/code/value/unit&quot;
+      ],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;Patient/syn-3&quot;,
+      &quot;identity&quot;: &quot;[\&quot;FHIR\&quot;,\&quot;Observation\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;obs4\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[\&quot;Patient/syn-3\&quot;,\&quot;urn:synthetic:local|GLUC\&quot;,\&quot;2026-01-01\&quot;,\&quot;\&quot;]&quot;,
+      &quot;value&quot;: &quot;80&quot;,
+      &quot;normal_value&quot;: &quot;8E+1&quot;,
+      &quot;normal_unit&quot;: &quot;&quot;,
+      &quot;test&quot;: &quot;urn:synthetic:local|GLUC&quot;,
+      &quot;time&quot;: &quot;2026-01-01&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;decision&quot;: &quot;blocked&quot;,
+      &quot;refs&quot;: [],
+      &quot;raw_unit&quot;: &quot;&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;ddbdcc1b3caa7cf37a7d9fd8&quot;,
+      &quot;model&quot;: &quot;FHIR&quot;,
+      &quot;domain&quot;: &quot;Observation&quot;,
+      &quot;source_file&quot;: &quot;fhir_observation_v1.json&quot;,
+      &quot;source_sha&quot;: &quot;ab98f214ddad1e276533079d35976796845df46cbf663948b552ade884fb71ad&quot;,
+      &quot;source_row&quot;: 5,
+      &quot;source_version&quot;: &quot;1&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 1.0,
+      &quot;raw&quot;: {
+        &quot;resourceType&quot;: &quot;Observation&quot;,
+        &quot;id&quot;: &quot;obs5&quot;,
+        &quot;meta&quot;: {
+          &quot;versionId&quot;: &quot;1&quot;
+        },
+        &quot;status&quot;: &quot;final&quot;,
+        &quot;code&quot;: {
+          &quot;coding&quot;: [
+            {
+              &quot;system&quot;: &quot;urn:synthetic:local&quot;,
+              &quot;code&quot;: &quot;GLUC&quot;
+            }
+          ]
+        },
+        &quot;subject&quot;: {
+          &quot;reference&quot;: &quot;Patient/unknown&quot;
+        },
+        &quot;effectiveDateTime&quot;: &quot;2026-01-01&quot;,
+        &quot;valueQuantity&quot;: {
+          &quot;value&quot;: 90,
+          &quot;unit&quot;: &quot;mg/dL&quot;,
+          &quot;system&quot;: &quot;http://unitsofmeasure.org&quot;,
+          &quot;code&quot;: &quot;mg/dL&quot;
+        }
+      },
+      &quot;flags&quot;: [
+        &quot;D&quot;
+      ],
+      &quot;issues&quot;: [
+        &quot;Patient reference unresolved&quot;
+      ],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;Patient/unknown&quot;,
+      &quot;identity&quot;: &quot;[\&quot;FHIR\&quot;,\&quot;Observation\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;obs5\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[\&quot;Patient/unknown\&quot;,\&quot;urn:synthetic:local|GLUC\&quot;,\&quot;2026-01-01\&quot;,\&quot;\&quot;]&quot;,
+      &quot;value&quot;: &quot;90&quot;,
+      &quot;normal_value&quot;: &quot;9E+1&quot;,
+      &quot;normal_unit&quot;: &quot;mg/dL&quot;,
+      &quot;test&quot;: &quot;urn:synthetic:local|GLUC&quot;,
+      &quot;time&quot;: &quot;2026-01-01&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;decision&quot;: &quot;blocked&quot;,
+      &quot;refs&quot;: [],
+      &quot;raw_unit&quot;: &quot;mg/dL&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;1174d567616dc23024bfe8bb&quot;,
+      &quot;model&quot;: &quot;FHIR&quot;,
+      &quot;domain&quot;: &quot;Observation&quot;,
+      &quot;source_file&quot;: &quot;fhir_observation_v1.json&quot;,
+      &quot;source_sha&quot;: &quot;ab98f214ddad1e276533079d35976796845df46cbf663948b552ade884fb71ad&quot;,
+      &quot;source_row&quot;: 6,
+      &quot;source_version&quot;: &quot;1&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 1.0,
+      &quot;raw&quot;: {
+        &quot;resourceType&quot;: &quot;Observation&quot;,
+        &quot;id&quot;: &quot;obs6&quot;,
+        &quot;meta&quot;: {
+          &quot;versionId&quot;: &quot;1&quot;
+        },
+        &quot;status&quot;: &quot;preliminary&quot;,
+        &quot;code&quot;: {
+          &quot;coding&quot;: [
+            {
+              &quot;system&quot;: &quot;urn:synthetic:local&quot;,
+              &quot;code&quot;: &quot;GLUC&quot;
+            }
+          ]
+        },
+        &quot;subject&quot;: {
+          &quot;reference&quot;: &quot;Patient/syn-5&quot;
+        },
+        &quot;effectiveDateTime&quot;: &quot;2026-01-02&quot;,
+        &quot;valueQuantity&quot;: {
+          &quot;value&quot;: 94,
+          &quot;unit&quot;: &quot;mg/dL&quot;,
+          &quot;system&quot;: &quot;http://unitsofmeasure.org&quot;,
+          &quot;code&quot;: &quot;mg/dL&quot;
+        }
+      },
+      &quot;flags&quot;: [
+        &quot;D&quot;,
+        &quot;A&quot;
+      ],
+      &quot;issues&quot;: [
+        &quot;preliminary or invalid status&quot;,
+        &quot;same subject/test, different observation conditions; retain separately&quot;
+      ],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;Patient/syn-5&quot;,
+      &quot;identity&quot;: &quot;[\&quot;FHIR\&quot;,\&quot;Observation\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;obs6\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[\&quot;Patient/syn-5\&quot;,\&quot;urn:synthetic:local|GLUC\&quot;,\&quot;2026-01-02\&quot;,\&quot;\&quot;]&quot;,
+      &quot;value&quot;: &quot;94&quot;,
+      &quot;normal_value&quot;: &quot;94&quot;,
+      &quot;normal_unit&quot;: &quot;mg/dL&quot;,
+      &quot;test&quot;: &quot;urn:synthetic:local|GLUC&quot;,
+      &quot;time&quot;: &quot;2026-01-02&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;decision&quot;: &quot;blocked&quot;,
+      &quot;refs&quot;: [],
+      &quot;raw_unit&quot;: &quot;mg/dL&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;ff80510ab6a84e51717e52bc&quot;,
+      &quot;model&quot;: &quot;FHIR&quot;,
+      &quot;domain&quot;: &quot;Observation&quot;,
+      &quot;source_file&quot;: &quot;fhir_observation_v2.json&quot;,
+      &quot;source_sha&quot;: &quot;ee20cceb6a95db3a7888761e7f061d6ca819875a03aa25047d536cb6e51f361a&quot;,
+      &quot;source_row&quot;: 1,
+      &quot;source_version&quot;: &quot;2&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 1.0,
+      &quot;raw&quot;: {
+        &quot;resourceType&quot;: &quot;Observation&quot;,
+        &quot;id&quot;: &quot;obs3&quot;,
+        &quot;meta&quot;: {
+          &quot;versionId&quot;: &quot;2&quot;
+        },
+        &quot;status&quot;: &quot;final&quot;,
+        &quot;code&quot;: {
+          &quot;coding&quot;: [
+            {
+              &quot;system&quot;: &quot;urn:synthetic:local&quot;,
+              &quot;code&quot;: &quot;GLUC&quot;
+            }
+          ]
+        },
+        &quot;subject&quot;: {
+          &quot;reference&quot;: &quot;Patient/syn-2&quot;
+        },
+        &quot;effectiveDateTime&quot;: &quot;2026-01-01&quot;,
+        &quot;valueQuantity&quot;: {
+          &quot;value&quot;: 112,
+          &quot;unit&quot;: &quot;mg/dL&quot;,
+          &quot;system&quot;: &quot;http://unitsofmeasure.org&quot;,
+          &quot;code&quot;: &quot;mg/dL&quot;
+        }
+      },
+      &quot;flags&quot;: [
+        &quot;C&quot;
+      ],
+      &quot;issues&quot;: [
+        &quot;same event, differing value/unit; expert review required&quot;
+      ],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;Patient/syn-2&quot;,
+      &quot;identity&quot;: &quot;[\&quot;FHIR\&quot;,\&quot;Observation\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;obs3\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[\&quot;Patient/syn-2\&quot;,\&quot;urn:synthetic:local|GLUC\&quot;,\&quot;2026-01-01\&quot;,\&quot;\&quot;]&quot;,
+      &quot;value&quot;: &quot;112&quot;,
+      &quot;normal_value&quot;: &quot;112&quot;,
+      &quot;normal_unit&quot;: &quot;mg/dL&quot;,
+      &quot;test&quot;: &quot;urn:synthetic:local|GLUC&quot;,
+      &quot;time&quot;: &quot;2026-01-01&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;decision&quot;: &quot;pending&quot;,
+      &quot;refs&quot;: [],
+      &quot;raw_unit&quot;: &quot;mg/dL&quot;,
+      &quot;conflict_key&quot;: &quot;c73a48b6ba1adb1c4c50553395c7564f09603c0b9d0082004bdf380b013a4f17&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;8a85dc6e3b84218ccfec9b7e&quot;,
+      &quot;model&quot;: &quot;FHIR&quot;,
+      &quot;domain&quot;: &quot;Observation&quot;,
+      &quot;source_file&quot;: &quot;hl7_r4_observation_example.json&quot;,
+      &quot;source_sha&quot;: &quot;95b2b641707cd473902670a65c20008282c09b7e71731d1010a3db6ce24fce7f&quot;,
+      &quot;source_row&quot;: 1,
+      &quot;source_version&quot;: &quot;R4&quot;,
+      &quot;origin&quot;: &quot;HL7_public_example&quot;,
+      &quot;scope&quot;: &quot;reference_only&quot;,
+      &quot;confidence&quot;: 1.0,
+      &quot;raw&quot;: {
+        &quot;resourceType&quot;: &quot;Observation&quot;,
+        &quot;id&quot;: &quot;example&quot;,
+        &quot;text&quot;: {
+          &quot;status&quot;: &quot;generated&quot;,
+          &quot;div&quot;: &quot;&lt;div xmlns=\&quot;http://www.w3.org/1999/xhtml\&quot;&gt;&lt;p&gt;&lt;b&gt;Generated Narrative with Details&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;id&lt;/b&gt;: example&lt;/p&gt;&lt;p&gt;&lt;b&gt;status&lt;/b&gt;: final&lt;/p&gt;&lt;p&gt;&lt;b&gt;category&lt;/b&gt;: Vital Signs &lt;span&gt;(Details : {http://terminology.hl7.org/CodeSystem/observation-category code &#x27;vital-signs&#x27; = &#x27;Vital Signs&#x27;, given as &#x27;Vital Signs&#x27;})&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;code&lt;/b&gt;: Body Weight &lt;span&gt;(Details : {LOINC code &#x27;29463-7&#x27; = &#x27;Body weight&#x27;, given as &#x27;Body Weight&#x27;}; {LOINC code &#x27;3141-9&#x27; = &#x27;Body weight Measured&#x27;, given as &#x27;Body weight Measured&#x27;}; {SNOMED CT code &#x27;27113001&#x27; = &#x27;Body weight&#x27;, given as &#x27;Body weight&#x27;}; {http://acme.org/devices/clinical-codes code &#x27;body-weight&#x27; = &#x27;body-weight&#x27;, given as &#x27;Body Weight&#x27;})&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;subject&lt;/b&gt;: &lt;a&gt;Patient/example&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;encounter&lt;/b&gt;: &lt;a&gt;Encounter/example&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;effective&lt;/b&gt;: 28/03/2016&lt;/p&gt;&lt;p&gt;&lt;b&gt;value&lt;/b&gt;: 185 lbs&lt;span&gt; (Details: UCUM code [lb_av] = &#x27;lb_av&#x27;)&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&quot;
+        },
+        &quot;status&quot;: &quot;final&quot;,
+        &quot;category&quot;: [
+          {
+            &quot;coding&quot;: [
+              {
+                &quot;system&quot;: &quot;http://terminology.hl7.org/CodeSystem/observation-category&quot;,
+                &quot;code&quot;: &quot;vital-signs&quot;,
+                &quot;display&quot;: &quot;Vital Signs&quot;
+              }
+            ]
+          }
+        ],
+        &quot;code&quot;: {
+          &quot;coding&quot;: [
+            {
+              &quot;system&quot;: &quot;http://loinc.org&quot;,
+              &quot;code&quot;: &quot;29463-7&quot;,
+              &quot;display&quot;: &quot;Body Weight&quot;
+            },
+            {
+              &quot;system&quot;: &quot;http://loinc.org&quot;,
+              &quot;code&quot;: &quot;3141-9&quot;,
+              &quot;display&quot;: &quot;Body weight Measured&quot;
+            },
+            {
+              &quot;system&quot;: &quot;http://snomed.info/sct&quot;,
+              &quot;code&quot;: &quot;27113001&quot;,
+              &quot;display&quot;: &quot;Body weight&quot;
+            },
+            {
+              &quot;system&quot;: &quot;http://acme.org/devices/clinical-codes&quot;,
+              &quot;code&quot;: &quot;body-weight&quot;,
+              &quot;display&quot;: &quot;Body Weight&quot;
+            }
+          ]
+        },
+        &quot;subject&quot;: {
+          &quot;reference&quot;: &quot;Patient/example&quot;
+        },
+        &quot;encounter&quot;: {
+          &quot;reference&quot;: &quot;Encounter/example&quot;
+        },
+        &quot;effectiveDateTime&quot;: &quot;2016-03-28&quot;,
+        &quot;valueQuantity&quot;: {
+          &quot;value&quot;: 185,
+          &quot;unit&quot;: &quot;lbs&quot;,
+          &quot;system&quot;: &quot;http://unitsofmeasure.org&quot;,
+          &quot;code&quot;: &quot;[lb_av]&quot;
+        }
+      },
+      &quot;flags&quot;: [
+        &quot;D&quot;
+      ],
+      &quot;issues&quot;: [
+        &quot;Patient reference unresolved&quot;
+      ],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;Patient/example&quot;,
+      &quot;identity&quot;: &quot;[\&quot;FHIR\&quot;,\&quot;Observation\&quot;,\&quot;HL7_public_example\&quot;,[\&quot;example\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[\&quot;Patient/example\&quot;,\&quot;http://loinc.org|29463-7\&quot;,\&quot;2016-03-28\&quot;,\&quot;Encounter/example\&quot;]&quot;,
+      &quot;value&quot;: &quot;185&quot;,
+      &quot;normal_value&quot;: &quot;185&quot;,
+      &quot;normal_unit&quot;: &quot;[lb_av]&quot;,
+      &quot;test&quot;: &quot;http://loinc.org|29463-7&quot;,
+      &quot;time&quot;: &quot;2016-03-28&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;decision&quot;: &quot;blocked&quot;,
+      &quot;refs&quot;: [],
+      &quot;raw_unit&quot;: &quot;[lb_av]&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;f30f3ce76e8c3674927502d3&quot;,
+      &quot;model&quot;: &quot;FHIR&quot;,
+      &quot;domain&quot;: &quot;Patient&quot;,
+      &quot;source_file&quot;: &quot;fhir_patient.json&quot;,
+      &quot;source_sha&quot;: &quot;806f4e9656a2059da69607bf54168d7907ccaa0c8791dbac1d97afd94a406fca&quot;,
+      &quot;source_row&quot;: 1,
+      &quot;source_version&quot;: &quot;1&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 1.0,
+      &quot;raw&quot;: {
+        &quot;resourceType&quot;: &quot;Patient&quot;,
+        &quot;id&quot;: &quot;syn-1&quot;
+      },
+      &quot;flags&quot;: [],
+      &quot;issues&quot;: [],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;Patient/syn-1&quot;,
+      &quot;identity&quot;: &quot;[\&quot;FHIR\&quot;,\&quot;Patient\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;syn-1\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[]&quot;,
+      &quot;value&quot;: &quot;syn-1&quot;,
+      &quot;normal_value&quot;: &quot;syn-1&quot;,
+      &quot;normal_unit&quot;: &quot;&quot;,
+      &quot;test&quot;: &quot;PATIENT&quot;,
+      &quot;time&quot;: &quot;&quot;,
+      &quot;evidence_type&quot;: &quot;subject&quot;,
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;refs&quot;: [],
+      &quot;raw_unit&quot;: &quot;&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;33eb974a33f213c0401a46c9&quot;,
+      &quot;model&quot;: &quot;FHIR&quot;,
+      &quot;domain&quot;: &quot;Patient&quot;,
+      &quot;source_file&quot;: &quot;fhir_patient.json&quot;,
+      &quot;source_sha&quot;: &quot;806f4e9656a2059da69607bf54168d7907ccaa0c8791dbac1d97afd94a406fca&quot;,
+      &quot;source_row&quot;: 2,
+      &quot;source_version&quot;: &quot;1&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 1.0,
+      &quot;raw&quot;: {
+        &quot;resourceType&quot;: &quot;Patient&quot;,
+        &quot;id&quot;: &quot;syn-2&quot;
+      },
+      &quot;flags&quot;: [],
+      &quot;issues&quot;: [],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;Patient/syn-2&quot;,
+      &quot;identity&quot;: &quot;[\&quot;FHIR\&quot;,\&quot;Patient\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;syn-2\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[]&quot;,
+      &quot;value&quot;: &quot;syn-2&quot;,
+      &quot;normal_value&quot;: &quot;syn-2&quot;,
+      &quot;normal_unit&quot;: &quot;&quot;,
+      &quot;test&quot;: &quot;PATIENT&quot;,
+      &quot;time&quot;: &quot;&quot;,
+      &quot;evidence_type&quot;: &quot;subject&quot;,
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;refs&quot;: [],
+      &quot;raw_unit&quot;: &quot;&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;b59f5b8ed2ec1e1e8ba91fe3&quot;,
+      &quot;model&quot;: &quot;FHIR&quot;,
+      &quot;domain&quot;: &quot;Patient&quot;,
+      &quot;source_file&quot;: &quot;fhir_patient.json&quot;,
+      &quot;source_sha&quot;: &quot;806f4e9656a2059da69607bf54168d7907ccaa0c8791dbac1d97afd94a406fca&quot;,
+      &quot;source_row&quot;: 3,
+      &quot;source_version&quot;: &quot;1&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 1.0,
+      &quot;raw&quot;: {
+        &quot;resourceType&quot;: &quot;Patient&quot;,
+        &quot;id&quot;: &quot;syn-3&quot;
+      },
+      &quot;flags&quot;: [],
+      &quot;issues&quot;: [],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;Patient/syn-3&quot;,
+      &quot;identity&quot;: &quot;[\&quot;FHIR\&quot;,\&quot;Patient\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;syn-3\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[]&quot;,
+      &quot;value&quot;: &quot;syn-3&quot;,
+      &quot;normal_value&quot;: &quot;syn-3&quot;,
+      &quot;normal_unit&quot;: &quot;&quot;,
+      &quot;test&quot;: &quot;PATIENT&quot;,
+      &quot;time&quot;: &quot;&quot;,
+      &quot;evidence_type&quot;: &quot;subject&quot;,
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;refs&quot;: [],
+      &quot;raw_unit&quot;: &quot;&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;8282c7574bd9840adfa7d813&quot;,
+      &quot;model&quot;: &quot;FHIR&quot;,
+      &quot;domain&quot;: &quot;Patient&quot;,
+      &quot;source_file&quot;: &quot;fhir_patient.json&quot;,
+      &quot;source_sha&quot;: &quot;806f4e9656a2059da69607bf54168d7907ccaa0c8791dbac1d97afd94a406fca&quot;,
+      &quot;source_row&quot;: 4,
+      &quot;source_version&quot;: &quot;1&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 1.0,
+      &quot;raw&quot;: {
+        &quot;resourceType&quot;: &quot;Patient&quot;,
+        &quot;id&quot;: &quot;syn-4&quot;
+      },
+      &quot;flags&quot;: [],
+      &quot;issues&quot;: [],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;Patient/syn-4&quot;,
+      &quot;identity&quot;: &quot;[\&quot;FHIR\&quot;,\&quot;Patient\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;syn-4\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[]&quot;,
+      &quot;value&quot;: &quot;syn-4&quot;,
+      &quot;normal_value&quot;: &quot;syn-4&quot;,
+      &quot;normal_unit&quot;: &quot;&quot;,
+      &quot;test&quot;: &quot;PATIENT&quot;,
+      &quot;time&quot;: &quot;&quot;,
+      &quot;evidence_type&quot;: &quot;subject&quot;,
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;refs&quot;: [],
+      &quot;raw_unit&quot;: &quot;&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;452bb0d3f7f3cf31cf494bd8&quot;,
+      &quot;model&quot;: &quot;FHIR&quot;,
+      &quot;domain&quot;: &quot;Patient&quot;,
+      &quot;source_file&quot;: &quot;fhir_patient.json&quot;,
+      &quot;source_sha&quot;: &quot;806f4e9656a2059da69607bf54168d7907ccaa0c8791dbac1d97afd94a406fca&quot;,
+      &quot;source_row&quot;: 5,
+      &quot;source_version&quot;: &quot;1&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 1.0,
+      &quot;raw&quot;: {
+        &quot;resourceType&quot;: &quot;Patient&quot;,
+        &quot;id&quot;: &quot;syn-5&quot;
+      },
+      &quot;flags&quot;: [],
+      &quot;issues&quot;: [],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;Patient/syn-5&quot;,
+      &quot;identity&quot;: &quot;[\&quot;FHIR\&quot;,\&quot;Patient\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;syn-5\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[]&quot;,
+      &quot;value&quot;: &quot;syn-5&quot;,
+      &quot;normal_value&quot;: &quot;syn-5&quot;,
+      &quot;normal_unit&quot;: &quot;&quot;,
+      &quot;test&quot;: &quot;PATIENT&quot;,
+      &quot;time&quot;: &quot;&quot;,
+      &quot;evidence_type&quot;: &quot;subject&quot;,
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;refs&quot;: [],
+      &quot;raw_unit&quot;: &quot;&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;d15cd0d6f40ba3af71018918&quot;,
+      &quot;model&quot;: &quot;OMOP&quot;,
+      &quot;domain&quot;: &quot;MEASUREMENT&quot;,
+      &quot;source_file&quot;: &quot;omop_measurement_low_conf.csv&quot;,
+      &quot;source_sha&quot;: &quot;f847469bbe1be31e040407815a65ad12df1935e2fcc74f710df4469ec56c08f6&quot;,
+      &quot;source_row&quot;: 1,
+      &quot;source_version&quot;: &quot;1&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 0.5,
+      &quot;raw&quot;: {
+        &quot;measurement_id&quot;: &quot;7&quot;,
+        &quot;person_id&quot;: &quot;5&quot;,
+        &quot;measurement_concept_id&quot;: &quot;0&quot;,
+        &quot;measurement_date&quot;: &quot;2026-01-04&quot;,
+        &quot;measurement_type_concept_id&quot;: &quot;0&quot;,
+        &quot;value_as_number&quot;: &quot;96&quot;,
+        &quot;unit_concept_id&quot;: &quot;0&quot;,
+        &quot;unit_source_value&quot;: &quot;mg/dL&quot;,
+        &quot;measurement_source_value&quot;: &quot;SYN-GLUC&quot;
+      },
+      &quot;flags&quot;: [
+        &quot;E&quot;,
+        &quot;A&quot;
+      ],
+      &quot;issues&quot;: [
+        &quot;概念未映射：0/空，不能用于标准概念训练&quot;,
+        &quot;extraction confidence below demonstrator threshold&quot;,
+        &quot;same subject/test, different observation conditions; retain separately&quot;
+      ],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;5&quot;,
+      &quot;identity&quot;: &quot;[\&quot;OMOP\&quot;,\&quot;MEASUREMENT\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;7\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[\&quot;5\&quot;,\&quot;2026-01-04\&quot;,\&quot;SYN-GLUC\&quot;,\&quot;0\&quot;]&quot;,
+      &quot;value&quot;: &quot;96&quot;,
+      &quot;normal_value&quot;: &quot;96&quot;,
+      &quot;normal_unit&quot;: &quot;mg/dL&quot;,
+      &quot;test&quot;: &quot;SYN-GLUC&quot;,
+      &quot;time&quot;: &quot;2026-01-04&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;decision&quot;: &quot;blocked&quot;,
+      &quot;refs&quot;: [],
+      &quot;raw_unit&quot;: &quot;mg/dL&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;23b356bded7a2f33f2ce19dc&quot;,
+      &quot;model&quot;: &quot;OMOP&quot;,
+      &quot;domain&quot;: &quot;MEASUREMENT&quot;,
+      &quot;source_file&quot;: &quot;omop_measurement_v1.csv&quot;,
+      &quot;source_sha&quot;: &quot;e4b5b1431a63d9962be52e2fa8ced347c413415765d90ea5489783c21cb15ed7&quot;,
+      &quot;source_row&quot;: 1,
+      &quot;source_version&quot;: &quot;1&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 1.0,
+      &quot;raw&quot;: {
+        &quot;measurement_id&quot;: &quot;1&quot;,
+        &quot;person_id&quot;: &quot;1&quot;,
+        &quot;measurement_concept_id&quot;: &quot;0&quot;,
+        &quot;measurement_date&quot;: &quot;2026-01-01&quot;,
+        &quot;measurement_type_concept_id&quot;: &quot;0&quot;,
+        &quot;value_as_number&quot;: &quot;90&quot;,
+        &quot;unit_concept_id&quot;: &quot;0&quot;,
+        &quot;unit_source_value&quot;: &quot;mg/dL&quot;,
+        &quot;measurement_source_value&quot;: &quot;SYN-GLUC&quot;
+      },
+      &quot;flags&quot;: [
+        &quot;A&quot;
+      ],
+      &quot;issues&quot;: [
+        &quot;概念未映射：0/空，不能用于标准概念训练&quot;,
+        &quot;same subject/test, different observation conditions; retain separately&quot;
+      ],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;1&quot;,
+      &quot;identity&quot;: &quot;[\&quot;OMOP\&quot;,\&quot;MEASUREMENT\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;1\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[\&quot;1\&quot;,\&quot;2026-01-01\&quot;,\&quot;SYN-GLUC\&quot;,\&quot;0\&quot;]&quot;,
+      &quot;value&quot;: &quot;90&quot;,
+      &quot;normal_value&quot;: &quot;9E+1&quot;,
+      &quot;normal_unit&quot;: &quot;mg/dL&quot;,
+      &quot;test&quot;: &quot;SYN-GLUC&quot;,
+      &quot;time&quot;: &quot;2026-01-01&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;decision&quot;: &quot;reference_only&quot;,
+      &quot;refs&quot;: [],
+      &quot;raw_unit&quot;: &quot;mg/dL&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;3847c23138c6ae36004d8a84&quot;,
+      &quot;model&quot;: &quot;OMOP&quot;,
+      &quot;domain&quot;: &quot;MEASUREMENT&quot;,
+      &quot;source_file&quot;: &quot;omop_measurement_v1.csv&quot;,
+      &quot;source_sha&quot;: &quot;e4b5b1431a63d9962be52e2fa8ced347c413415765d90ea5489783c21cb15ed7&quot;,
+      &quot;source_row&quot;: 2,
+      &quot;source_version&quot;: &quot;1&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 1.0,
+      &quot;raw&quot;: {
+        &quot;measurement_id&quot;: &quot;2&quot;,
+        &quot;person_id&quot;: &quot;1&quot;,
+        &quot;measurement_concept_id&quot;: &quot;0&quot;,
+        &quot;measurement_date&quot;: &quot;2026-01-02&quot;,
+        &quot;measurement_type_concept_id&quot;: &quot;0&quot;,
+        &quot;value_as_number&quot;: &quot;95&quot;,
+        &quot;unit_concept_id&quot;: &quot;0&quot;,
+        &quot;unit_source_value&quot;: &quot;mg/dl&quot;,
+        &quot;measurement_source_value&quot;: &quot;SYN-GLUC&quot;
+      },
+      &quot;flags&quot;: [
+        &quot;B&quot;,
+        &quot;A&quot;
+      ],
+      &quot;issues&quot;: [
+        &quot;概念未映射：0/空，不能用于标准概念训练&quot;,
+        &quot;explicit lexical unit alias; original retained&quot;,
+        &quot;same subject/test, different observation conditions; retain separately&quot;
+      ],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;1&quot;,
+      &quot;identity&quot;: &quot;[\&quot;OMOP\&quot;,\&quot;MEASUREMENT\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;2\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[\&quot;1\&quot;,\&quot;2026-01-02\&quot;,\&quot;SYN-GLUC\&quot;,\&quot;0\&quot;]&quot;,
+      &quot;value&quot;: &quot;95&quot;,
+      &quot;normal_value&quot;: &quot;95&quot;,
+      &quot;normal_unit&quot;: &quot;mg/dL&quot;,
+      &quot;test&quot;: &quot;SYN-GLUC&quot;,
+      &quot;time&quot;: &quot;2026-01-02&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;decision&quot;: &quot;reference_only&quot;,
+      &quot;refs&quot;: [],
+      &quot;raw_unit&quot;: &quot;mg/dl&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;7f0459ccac792dc29922a20a&quot;,
+      &quot;model&quot;: &quot;OMOP&quot;,
+      &quot;domain&quot;: &quot;MEASUREMENT&quot;,
+      &quot;source_file&quot;: &quot;omop_measurement_v1.csv&quot;,
+      &quot;source_sha&quot;: &quot;e4b5b1431a63d9962be52e2fa8ced347c413415765d90ea5489783c21cb15ed7&quot;,
+      &quot;source_row&quot;: 3,
+      &quot;source_version&quot;: &quot;1&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 1.0,
+      &quot;raw&quot;: {
+        &quot;measurement_id&quot;: &quot;3&quot;,
+        &quot;person_id&quot;: &quot;2&quot;,
+        &quot;measurement_concept_id&quot;: &quot;0&quot;,
+        &quot;measurement_date&quot;: &quot;2026-01-01&quot;,
+        &quot;measurement_type_concept_id&quot;: &quot;0&quot;,
+        &quot;value_as_number&quot;: &quot;92&quot;,
+        &quot;unit_concept_id&quot;: &quot;0&quot;,
+        &quot;unit_source_value&quot;: &quot;mg/dL&quot;,
+        &quot;measurement_source_value&quot;: &quot;SYN-GLUC&quot;
+      },
+      &quot;flags&quot;: [
+        &quot;C&quot;
+      ],
+      &quot;issues&quot;: [
+        &quot;概念未映射：0/空，不能用于标准概念训练&quot;,
+        &quot;same event, differing value/unit; expert review required&quot;
+      ],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;2&quot;,
+      &quot;identity&quot;: &quot;[\&quot;OMOP\&quot;,\&quot;MEASUREMENT\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;3\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[\&quot;2\&quot;,\&quot;2026-01-01\&quot;,\&quot;SYN-GLUC\&quot;,\&quot;0\&quot;]&quot;,
+      &quot;value&quot;: &quot;92&quot;,
+      &quot;normal_value&quot;: &quot;92&quot;,
+      &quot;normal_unit&quot;: &quot;mg/dL&quot;,
+      &quot;test&quot;: &quot;SYN-GLUC&quot;,
+      &quot;time&quot;: &quot;2026-01-01&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;decision&quot;: &quot;pending&quot;,
+      &quot;refs&quot;: [],
+      &quot;raw_unit&quot;: &quot;mg/dL&quot;,
+      &quot;conflict_key&quot;: &quot;d106f1d04393e747f560709a196f689cc970729ce4255e0d39ebbe96e44599e9&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;8e3230cd9d12c5ce26cfb8ab&quot;,
+      &quot;model&quot;: &quot;OMOP&quot;,
+      &quot;domain&quot;: &quot;MEASUREMENT&quot;,
+      &quot;source_file&quot;: &quot;omop_measurement_v1.csv&quot;,
+      &quot;source_sha&quot;: &quot;e4b5b1431a63d9962be52e2fa8ced347c413415765d90ea5489783c21cb15ed7&quot;,
+      &quot;source_row&quot;: 4,
+      &quot;source_version&quot;: &quot;1&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 1.0,
+      &quot;raw&quot;: {
+        &quot;measurement_id&quot;: &quot;4&quot;,
+        &quot;person_id&quot;: &quot;3&quot;,
+        &quot;measurement_concept_id&quot;: &quot;0&quot;,
+        &quot;measurement_date&quot;: &quot;2026-01-01&quot;,
+        &quot;measurement_type_concept_id&quot;: &quot;0&quot;,
+        &quot;value_as_number&quot;: &quot;80&quot;,
+        &quot;unit_concept_id&quot;: &quot;0&quot;,
+        &quot;unit_source_value&quot;: &quot;&quot;,
+        &quot;measurement_source_value&quot;: &quot;SYN-GLUC&quot;
+      },
+      &quot;flags&quot;: [
+        &quot;D&quot;
+      ],
+      &quot;issues&quot;: [
+        &quot;概念未映射：0/空，不能用于标准概念训练&quot;,
+        &quot;unit_source_value&quot;
+      ],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;3&quot;,
+      &quot;identity&quot;: &quot;[\&quot;OMOP\&quot;,\&quot;MEASUREMENT\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;4\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[\&quot;3\&quot;,\&quot;2026-01-01\&quot;,\&quot;SYN-GLUC\&quot;,\&quot;0\&quot;]&quot;,
+      &quot;value&quot;: &quot;80&quot;,
+      &quot;normal_value&quot;: &quot;8E+1&quot;,
+      &quot;normal_unit&quot;: &quot;&quot;,
+      &quot;test&quot;: &quot;SYN-GLUC&quot;,
+      &quot;time&quot;: &quot;2026-01-01&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;decision&quot;: &quot;blocked&quot;,
+      &quot;refs&quot;: [],
+      &quot;raw_unit&quot;: &quot;&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;eaeffcd38094179d6648b63b&quot;,
+      &quot;model&quot;: &quot;OMOP&quot;,
+      &quot;domain&quot;: &quot;MEASUREMENT&quot;,
+      &quot;source_file&quot;: &quot;omop_measurement_v1.csv&quot;,
+      &quot;source_sha&quot;: &quot;e4b5b1431a63d9962be52e2fa8ced347c413415765d90ea5489783c21cb15ed7&quot;,
+      &quot;source_row&quot;: 5,
+      &quot;source_version&quot;: &quot;1&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 1.0,
+      &quot;raw&quot;: {
+        &quot;measurement_id&quot;: &quot;5&quot;,
+        &quot;person_id&quot;: &quot;999&quot;,
+        &quot;measurement_concept_id&quot;: &quot;0&quot;,
+        &quot;measurement_date&quot;: &quot;2026-01-01&quot;,
+        &quot;measurement_type_concept_id&quot;: &quot;0&quot;,
+        &quot;value_as_number&quot;: &quot;90&quot;,
+        &quot;unit_concept_id&quot;: &quot;0&quot;,
+        &quot;unit_source_value&quot;: &quot;mg/dL&quot;,
+        &quot;measurement_source_value&quot;: &quot;SYN-GLUC&quot;
+      },
+      &quot;flags&quot;: [
+        &quot;D&quot;
+      ],
+      &quot;issues&quot;: [
+        &quot;概念未映射：0/空，不能用于标准概念训练&quot;,
+        &quot;PERSON not found&quot;
+      ],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;999&quot;,
+      &quot;identity&quot;: &quot;[\&quot;OMOP\&quot;,\&quot;MEASUREMENT\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;5\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[\&quot;999\&quot;,\&quot;2026-01-01\&quot;,\&quot;SYN-GLUC\&quot;,\&quot;0\&quot;]&quot;,
+      &quot;value&quot;: &quot;90&quot;,
+      &quot;normal_value&quot;: &quot;9E+1&quot;,
+      &quot;normal_unit&quot;: &quot;mg/dL&quot;,
+      &quot;test&quot;: &quot;SYN-GLUC&quot;,
+      &quot;time&quot;: &quot;2026-01-01&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;decision&quot;: &quot;blocked&quot;,
+      &quot;refs&quot;: [],
+      &quot;raw_unit&quot;: &quot;mg/dL&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;f0bfc97b6e47e034abf2fca1&quot;,
+      &quot;model&quot;: &quot;OMOP&quot;,
+      &quot;domain&quot;: &quot;MEASUREMENT&quot;,
+      &quot;source_file&quot;: &quot;omop_measurement_v1.csv&quot;,
+      &quot;source_sha&quot;: &quot;e4b5b1431a63d9962be52e2fa8ced347c413415765d90ea5489783c21cb15ed7&quot;,
+      &quot;source_row&quot;: 6,
+      &quot;source_version&quot;: &quot;1&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 1.0,
+      &quot;raw&quot;: {
+        &quot;measurement_id&quot;: &quot;6&quot;,
+        &quot;person_id&quot;: &quot;5&quot;,
+        &quot;measurement_concept_id&quot;: &quot;0&quot;,
+        &quot;measurement_date&quot;: &quot;2026-01-03&quot;,
+        &quot;measurement_type_concept_id&quot;: &quot;0&quot;,
+        &quot;value_as_number&quot;: &quot;94&quot;,
+        &quot;unit_concept_id&quot;: &quot;0&quot;,
+        &quot;unit_source_value&quot;: &quot;mg/dL&quot;,
+        &quot;measurement_source_value&quot;: &quot;SYN-GLUC&quot;
+      },
+      &quot;flags&quot;: [
+        &quot;A&quot;
+      ],
+      &quot;issues&quot;: [
+        &quot;概念未映射：0/空，不能用于标准概念训练&quot;,
+        &quot;same subject/test, different observation conditions; retain separately&quot;
+      ],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;5&quot;,
+      &quot;identity&quot;: &quot;[\&quot;OMOP\&quot;,\&quot;MEASUREMENT\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;6\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[\&quot;5\&quot;,\&quot;2026-01-03\&quot;,\&quot;SYN-GLUC\&quot;,\&quot;0\&quot;]&quot;,
+      &quot;value&quot;: &quot;94&quot;,
+      &quot;normal_value&quot;: &quot;94&quot;,
+      &quot;normal_unit&quot;: &quot;mg/dL&quot;,
+      &quot;test&quot;: &quot;SYN-GLUC&quot;,
+      &quot;time&quot;: &quot;2026-01-03&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;decision&quot;: &quot;reference_only&quot;,
+      &quot;refs&quot;: [],
+      &quot;raw_unit&quot;: &quot;mg/dL&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;caa2cb1030089b75b63d3c4e&quot;,
+      &quot;model&quot;: &quot;OMOP&quot;,
+      &quot;domain&quot;: &quot;MEASUREMENT&quot;,
+      &quot;source_file&quot;: &quot;omop_measurement_v2.csv&quot;,
+      &quot;source_sha&quot;: &quot;eb1d4b7ab4315a58ad3e15fd9ccfab7273f82d1c6eb0fd916f32a153168ae831&quot;,
+      &quot;source_row&quot;: 1,
+      &quot;source_version&quot;: &quot;2&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 1.0,
+      &quot;raw&quot;: {
+        &quot;measurement_id&quot;: &quot;3&quot;,
+        &quot;person_id&quot;: &quot;2&quot;,
+        &quot;measurement_concept_id&quot;: &quot;0&quot;,
+        &quot;measurement_date&quot;: &quot;2026-01-01&quot;,
+        &quot;measurement_type_concept_id&quot;: &quot;0&quot;,
+        &quot;value_as_number&quot;: &quot;112&quot;,
+        &quot;unit_concept_id&quot;: &quot;0&quot;,
+        &quot;unit_source_value&quot;: &quot;mg/dL&quot;,
+        &quot;measurement_source_value&quot;: &quot;SYN-GLUC&quot;
+      },
+      &quot;flags&quot;: [
+        &quot;C&quot;
+      ],
+      &quot;issues&quot;: [
+        &quot;概念未映射：0/空，不能用于标准概念训练&quot;,
+        &quot;same event, differing value/unit; expert review required&quot;
+      ],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;2&quot;,
+      &quot;identity&quot;: &quot;[\&quot;OMOP\&quot;,\&quot;MEASUREMENT\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;3\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[\&quot;2\&quot;,\&quot;2026-01-01\&quot;,\&quot;SYN-GLUC\&quot;,\&quot;0\&quot;]&quot;,
+      &quot;value&quot;: &quot;112&quot;,
+      &quot;normal_value&quot;: &quot;112&quot;,
+      &quot;normal_unit&quot;: &quot;mg/dL&quot;,
+      &quot;test&quot;: &quot;SYN-GLUC&quot;,
+      &quot;time&quot;: &quot;2026-01-01&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;decision&quot;: &quot;pending&quot;,
+      &quot;refs&quot;: [],
+      &quot;raw_unit&quot;: &quot;mg/dL&quot;,
+      &quot;conflict_key&quot;: &quot;d106f1d04393e747f560709a196f689cc970729ce4255e0d39ebbe96e44599e9&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;9fc2f6dc31e796e1ee875a49&quot;,
+      &quot;model&quot;: &quot;OMOP&quot;,
+      &quot;domain&quot;: &quot;PERSON&quot;,
+      &quot;source_file&quot;: &quot;omop_person.csv&quot;,
+      &quot;source_sha&quot;: &quot;4a23a285be4f880921b389a7893b6713a4dac35c4f53be743cc47c1d063fa82d&quot;,
+      &quot;source_row&quot;: 1,
+      &quot;source_version&quot;: &quot;1&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 1.0,
+      &quot;raw&quot;: {
+        &quot;person_id&quot;: &quot;1&quot;,
+        &quot;gender_concept_id&quot;: &quot;0&quot;,
+        &quot;year_of_birth&quot;: &quot;1981&quot;,
+        &quot;race_concept_id&quot;: &quot;0&quot;,
+        &quot;ethnicity_concept_id&quot;: &quot;0&quot;
+      },
+      &quot;flags&quot;: [],
+      &quot;issues&quot;: [],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;1&quot;,
+      &quot;identity&quot;: &quot;[\&quot;OMOP\&quot;,\&quot;PERSON\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;1\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[]&quot;,
+      &quot;value&quot;: &quot;1981&quot;,
+      &quot;normal_value&quot;: &quot;1981&quot;,
+      &quot;normal_unit&quot;: &quot;&quot;,
+      &quot;test&quot;: &quot;PERSON&quot;,
+      &quot;time&quot;: &quot;&quot;,
+      &quot;evidence_type&quot;: &quot;subject&quot;,
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;refs&quot;: [],
+      &quot;raw_unit&quot;: &quot;&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;5a1973c450a21879bb2939c8&quot;,
+      &quot;model&quot;: &quot;OMOP&quot;,
+      &quot;domain&quot;: &quot;PERSON&quot;,
+      &quot;source_file&quot;: &quot;omop_person.csv&quot;,
+      &quot;source_sha&quot;: &quot;4a23a285be4f880921b389a7893b6713a4dac35c4f53be743cc47c1d063fa82d&quot;,
+      &quot;source_row&quot;: 2,
+      &quot;source_version&quot;: &quot;1&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 1.0,
+      &quot;raw&quot;: {
+        &quot;person_id&quot;: &quot;2&quot;,
+        &quot;gender_concept_id&quot;: &quot;0&quot;,
+        &quot;year_of_birth&quot;: &quot;1982&quot;,
+        &quot;race_concept_id&quot;: &quot;0&quot;,
+        &quot;ethnicity_concept_id&quot;: &quot;0&quot;
+      },
+      &quot;flags&quot;: [],
+      &quot;issues&quot;: [],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;2&quot;,
+      &quot;identity&quot;: &quot;[\&quot;OMOP\&quot;,\&quot;PERSON\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;2\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[]&quot;,
+      &quot;value&quot;: &quot;1982&quot;,
+      &quot;normal_value&quot;: &quot;1982&quot;,
+      &quot;normal_unit&quot;: &quot;&quot;,
+      &quot;test&quot;: &quot;PERSON&quot;,
+      &quot;time&quot;: &quot;&quot;,
+      &quot;evidence_type&quot;: &quot;subject&quot;,
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;refs&quot;: [],
+      &quot;raw_unit&quot;: &quot;&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;ea3244698a314eaeff8b0707&quot;,
+      &quot;model&quot;: &quot;OMOP&quot;,
+      &quot;domain&quot;: &quot;PERSON&quot;,
+      &quot;source_file&quot;: &quot;omop_person.csv&quot;,
+      &quot;source_sha&quot;: &quot;4a23a285be4f880921b389a7893b6713a4dac35c4f53be743cc47c1d063fa82d&quot;,
+      &quot;source_row&quot;: 3,
+      &quot;source_version&quot;: &quot;1&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 1.0,
+      &quot;raw&quot;: {
+        &quot;person_id&quot;: &quot;3&quot;,
+        &quot;gender_concept_id&quot;: &quot;0&quot;,
+        &quot;year_of_birth&quot;: &quot;1983&quot;,
+        &quot;race_concept_id&quot;: &quot;0&quot;,
+        &quot;ethnicity_concept_id&quot;: &quot;0&quot;
+      },
+      &quot;flags&quot;: [],
+      &quot;issues&quot;: [],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;3&quot;,
+      &quot;identity&quot;: &quot;[\&quot;OMOP\&quot;,\&quot;PERSON\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;3\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[]&quot;,
+      &quot;value&quot;: &quot;1983&quot;,
+      &quot;normal_value&quot;: &quot;1983&quot;,
+      &quot;normal_unit&quot;: &quot;&quot;,
+      &quot;test&quot;: &quot;PERSON&quot;,
+      &quot;time&quot;: &quot;&quot;,
+      &quot;evidence_type&quot;: &quot;subject&quot;,
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;refs&quot;: [],
+      &quot;raw_unit&quot;: &quot;&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;2f7c0e1dbebe5a890c3a205f&quot;,
+      &quot;model&quot;: &quot;OMOP&quot;,
+      &quot;domain&quot;: &quot;PERSON&quot;,
+      &quot;source_file&quot;: &quot;omop_person.csv&quot;,
+      &quot;source_sha&quot;: &quot;4a23a285be4f880921b389a7893b6713a4dac35c4f53be743cc47c1d063fa82d&quot;,
+      &quot;source_row&quot;: 4,
+      &quot;source_version&quot;: &quot;1&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 1.0,
+      &quot;raw&quot;: {
+        &quot;person_id&quot;: &quot;4&quot;,
+        &quot;gender_concept_id&quot;: &quot;0&quot;,
+        &quot;year_of_birth&quot;: &quot;1984&quot;,
+        &quot;race_concept_id&quot;: &quot;0&quot;,
+        &quot;ethnicity_concept_id&quot;: &quot;0&quot;
+      },
+      &quot;flags&quot;: [],
+      &quot;issues&quot;: [],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;4&quot;,
+      &quot;identity&quot;: &quot;[\&quot;OMOP\&quot;,\&quot;PERSON\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;4\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[]&quot;,
+      &quot;value&quot;: &quot;1984&quot;,
+      &quot;normal_value&quot;: &quot;1984&quot;,
+      &quot;normal_unit&quot;: &quot;&quot;,
+      &quot;test&quot;: &quot;PERSON&quot;,
+      &quot;time&quot;: &quot;&quot;,
+      &quot;evidence_type&quot;: &quot;subject&quot;,
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;refs&quot;: [],
+      &quot;raw_unit&quot;: &quot;&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;d414ec72ebbb03865059ed17&quot;,
+      &quot;model&quot;: &quot;OMOP&quot;,
+      &quot;domain&quot;: &quot;PERSON&quot;,
+      &quot;source_file&quot;: &quot;omop_person.csv&quot;,
+      &quot;source_sha&quot;: &quot;4a23a285be4f880921b389a7893b6713a4dac35c4f53be743cc47c1d063fa82d&quot;,
+      &quot;source_row&quot;: 5,
+      &quot;source_version&quot;: &quot;1&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 1.0,
+      &quot;raw&quot;: {
+        &quot;person_id&quot;: &quot;5&quot;,
+        &quot;gender_concept_id&quot;: &quot;0&quot;,
+        &quot;year_of_birth&quot;: &quot;1985&quot;,
+        &quot;race_concept_id&quot;: &quot;0&quot;,
+        &quot;ethnicity_concept_id&quot;: &quot;0&quot;
+      },
+      &quot;flags&quot;: [],
+      &quot;issues&quot;: [],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;5&quot;,
+      &quot;identity&quot;: &quot;[\&quot;OMOP\&quot;,\&quot;PERSON\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;5\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[]&quot;,
+      &quot;value&quot;: &quot;1985&quot;,
+      &quot;normal_value&quot;: &quot;1985&quot;,
+      &quot;normal_unit&quot;: &quot;&quot;,
+      &quot;test&quot;: &quot;PERSON&quot;,
+      &quot;time&quot;: &quot;&quot;,
+      &quot;evidence_type&quot;: &quot;subject&quot;,
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;refs&quot;: [],
+      &quot;raw_unit&quot;: &quot;&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;21389b6922a9962e7d4e51e7&quot;,
+      &quot;model&quot;: &quot;SDTM&quot;,
+      &quot;domain&quot;: &quot;AE&quot;,
+      &quot;source_file&quot;: &quot;sdtm_ae.csv&quot;,
+      &quot;source_sha&quot;: &quot;f5a57a2ac20d0f6419f8ee351b838cc28f19f953ec014412234516032945f287&quot;,
+      &quot;source_row&quot;: 1,
+      &quot;source_version&quot;: &quot;1&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 1.0,
+      &quot;raw&quot;: {
+        &quot;STUDYID&quot;: &quot;SYN-001&quot;,
+        &quot;DOMAIN&quot;: &quot;AE&quot;,
+        &quot;USUBJID&quot;: &quot;SYN-001&quot;,
+        &quot;AESEQ&quot;: &quot;1&quot;,
+        &quot;AETERM&quot;: &quot;Headache&quot;,
+        &quot;AEDECOD&quot;: &quot;HEADACHE&quot;,
+        &quot;AESTDTC&quot;: &quot;2026-01-03&quot;,
+        &quot;AEENDTC&quot;: &quot;&quot;,
+        &quot;AESEV&quot;: &quot;MILD&quot;,
+        &quot;AESER&quot;: &quot;N&quot;
+      },
+      &quot;flags&quot;: [],
+      &quot;issues&quot;: [],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;SYN-001/SYN-001&quot;,
+      &quot;identity&quot;: &quot;[\&quot;SDTM\&quot;,\&quot;AE\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;SYN-001\&quot;,\&quot;SYN-001\&quot;,\&quot;1\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[\&quot;2026-01-03\&quot;,\&quot;Headache\&quot;]&quot;,
+      &quot;value&quot;: &quot;MILD&quot;,
+      &quot;normal_value&quot;: &quot;MILD&quot;,
+      &quot;normal_unit&quot;: &quot;&quot;,
+      &quot;test&quot;: &quot;AE&quot;,
+      &quot;time&quot;: &quot;Headache&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;refs&quot;: [],
+      &quot;raw_unit&quot;: &quot;&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;2ff863a97d8b5d215deef5f7&quot;,
+      &quot;model&quot;: &quot;SDTM&quot;,
+      &quot;domain&quot;: &quot;DM&quot;,
+      &quot;source_file&quot;: &quot;sdtm_dm.csv&quot;,
+      &quot;source_sha&quot;: &quot;5eb01a3d349b97237fd5bd0299f4c940db0046f1e3410c2aa6824c83b7517a6d&quot;,
+      &quot;source_row&quot;: 1,
+      &quot;source_version&quot;: &quot;1&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 1.0,
+      &quot;raw&quot;: {
+        &quot;STUDYID&quot;: &quot;SYN-001&quot;,
+        &quot;DOMAIN&quot;: &quot;DM&quot;,
+        &quot;USUBJID&quot;: &quot;SYN-001&quot;,
+        &quot;SUBJID&quot;: &quot;001&quot;,
+        &quot;SEX&quot;: &quot;F&quot;,
+        &quot;AGE&quot;: &quot;41&quot;,
+        &quot;AGEU&quot;: &quot;YEARS&quot;,
+        &quot;ARMCD&quot;: &quot;A&quot;,
+        &quot;ARM&quot;: &quot;GROUP A&quot;,
+        &quot;COUNTRY&quot;: &quot;XXX&quot;
+      },
+      &quot;flags&quot;: [],
+      &quot;issues&quot;: [],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;SYN-001/SYN-001&quot;,
+      &quot;identity&quot;: &quot;[\&quot;SDTM\&quot;,\&quot;DM\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;SYN-001\&quot;,\&quot;SYN-001\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[]&quot;,
+      &quot;value&quot;: &quot;F&quot;,
+      &quot;normal_value&quot;: &quot;F&quot;,
+      &quot;normal_unit&quot;: &quot;&quot;,
+      &quot;test&quot;: &quot;SUBJECT&quot;,
+      &quot;time&quot;: &quot;&quot;,
+      &quot;evidence_type&quot;: &quot;subject&quot;,
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;refs&quot;: [],
+      &quot;raw_unit&quot;: &quot;&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;d2c48696810c81f58f9a4925&quot;,
+      &quot;model&quot;: &quot;SDTM&quot;,
+      &quot;domain&quot;: &quot;DM&quot;,
+      &quot;source_file&quot;: &quot;sdtm_dm.csv&quot;,
+      &quot;source_sha&quot;: &quot;5eb01a3d349b97237fd5bd0299f4c940db0046f1e3410c2aa6824c83b7517a6d&quot;,
+      &quot;source_row&quot;: 2,
+      &quot;source_version&quot;: &quot;1&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 1.0,
+      &quot;raw&quot;: {
+        &quot;STUDYID&quot;: &quot;SYN-001&quot;,
+        &quot;DOMAIN&quot;: &quot;DM&quot;,
+        &quot;USUBJID&quot;: &quot;SYN-002&quot;,
+        &quot;SUBJID&quot;: &quot;002&quot;,
+        &quot;SEX&quot;: &quot;M&quot;,
+        &quot;AGE&quot;: &quot;42&quot;,
+        &quot;AGEU&quot;: &quot;YEARS&quot;,
+        &quot;ARMCD&quot;: &quot;B&quot;,
+        &quot;ARM&quot;: &quot;GROUP B&quot;,
+        &quot;COUNTRY&quot;: &quot;XXX&quot;
+      },
+      &quot;flags&quot;: [],
+      &quot;issues&quot;: [],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;SYN-001/SYN-002&quot;,
+      &quot;identity&quot;: &quot;[\&quot;SDTM\&quot;,\&quot;DM\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;SYN-001\&quot;,\&quot;SYN-002\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[]&quot;,
+      &quot;value&quot;: &quot;M&quot;,
+      &quot;normal_value&quot;: &quot;M&quot;,
+      &quot;normal_unit&quot;: &quot;&quot;,
+      &quot;test&quot;: &quot;SUBJECT&quot;,
+      &quot;time&quot;: &quot;&quot;,
+      &quot;evidence_type&quot;: &quot;subject&quot;,
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;refs&quot;: [],
+      &quot;raw_unit&quot;: &quot;&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;af9fcaa843c39b49b88110ec&quot;,
+      &quot;model&quot;: &quot;SDTM&quot;,
+      &quot;domain&quot;: &quot;DM&quot;,
+      &quot;source_file&quot;: &quot;sdtm_dm.csv&quot;,
+      &quot;source_sha&quot;: &quot;5eb01a3d349b97237fd5bd0299f4c940db0046f1e3410c2aa6824c83b7517a6d&quot;,
+      &quot;source_row&quot;: 3,
+      &quot;source_version&quot;: &quot;1&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 1.0,
+      &quot;raw&quot;: {
+        &quot;STUDYID&quot;: &quot;SYN-001&quot;,
+        &quot;DOMAIN&quot;: &quot;DM&quot;,
+        &quot;USUBJID&quot;: &quot;SYN-003&quot;,
+        &quot;SUBJID&quot;: &quot;003&quot;,
+        &quot;SEX&quot;: &quot;F&quot;,
+        &quot;AGE&quot;: &quot;43&quot;,
+        &quot;AGEU&quot;: &quot;YEARS&quot;,
+        &quot;ARMCD&quot;: &quot;A&quot;,
+        &quot;ARM&quot;: &quot;GROUP A&quot;,
+        &quot;COUNTRY&quot;: &quot;XXX&quot;
+      },
+      &quot;flags&quot;: [],
+      &quot;issues&quot;: [],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;SYN-001/SYN-003&quot;,
+      &quot;identity&quot;: &quot;[\&quot;SDTM\&quot;,\&quot;DM\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;SYN-001\&quot;,\&quot;SYN-003\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[]&quot;,
+      &quot;value&quot;: &quot;F&quot;,
+      &quot;normal_value&quot;: &quot;F&quot;,
+      &quot;normal_unit&quot;: &quot;&quot;,
+      &quot;test&quot;: &quot;SUBJECT&quot;,
+      &quot;time&quot;: &quot;&quot;,
+      &quot;evidence_type&quot;: &quot;subject&quot;,
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;refs&quot;: [],
+      &quot;raw_unit&quot;: &quot;&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;55fbe2367d4490e209ad7ec1&quot;,
+      &quot;model&quot;: &quot;SDTM&quot;,
+      &quot;domain&quot;: &quot;DM&quot;,
+      &quot;source_file&quot;: &quot;sdtm_dm.csv&quot;,
+      &quot;source_sha&quot;: &quot;5eb01a3d349b97237fd5bd0299f4c940db0046f1e3410c2aa6824c83b7517a6d&quot;,
+      &quot;source_row&quot;: 4,
+      &quot;source_version&quot;: &quot;1&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 1.0,
+      &quot;raw&quot;: {
+        &quot;STUDYID&quot;: &quot;SYN-001&quot;,
+        &quot;DOMAIN&quot;: &quot;DM&quot;,
+        &quot;USUBJID&quot;: &quot;SYN-004&quot;,
+        &quot;SUBJID&quot;: &quot;004&quot;,
+        &quot;SEX&quot;: &quot;M&quot;,
+        &quot;AGE&quot;: &quot;44&quot;,
+        &quot;AGEU&quot;: &quot;YEARS&quot;,
+        &quot;ARMCD&quot;: &quot;B&quot;,
+        &quot;ARM&quot;: &quot;GROUP B&quot;,
+        &quot;COUNTRY&quot;: &quot;XXX&quot;
+      },
+      &quot;flags&quot;: [],
+      &quot;issues&quot;: [],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;SYN-001/SYN-004&quot;,
+      &quot;identity&quot;: &quot;[\&quot;SDTM\&quot;,\&quot;DM\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;SYN-001\&quot;,\&quot;SYN-004\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[]&quot;,
+      &quot;value&quot;: &quot;M&quot;,
+      &quot;normal_value&quot;: &quot;M&quot;,
+      &quot;normal_unit&quot;: &quot;&quot;,
+      &quot;test&quot;: &quot;SUBJECT&quot;,
+      &quot;time&quot;: &quot;&quot;,
+      &quot;evidence_type&quot;: &quot;subject&quot;,
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;refs&quot;: [],
+      &quot;raw_unit&quot;: &quot;&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;d35b2d77ee71a0bb0537c166&quot;,
+      &quot;model&quot;: &quot;SDTM&quot;,
+      &quot;domain&quot;: &quot;DM&quot;,
+      &quot;source_file&quot;: &quot;sdtm_dm.csv&quot;,
+      &quot;source_sha&quot;: &quot;5eb01a3d349b97237fd5bd0299f4c940db0046f1e3410c2aa6824c83b7517a6d&quot;,
+      &quot;source_row&quot;: 5,
+      &quot;source_version&quot;: &quot;1&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 1.0,
+      &quot;raw&quot;: {
+        &quot;STUDYID&quot;: &quot;SYN-001&quot;,
+        &quot;DOMAIN&quot;: &quot;DM&quot;,
+        &quot;USUBJID&quot;: &quot;SYN-005&quot;,
+        &quot;SUBJID&quot;: &quot;005&quot;,
+        &quot;SEX&quot;: &quot;F&quot;,
+        &quot;AGE&quot;: &quot;45&quot;,
+        &quot;AGEU&quot;: &quot;YEARS&quot;,
+        &quot;ARMCD&quot;: &quot;A&quot;,
+        &quot;ARM&quot;: &quot;GROUP A&quot;,
+        &quot;COUNTRY&quot;: &quot;XXX&quot;
+      },
+      &quot;flags&quot;: [],
+      &quot;issues&quot;: [],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;SYN-001/SYN-005&quot;,
+      &quot;identity&quot;: &quot;[\&quot;SDTM\&quot;,\&quot;DM\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;SYN-001\&quot;,\&quot;SYN-005\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[]&quot;,
+      &quot;value&quot;: &quot;F&quot;,
+      &quot;normal_value&quot;: &quot;F&quot;,
+      &quot;normal_unit&quot;: &quot;&quot;,
+      &quot;test&quot;: &quot;SUBJECT&quot;,
+      &quot;time&quot;: &quot;&quot;,
+      &quot;evidence_type&quot;: &quot;subject&quot;,
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;refs&quot;: [],
+      &quot;raw_unit&quot;: &quot;&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;0dd626cf716523f2a2228927&quot;,
+      &quot;model&quot;: &quot;SDTM&quot;,
+      &quot;domain&quot;: &quot;LB&quot;,
+      &quot;source_file&quot;: &quot;sdtm_lb_low_conf.csv&quot;,
+      &quot;source_sha&quot;: &quot;d0c4203b0b326bc254427b613ff1413ac266d1d1c3718163746c254afdc483fe&quot;,
+      &quot;source_row&quot;: 1,
+      &quot;source_version&quot;: &quot;1&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 0.55,
+      &quot;raw&quot;: {
+        &quot;STUDYID&quot;: &quot;SYN-001&quot;,
+        &quot;DOMAIN&quot;: &quot;LB&quot;,
+        &quot;USUBJID&quot;: &quot;SYN-004&quot;,
+        &quot;LBSEQ&quot;: &quot;2&quot;,
+        &quot;LBTESTCD&quot;: &quot;GLUC&quot;,
+        &quot;LBTEST&quot;: &quot;Glucose&quot;,
+        &quot;VISITNUM&quot;: &quot;2&quot;,
+        &quot;LBDTC&quot;: &quot;2026-01-02&quot;,
+        &quot;LBSPEC&quot;: &quot;SERUM&quot;,
+        &quot;LBORRES&quot;: &quot;87&quot;,
+        &quot;LBORRESU&quot;: &quot;mg/dL&quot;,
+        &quot;LBSTRESC&quot;: &quot;87&quot;,
+        &quot;LBSTRESN&quot;: &quot;87&quot;,
+        &quot;LBSTRESU&quot;: &quot;mg/dL&quot;
+      },
+      &quot;flags&quot;: [
+        &quot;E&quot;,
+        &quot;A&quot;
+      ],
+      &quot;issues&quot;: [
+        &quot;extraction confidence below demonstrator threshold&quot;,
+        &quot;same subject/test, different observation conditions; retain separately&quot;
+      ],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;SYN-001/SYN-004&quot;,
+      &quot;identity&quot;: &quot;[\&quot;SDTM\&quot;,\&quot;LB\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;SYN-001\&quot;,\&quot;SYN-004\&quot;,\&quot;2\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[\&quot;GLUC\&quot;,\&quot;2026-01-02\&quot;,\&quot;2\&quot;,\&quot;SERUM\&quot;]&quot;,
+      &quot;value&quot;: &quot;87&quot;,
+      &quot;normal_value&quot;: &quot;87&quot;,
+      &quot;normal_unit&quot;: &quot;mg/dL&quot;,
+      &quot;test&quot;: &quot;GLUC&quot;,
+      &quot;time&quot;: &quot;2026-01-02&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;decision&quot;: &quot;blocked&quot;,
+      &quot;refs&quot;: [],
+      &quot;raw_unit&quot;: &quot;mg/dL&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;63a9a544950c68b61b7425d3&quot;,
+      &quot;model&quot;: &quot;SDTM&quot;,
+      &quot;domain&quot;: &quot;LB&quot;,
+      &quot;source_file&quot;: &quot;sdtm_lb_v1.csv&quot;,
+      &quot;source_sha&quot;: &quot;1f9fae0966811c041c7866aef4f901cb913e24ee550e890a02f323b7e16f916d&quot;,
+      &quot;source_row&quot;: 1,
+      &quot;source_version&quot;: &quot;1&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 1.0,
+      &quot;raw&quot;: {
+        &quot;STUDYID&quot;: &quot;SYN-001&quot;,
+        &quot;DOMAIN&quot;: &quot;LB&quot;,
+        &quot;USUBJID&quot;: &quot;SYN-001&quot;,
+        &quot;LBSEQ&quot;: &quot;1&quot;,
+        &quot;LBTESTCD&quot;: &quot;GLUC&quot;,
+        &quot;LBTEST&quot;: &quot;Glucose&quot;,
+        &quot;VISITNUM&quot;: &quot;1&quot;,
+        &quot;LBDTC&quot;: &quot;2026-01-01&quot;,
+        &quot;LBSPEC&quot;: &quot;SERUM&quot;,
+        &quot;LBORRES&quot;: &quot;90&quot;,
+        &quot;LBORRESU&quot;: &quot;mg/dL&quot;,
+        &quot;LBSTRESC&quot;: &quot;90&quot;,
+        &quot;LBSTRESN&quot;: &quot;90&quot;,
+        &quot;LBSTRESU&quot;: &quot;mg/dL&quot;
+      },
+      &quot;flags&quot;: [
+        &quot;A&quot;
+      ],
+      &quot;issues&quot;: [
+        &quot;same subject/test, different observation conditions; retain separately&quot;
+      ],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;SYN-001/SYN-001&quot;,
+      &quot;identity&quot;: &quot;[\&quot;SDTM\&quot;,\&quot;LB\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;SYN-001\&quot;,\&quot;SYN-001\&quot;,\&quot;1\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[\&quot;GLUC\&quot;,\&quot;2026-01-01\&quot;,\&quot;1\&quot;,\&quot;SERUM\&quot;]&quot;,
+      &quot;value&quot;: &quot;90&quot;,
+      &quot;normal_value&quot;: &quot;9E+1&quot;,
+      &quot;normal_unit&quot;: &quot;mg/dL&quot;,
+      &quot;test&quot;: &quot;GLUC&quot;,
+      &quot;time&quot;: &quot;2026-01-01&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;refs&quot;: [],
+      &quot;raw_unit&quot;: &quot;mg/dL&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;ce9b97281588041383f7414e&quot;,
+      &quot;model&quot;: &quot;SDTM&quot;,
+      &quot;domain&quot;: &quot;LB&quot;,
+      &quot;source_file&quot;: &quot;sdtm_lb_v1.csv&quot;,
+      &quot;source_sha&quot;: &quot;1f9fae0966811c041c7866aef4f901cb913e24ee550e890a02f323b7e16f916d&quot;,
+      &quot;source_row&quot;: 2,
+      &quot;source_version&quot;: &quot;1&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 1.0,
+      &quot;raw&quot;: {
+        &quot;STUDYID&quot;: &quot;SYN-001&quot;,
+        &quot;DOMAIN&quot;: &quot;LB&quot;,
+        &quot;USUBJID&quot;: &quot;SYN-001&quot;,
+        &quot;LBSEQ&quot;: &quot;2&quot;,
+        &quot;LBTESTCD&quot;: &quot;GLUC&quot;,
+        &quot;LBTEST&quot;: &quot;Glucose&quot;,
+        &quot;VISITNUM&quot;: &quot;2&quot;,
+        &quot;LBDTC&quot;: &quot;2026-01-02&quot;,
+        &quot;LBSPEC&quot;: &quot;SERUM&quot;,
+        &quot;LBORRES&quot;: &quot;96&quot;,
+        &quot;LBORRESU&quot;: &quot;mg/dl&quot;,
+        &quot;LBSTRESC&quot;: &quot;96&quot;,
+        &quot;LBSTRESN&quot;: &quot;96&quot;,
+        &quot;LBSTRESU&quot;: &quot;mg/dL&quot;
+      },
+      &quot;flags&quot;: [
+        &quot;B&quot;,
+        &quot;A&quot;
+      ],
+      &quot;issues&quot;: [
+        &quot;explicit lexical unit alias; original retained&quot;,
+        &quot;same subject/test, different observation conditions; retain separately&quot;
+      ],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;SYN-001/SYN-001&quot;,
+      &quot;identity&quot;: &quot;[\&quot;SDTM\&quot;,\&quot;LB\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;SYN-001\&quot;,\&quot;SYN-001\&quot;,\&quot;2\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[\&quot;GLUC\&quot;,\&quot;2026-01-02\&quot;,\&quot;2\&quot;,\&quot;SERUM\&quot;]&quot;,
+      &quot;value&quot;: &quot;96&quot;,
+      &quot;normal_value&quot;: &quot;96&quot;,
+      &quot;normal_unit&quot;: &quot;mg/dL&quot;,
+      &quot;test&quot;: &quot;GLUC&quot;,
+      &quot;time&quot;: &quot;2026-01-02&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;refs&quot;: [],
+      &quot;raw_unit&quot;: &quot;mg/dl&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;77fcb8829d74cf203ff2ca78&quot;,
+      &quot;model&quot;: &quot;SDTM&quot;,
+      &quot;domain&quot;: &quot;LB&quot;,
+      &quot;source_file&quot;: &quot;sdtm_lb_v1.csv&quot;,
+      &quot;source_sha&quot;: &quot;1f9fae0966811c041c7866aef4f901cb913e24ee550e890a02f323b7e16f916d&quot;,
+      &quot;source_row&quot;: 3,
+      &quot;source_version&quot;: &quot;1&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 1.0,
+      &quot;raw&quot;: {
+        &quot;STUDYID&quot;: &quot;SYN-001&quot;,
+        &quot;DOMAIN&quot;: &quot;LB&quot;,
+        &quot;USUBJID&quot;: &quot;SYN-002&quot;,
+        &quot;LBSEQ&quot;: &quot;1&quot;,
+        &quot;LBTESTCD&quot;: &quot;GLUC&quot;,
+        &quot;LBTEST&quot;: &quot;Glucose&quot;,
+        &quot;VISITNUM&quot;: &quot;1&quot;,
+        &quot;LBDTC&quot;: &quot;2026-01-01&quot;,
+        &quot;LBSPEC&quot;: &quot;SERUM&quot;,
+        &quot;LBORRES&quot;: &quot;92&quot;,
+        &quot;LBORRESU&quot;: &quot;mg/dL&quot;,
+        &quot;LBSTRESC&quot;: &quot;92&quot;,
+        &quot;LBSTRESN&quot;: &quot;92&quot;,
+        &quot;LBSTRESU&quot;: &quot;mg/dL&quot;
+      },
+      &quot;flags&quot;: [
+        &quot;C&quot;
+      ],
+      &quot;issues&quot;: [
+        &quot;same event, differing value/unit; expert review required&quot;
+      ],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;SYN-001/SYN-002&quot;,
+      &quot;identity&quot;: &quot;[\&quot;SDTM\&quot;,\&quot;LB\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;SYN-001\&quot;,\&quot;SYN-002\&quot;,\&quot;1\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[\&quot;GLUC\&quot;,\&quot;2026-01-01\&quot;,\&quot;1\&quot;,\&quot;SERUM\&quot;]&quot;,
+      &quot;value&quot;: &quot;92&quot;,
+      &quot;normal_value&quot;: &quot;92&quot;,
+      &quot;normal_unit&quot;: &quot;mg/dL&quot;,
+      &quot;test&quot;: &quot;GLUC&quot;,
+      &quot;time&quot;: &quot;2026-01-01&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;refs&quot;: [],
+      &quot;raw_unit&quot;: &quot;mg/dL&quot;,
+      &quot;conflict_key&quot;: &quot;d077c63ffda4e41c3c0146a026336215a3785756417b9ad690f6add93c13fc7c&quot;,
+      &quot;arbitration&quot;: &quot;accepted_demo&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;d7d40e46414957dc5f2d855c&quot;,
+      &quot;model&quot;: &quot;SDTM&quot;,
+      &quot;domain&quot;: &quot;LB&quot;,
+      &quot;source_file&quot;: &quot;sdtm_lb_v1.csv&quot;,
+      &quot;source_sha&quot;: &quot;1f9fae0966811c041c7866aef4f901cb913e24ee550e890a02f323b7e16f916d&quot;,
+      &quot;source_row&quot;: 4,
+      &quot;source_version&quot;: &quot;1&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 1.0,
+      &quot;raw&quot;: {
+        &quot;STUDYID&quot;: &quot;SYN-001&quot;,
+        &quot;DOMAIN&quot;: &quot;LB&quot;,
+        &quot;USUBJID&quot;: &quot;SYN-003&quot;,
+        &quot;LBSEQ&quot;: &quot;1&quot;,
+        &quot;LBTESTCD&quot;: &quot;GLUC&quot;,
+        &quot;LBTEST&quot;: &quot;Glucose&quot;,
+        &quot;VISITNUM&quot;: &quot;1&quot;,
+        &quot;LBDTC&quot;: &quot;2026-01-01&quot;,
+        &quot;LBSPEC&quot;: &quot;SERUM&quot;,
+        &quot;LBORRES&quot;: &quot;&lt;5&quot;,
+        &quot;LBORRESU&quot;: &quot;mg/dL&quot;,
+        &quot;LBSTRESC&quot;: &quot;&lt;5&quot;,
+        &quot;LBSTRESN&quot;: &quot;&quot;,
+        &quot;LBSTRESU&quot;: &quot;mg/dL&quot;
+      },
+      &quot;flags&quot;: [],
+      &quot;issues&quot;: [],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;SYN-001/SYN-003&quot;,
+      &quot;identity&quot;: &quot;[\&quot;SDTM\&quot;,\&quot;LB\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;SYN-001\&quot;,\&quot;SYN-003\&quot;,\&quot;1\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[\&quot;GLUC\&quot;,\&quot;2026-01-01\&quot;,\&quot;1\&quot;,\&quot;SERUM\&quot;]&quot;,
+      &quot;value&quot;: &quot;&lt;5&quot;,
+      &quot;normal_value&quot;: &quot;&lt;5&quot;,
+      &quot;normal_unit&quot;: &quot;mg/dL&quot;,
+      &quot;test&quot;: &quot;GLUC&quot;,
+      &quot;time&quot;: &quot;2026-01-01&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;refs&quot;: [],
+      &quot;raw_unit&quot;: &quot;mg/dL&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;07adca3eba809ffd87d33bac&quot;,
+      &quot;model&quot;: &quot;SDTM&quot;,
+      &quot;domain&quot;: &quot;LB&quot;,
+      &quot;source_file&quot;: &quot;sdtm_lb_v1.csv&quot;,
+      &quot;source_sha&quot;: &quot;1f9fae0966811c041c7866aef4f901cb913e24ee550e890a02f323b7e16f916d&quot;,
+      &quot;source_row&quot;: 5,
+      &quot;source_version&quot;: &quot;1&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 1.0,
+      &quot;raw&quot;: {
+        &quot;STUDYID&quot;: &quot;SYN-001&quot;,
+        &quot;DOMAIN&quot;: &quot;LB&quot;,
+        &quot;USUBJID&quot;: &quot;SYN-004&quot;,
+        &quot;LBSEQ&quot;: &quot;1&quot;,
+        &quot;LBTESTCD&quot;: &quot;GLUC&quot;,
+        &quot;LBTEST&quot;: &quot;Glucose&quot;,
+        &quot;VISITNUM&quot;: &quot;1&quot;,
+        &quot;LBDTC&quot;: &quot;2026-01-01&quot;,
+        &quot;LBSPEC&quot;: &quot;SERUM&quot;,
+        &quot;LBORRES&quot;: &quot;80&quot;,
+        &quot;LBORRESU&quot;: &quot;&quot;,
+        &quot;LBSTRESC&quot;: &quot;80&quot;,
+        &quot;LBSTRESN&quot;: &quot;80&quot;,
+        &quot;LBSTRESU&quot;: &quot;&quot;
+      },
+      &quot;flags&quot;: [
+        &quot;D&quot;,
+        &quot;A&quot;
+      ],
+      &quot;issues&quot;: [
+        &quot;LBORRESU; LBSTRESU&quot;,
+        &quot;same subject/test, different observation conditions; retain separately&quot;
+      ],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;SYN-001/SYN-004&quot;,
+      &quot;identity&quot;: &quot;[\&quot;SDTM\&quot;,\&quot;LB\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;SYN-001\&quot;,\&quot;SYN-004\&quot;,\&quot;1\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[\&quot;GLUC\&quot;,\&quot;2026-01-01\&quot;,\&quot;1\&quot;,\&quot;SERUM\&quot;]&quot;,
+      &quot;value&quot;: &quot;80&quot;,
+      &quot;normal_value&quot;: &quot;8E+1&quot;,
+      &quot;normal_unit&quot;: &quot;&quot;,
+      &quot;test&quot;: &quot;GLUC&quot;,
+      &quot;time&quot;: &quot;2026-01-01&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;decision&quot;: &quot;blocked&quot;,
+      &quot;refs&quot;: [],
+      &quot;raw_unit&quot;: &quot;&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;8cdc50681ef6efa517d0aa15&quot;,
+      &quot;model&quot;: &quot;SDTM&quot;,
+      &quot;domain&quot;: &quot;LB&quot;,
+      &quot;source_file&quot;: &quot;sdtm_lb_v1.csv&quot;,
+      &quot;source_sha&quot;: &quot;1f9fae0966811c041c7866aef4f901cb913e24ee550e890a02f323b7e16f916d&quot;,
+      &quot;source_row&quot;: 6,
+      &quot;source_version&quot;: &quot;1&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 1.0,
+      &quot;raw&quot;: {
+        &quot;STUDYID&quot;: &quot;SYN-001&quot;,
+        &quot;DOMAIN&quot;: &quot;LB&quot;,
+        &quot;USUBJID&quot;: &quot;SYN-999&quot;,
+        &quot;LBSEQ&quot;: &quot;1&quot;,
+        &quot;LBTESTCD&quot;: &quot;GLUC&quot;,
+        &quot;LBTEST&quot;: &quot;Glucose&quot;,
+        &quot;VISITNUM&quot;: &quot;1&quot;,
+        &quot;LBDTC&quot;: &quot;2026-01-01&quot;,
+        &quot;LBSPEC&quot;: &quot;SERUM&quot;,
+        &quot;LBORRES&quot;: &quot;93&quot;,
+        &quot;LBORRESU&quot;: &quot;mg/dL&quot;,
+        &quot;LBSTRESC&quot;: &quot;93&quot;,
+        &quot;LBSTRESN&quot;: &quot;93&quot;,
+        &quot;LBSTRESU&quot;: &quot;mg/dL&quot;
+      },
+      &quot;flags&quot;: [
+        &quot;D&quot;
+      ],
+      &quot;issues&quot;: [
+        &quot;DM subject missing&quot;
+      ],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;SYN-001/SYN-999&quot;,
+      &quot;identity&quot;: &quot;[\&quot;SDTM\&quot;,\&quot;LB\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;SYN-001\&quot;,\&quot;SYN-999\&quot;,\&quot;1\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[\&quot;GLUC\&quot;,\&quot;2026-01-01\&quot;,\&quot;1\&quot;,\&quot;SERUM\&quot;]&quot;,
+      &quot;value&quot;: &quot;93&quot;,
+      &quot;normal_value&quot;: &quot;93&quot;,
+      &quot;normal_unit&quot;: &quot;mg/dL&quot;,
+      &quot;test&quot;: &quot;GLUC&quot;,
+      &quot;time&quot;: &quot;2026-01-01&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;decision&quot;: &quot;blocked&quot;,
+      &quot;refs&quot;: [],
+      &quot;raw_unit&quot;: &quot;mg/dL&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;a7a817ef67419751b41ebde6&quot;,
+      &quot;model&quot;: &quot;SDTM&quot;,
+      &quot;domain&quot;: &quot;LB&quot;,
+      &quot;source_file&quot;: &quot;sdtm_lb_v1.csv&quot;,
+      &quot;source_sha&quot;: &quot;1f9fae0966811c041c7866aef4f901cb913e24ee550e890a02f323b7e16f916d&quot;,
+      &quot;source_row&quot;: 7,
+      &quot;source_version&quot;: &quot;1&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 1.0,
+      &quot;raw&quot;: {
+        &quot;STUDYID&quot;: &quot;SYN-001&quot;,
+        &quot;DOMAIN&quot;: &quot;LB&quot;,
+        &quot;USUBJID&quot;: &quot;SYN-005&quot;,
+        &quot;LBSEQ&quot;: &quot;2&quot;,
+        &quot;LBTESTCD&quot;: &quot;GLUC&quot;,
+        &quot;LBTEST&quot;: &quot;Glucose&quot;,
+        &quot;VISITNUM&quot;: &quot;2&quot;,
+        &quot;LBDTC&quot;: &quot;2026-01-02&quot;,
+        &quot;LBSPEC&quot;: &quot;SERUM&quot;,
+        &quot;LBORRES&quot;: &quot;94&quot;,
+        &quot;LBORRESU&quot;: &quot;mg/dL&quot;,
+        &quot;LBSTRESC&quot;: &quot;94&quot;,
+        &quot;LBSTRESN&quot;: &quot;94&quot;,
+        &quot;LBSTRESU&quot;: &quot;mg/dL&quot;
+      },
+      &quot;flags&quot;: [
+        &quot;A&quot;
+      ],
+      &quot;issues&quot;: [
+        &quot;same subject/test, different observation conditions; retain separately&quot;
+      ],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;SYN-001/SYN-005&quot;,
+      &quot;identity&quot;: &quot;[\&quot;SDTM\&quot;,\&quot;LB\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;SYN-001\&quot;,\&quot;SYN-005\&quot;,\&quot;2\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[\&quot;GLUC\&quot;,\&quot;2026-01-02\&quot;,\&quot;2\&quot;,\&quot;SERUM\&quot;]&quot;,
+      &quot;value&quot;: &quot;94&quot;,
+      &quot;normal_value&quot;: &quot;94&quot;,
+      &quot;normal_unit&quot;: &quot;mg/dL&quot;,
+      &quot;test&quot;: &quot;GLUC&quot;,
+      &quot;time&quot;: &quot;2026-01-02&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;refs&quot;: [],
+      &quot;raw_unit&quot;: &quot;mg/dL&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;d4a08425e5f3720aee814e3d&quot;,
+      &quot;model&quot;: &quot;SDTM&quot;,
+      &quot;domain&quot;: &quot;LB&quot;,
+      &quot;source_file&quot;: &quot;sdtm_lb_v1.csv&quot;,
+      &quot;source_sha&quot;: &quot;1f9fae0966811c041c7866aef4f901cb913e24ee550e890a02f323b7e16f916d&quot;,
+      &quot;source_row&quot;: 8,
+      &quot;source_version&quot;: &quot;1&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 1.0,
+      &quot;raw&quot;: {
+        &quot;STUDYID&quot;: &quot;SYN-001&quot;,
+        &quot;DOMAIN&quot;: &quot;LB&quot;,
+        &quot;USUBJID&quot;: &quot;SYN-005&quot;,
+        &quot;LBSEQ&quot;: &quot;3&quot;,
+        &quot;LBTESTCD&quot;: &quot;GLUC&quot;,
+        &quot;LBTEST&quot;: &quot;Glucose&quot;,
+        &quot;VISITNUM&quot;: &quot;3&quot;,
+        &quot;LBDTC&quot;: &quot;2026-01-03&quot;,
+        &quot;LBSPEC&quot;: &quot;SERUM&quot;,
+        &quot;LBORRES&quot;: &quot;95&quot;,
+        &quot;LBORRESU&quot;: &quot;mg/dL&quot;,
+        &quot;LBSTRESC&quot;: &quot;95&quot;,
+        &quot;LBSTRESN&quot;: &quot;95&quot;,
+        &quot;LBSTRESU&quot;: &quot;mg/dL&quot;
+      },
+      &quot;flags&quot;: [
+        &quot;A&quot;
+      ],
+      &quot;issues&quot;: [
+        &quot;same subject/test, different observation conditions; retain separately&quot;
+      ],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;SYN-001/SYN-005&quot;,
+      &quot;identity&quot;: &quot;[\&quot;SDTM\&quot;,\&quot;LB\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;SYN-001\&quot;,\&quot;SYN-005\&quot;,\&quot;3\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[\&quot;GLUC\&quot;,\&quot;2026-01-03\&quot;,\&quot;3\&quot;,\&quot;SERUM\&quot;]&quot;,
+      &quot;value&quot;: &quot;95&quot;,
+      &quot;normal_value&quot;: &quot;95&quot;,
+      &quot;normal_unit&quot;: &quot;mg/dL&quot;,
+      &quot;test&quot;: &quot;GLUC&quot;,
+      &quot;time&quot;: &quot;2026-01-03&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;refs&quot;: [],
+      &quot;raw_unit&quot;: &quot;mg/dL&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;1ab66b81ac29aa54ad254235&quot;,
+      &quot;model&quot;: &quot;SDTM&quot;,
+      &quot;domain&quot;: &quot;LB&quot;,
+      &quot;source_file&quot;: &quot;sdtm_lb_v2.csv&quot;,
+      &quot;source_sha&quot;: &quot;80ac0568cb3b68db1c99ea2b120d9a651ea8c394b5355f00ec887a82217cd4c8&quot;,
+      &quot;source_row&quot;: 1,
+      &quot;source_version&quot;: &quot;2&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 1.0,
+      &quot;raw&quot;: {
+        &quot;STUDYID&quot;: &quot;SYN-001&quot;,
+        &quot;DOMAIN&quot;: &quot;LB&quot;,
+        &quot;USUBJID&quot;: &quot;SYN-002&quot;,
+        &quot;LBSEQ&quot;: &quot;1&quot;,
+        &quot;LBTESTCD&quot;: &quot;GLUC&quot;,
+        &quot;LBTEST&quot;: &quot;Glucose&quot;,
+        &quot;VISITNUM&quot;: &quot;1&quot;,
+        &quot;LBDTC&quot;: &quot;2026-01-01&quot;,
+        &quot;LBSPEC&quot;: &quot;SERUM&quot;,
+        &quot;LBORRES&quot;: &quot;112&quot;,
+        &quot;LBORRESU&quot;: &quot;mg/dL&quot;,
+        &quot;LBSTRESC&quot;: &quot;112&quot;,
+        &quot;LBSTRESN&quot;: &quot;112&quot;,
+        &quot;LBSTRESU&quot;: &quot;mg/dL&quot;
+      },
+      &quot;flags&quot;: [
+        &quot;C&quot;
+      ],
+      &quot;issues&quot;: [
+        &quot;same event, differing value/unit; expert review required&quot;
+      ],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;SYN-001/SYN-002&quot;,
+      &quot;identity&quot;: &quot;[\&quot;SDTM\&quot;,\&quot;LB\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;SYN-001\&quot;,\&quot;SYN-002\&quot;,\&quot;1\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[\&quot;GLUC\&quot;,\&quot;2026-01-01\&quot;,\&quot;1\&quot;,\&quot;SERUM\&quot;]&quot;,
+      &quot;value&quot;: &quot;112&quot;,
+      &quot;normal_value&quot;: &quot;112&quot;,
+      &quot;normal_unit&quot;: &quot;mg/dL&quot;,
+      &quot;test&quot;: &quot;GLUC&quot;,
+      &quot;time&quot;: &quot;2026-01-01&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;decision&quot;: &quot;rejected&quot;,
+      &quot;refs&quot;: [],
+      &quot;raw_unit&quot;: &quot;mg/dL&quot;,
+      &quot;conflict_key&quot;: &quot;d077c63ffda4e41c3c0146a026336215a3785756417b9ad690f6add93c13fc7c&quot;,
+      &quot;arbitration&quot;: &quot;rejected_demo&quot;,
+      &quot;training_release&quot;: false
+    },
+    {
+      &quot;record_id&quot;: &quot;0508d0dda9d588ec70fec48d&quot;,
+      &quot;model&quot;: &quot;SDTM&quot;,
+      &quot;domain&quot;: &quot;VS&quot;,
+      &quot;source_file&quot;: &quot;sdtm_vs.csv&quot;,
+      &quot;source_sha&quot;: &quot;7cd186ac008a1ba19a8e3efddb5765d74726188e91d920d6c5d06e86f26885fb&quot;,
+      &quot;source_row&quot;: 1,
+      &quot;source_version&quot;: &quot;1&quot;,
+      &quot;origin&quot;: &quot;synthetic_fixture&quot;,
+      &quot;scope&quot;: &quot;demo_only&quot;,
+      &quot;confidence&quot;: 1.0,
+      &quot;raw&quot;: {
+        &quot;STUDYID&quot;: &quot;SYN-001&quot;,
+        &quot;DOMAIN&quot;: &quot;VS&quot;,
+        &quot;USUBJID&quot;: &quot;SYN-001&quot;,
+        &quot;VSSEQ&quot;: &quot;1&quot;,
+        &quot;VSTESTCD&quot;: &quot;WEIGHT&quot;,
+        &quot;VSTEST&quot;: &quot;Weight&quot;,
+        &quot;VSDTC&quot;: &quot;2026-01-01&quot;,
+        &quot;VISITNUM&quot;: &quot;1&quot;,
+        &quot;VSORRES&quot;: &quot;70&quot;,
+        &quot;VSORRESU&quot;: &quot;kg&quot;,
+        &quot;VSSTRESC&quot;: &quot;70&quot;,
+        &quot;VSSTRESN&quot;: &quot;70&quot;,
+        &quot;VSSTRESU&quot;: &quot;kg&quot;
+      },
+      &quot;flags&quot;: [],
+      &quot;issues&quot;: [],
+      &quot;rules&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;subject&quot;: &quot;SYN-001/SYN-001&quot;,
+      &quot;identity&quot;: &quot;[\&quot;SDTM\&quot;,\&quot;VS\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;SYN-001\&quot;,\&quot;SYN-001\&quot;,\&quot;1\&quot;]]&quot;,
+      &quot;condition&quot;: &quot;[\&quot;WEIGHT\&quot;,\&quot;2026-01-01\&quot;,\&quot;1\&quot;,\&quot;\&quot;]&quot;,
+      &quot;value&quot;: &quot;70&quot;,
+      &quot;normal_value&quot;: &quot;7E+1&quot;,
+      &quot;normal_unit&quot;: &quot;kg&quot;,
+      &quot;test&quot;: &quot;WEIGHT&quot;,
+      &quot;time&quot;: &quot;2026-01-01&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;refs&quot;: [],
+      &quot;raw_unit&quot;: &quot;kg&quot;,
+      &quot;training_release&quot;: false
+    }
+  ],
+  &quot;conflicts&quot;: [
+    {
+      &quot;conflict_key&quot;: &quot;c73a48b6ba1adb1c4c50553395c7564f09603c0b9d0082004bdf380b013a4f17&quot;,
+      &quot;model&quot;: &quot;FHIR&quot;,
+      &quot;record_ids&quot;: [
+        &quot;4b6ae265322d3aebfcd59293&quot;,
+        &quot;ff80510ab6a84e51717e52bc&quot;
+      ],
+      &quot;status&quot;: &quot;pending&quot;,
+      &quot;identity&quot;: &quot;[\&quot;FHIR\&quot;,\&quot;Observation\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;obs3\&quot;]]&quot;
+    },
+    {
+      &quot;conflict_key&quot;: &quot;d106f1d04393e747f560709a196f689cc970729ce4255e0d39ebbe96e44599e9&quot;,
+      &quot;model&quot;: &quot;OMOP&quot;,
+      &quot;record_ids&quot;: [
+        &quot;7f0459ccac792dc29922a20a&quot;,
+        &quot;caa2cb1030089b75b63d3c4e&quot;
+      ],
+      &quot;status&quot;: &quot;pending&quot;,
+      &quot;identity&quot;: &quot;[\&quot;OMOP\&quot;,\&quot;MEASUREMENT\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;3\&quot;]]&quot;
+    },
+    {
+      &quot;conflict_key&quot;: &quot;d077c63ffda4e41c3c0146a026336215a3785756417b9ad690f6add93c13fc7c&quot;,
+      &quot;model&quot;: &quot;SDTM&quot;,
+      &quot;record_ids&quot;: [
+        &quot;1ab66b81ac29aa54ad254235&quot;,
+        &quot;77fcb8829d74cf203ff2ca78&quot;
+      ],
+      &quot;status&quot;: &quot;resolved_demo&quot;,
+      &quot;identity&quot;: &quot;[\&quot;SDTM\&quot;,\&quot;LB\&quot;,\&quot;synthetic_fixture\&quot;,[\&quot;SYN-001\&quot;,\&quot;SYN-002\&quot;,\&quot;1\&quot;]]&quot;,
+      &quot;decision&quot;: {
+        &quot;conflict_key&quot;: &quot;d077c63ffda4e41c3c0146a026336215a3785756417b9ad690f6add93c13fc7c&quot;,
+        &quot;evidence_ids&quot;: [
+          &quot;1ab66b81ac29aa54ad254235&quot;,
+          &quot;77fcb8829d74cf203ff2ca78&quot;
+        ],
+        &quot;selected_id&quot;: &quot;77fcb8829d74cf203ff2ca78&quot;,
+        &quot;mode&quot;: &quot;synthetic_demo&quot;,
+        &quot;reviewer&quot;: &quot;SIMULATED-REVIEWER&quot;,
+        &quot;reason&quot;: &quot;合成验收例：按预置测试真值选v1；不代表真实临床判断&quot;,
+        &quot;reviewed_at&quot;: &quot;2026-12-23&quot;
+      }
+    }
+  ],
+  &quot;audit&quot;: [
+    {
+      &quot;prev_sha256&quot;: &quot;0000000000000000000000000000000000000000000000000000000000000000&quot;,
+      &quot;record_id&quot;: &quot;9798a130bab1f48c4e5c663c&quot;,
+      &quot;raw_sha256&quot;: &quot;2728e28c338d086ccdc5f933a6d290ea5f98c6b20006ce299045d906c78d454a&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [
+        &quot;D&quot;,
+        &quot;E&quot;
+      ],
+      &quot;decision&quot;: &quot;blocked&quot;,
+      &quot;evidence_type&quot;: &quot;derived_analysis&quot;,
+      &quot;refs&quot;: [
+        &quot;d7d40e46414957dc5f2d855c&quot;
+      ],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;1cccaa410fb8233331bd4e11044b9922d393351925136e067292448f401ade8f&quot;,
+      &quot;entry_sha256&quot;: &quot;b27d1b43f49dee40c0956c2bc832fb7ed5fac2db980568de14eeda3a01819835&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;b27d1b43f49dee40c0956c2bc832fb7ed5fac2db980568de14eeda3a01819835&quot;,
+      &quot;record_id&quot;: &quot;7a8f8b0d8f1e3b1dfe05f861&quot;,
+      &quot;raw_sha256&quot;: &quot;99aec3f033239cd259e06fc48ab93fab6fb7fb7ea968cbd8ef7aa1bda8f5ff6a&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [
+        &quot;A&quot;
+      ],
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;evidence_type&quot;: &quot;derived_analysis&quot;,
+      &quot;refs&quot;: [
+        &quot;63a9a544950c68b61b7425d3&quot;
+      ],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;430ecd11bb5b3067b4f19c765ef0374ca29c84315e5fd748a69745635289fa19&quot;,
+      &quot;entry_sha256&quot;: &quot;2ca1ea795b00ff9680424c94df2506b6161533668010075a1664284ac3a1f36e&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;2ca1ea795b00ff9680424c94df2506b6161533668010075a1664284ac3a1f36e&quot;,
+      &quot;record_id&quot;: &quot;572b06b3eb7f9861774d3e1a&quot;,
+      &quot;raw_sha256&quot;: &quot;99aec3f033239cd259e06fc48ab93fab6fb7fb7ea968cbd8ef7aa1bda8f5ff6a&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [
+        &quot;A&quot;
+      ],
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;evidence_type&quot;: &quot;derived_analysis&quot;,
+      &quot;refs&quot;: [
+        &quot;ce9b97281588041383f7414e&quot;
+      ],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;b60b62c6206080c5839193135c5b6b59c9fad3e09e7a919ffff21b0a9964c81b&quot;,
+      &quot;entry_sha256&quot;: &quot;4316ad636c717bcc335ce8a0062d849b0704e61edb20e3fb923f7e2a37013f9d&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;4316ad636c717bcc335ce8a0062d849b0704e61edb20e3fb923f7e2a37013f9d&quot;,
+      &quot;record_id&quot;: &quot;503a345a9fdb175e1f6e0f9b&quot;,
+      &quot;raw_sha256&quot;: &quot;99aec3f033239cd259e06fc48ab93fab6fb7fb7ea968cbd8ef7aa1bda8f5ff6a&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [],
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;evidence_type&quot;: &quot;derived_analysis&quot;,
+      &quot;refs&quot;: [
+        &quot;77fcb8829d74cf203ff2ca78&quot;,
+        &quot;1ab66b81ac29aa54ad254235&quot;
+      ],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;709228e68c186fddad1b0ad23e2bc5f983005e4588e1c2a84dd2abce0002b60c&quot;,
+      &quot;entry_sha256&quot;: &quot;a6188dbfa77d24c98b9b2e0893e018812e3f6b0a9053305b81bd4c0d07acb0a8&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;a6188dbfa77d24c98b9b2e0893e018812e3f6b0a9053305b81bd4c0d07acb0a8&quot;,
+      &quot;record_id&quot;: &quot;905ffe12e630f1fe4579c1b2&quot;,
+      &quot;raw_sha256&quot;: &quot;99aec3f033239cd259e06fc48ab93fab6fb7fb7ea968cbd8ef7aa1bda8f5ff6a&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [
+        &quot;A&quot;
+      ],
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;evidence_type&quot;: &quot;derived_analysis&quot;,
+      &quot;refs&quot;: [
+        &quot;a7a817ef67419751b41ebde6&quot;
+      ],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;d9ab045dbb26ffcdab26ca007ab5625006aece5f04427539342d4e5ee46af8c8&quot;,
+      &quot;entry_sha256&quot;: &quot;fcecb2f5c50774e2517a5e6c89683de3e1ab4524b86b62c44ddd5f48cb875328&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;fcecb2f5c50774e2517a5e6c89683de3e1ab4524b86b62c44ddd5f48cb875328&quot;,
+      &quot;record_id&quot;: &quot;d516a743ae06efc1f97e101b&quot;,
+      &quot;raw_sha256&quot;: &quot;99aec3f033239cd259e06fc48ab93fab6fb7fb7ea968cbd8ef7aa1bda8f5ff6a&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [
+        &quot;A&quot;,
+        &quot;D&quot;
+      ],
+      &quot;decision&quot;: &quot;blocked&quot;,
+      &quot;evidence_type&quot;: &quot;derived_analysis&quot;,
+      &quot;refs&quot;: [
+        &quot;d4a08425e5f3720aee814e3d&quot;
+      ],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;d7627aca8f190e6a1ad67b2fdc42b41ed1efe169cb60324ce1899c6d97e388e1&quot;,
+      &quot;entry_sha256&quot;: &quot;35ddf0d9573e571f735a1cf4ba03796037d5584cc932a44da095d5513964e082&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;35ddf0d9573e571f735a1cf4ba03796037d5584cc932a44da095d5513964e082&quot;,
+      &quot;record_id&quot;: &quot;d8cafa3ae421d88b422ff1fc&quot;,
+      &quot;raw_sha256&quot;: &quot;99aec3f033239cd259e06fc48ab93fab6fb7fb7ea968cbd8ef7aa1bda8f5ff6a&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [
+        &quot;D&quot;
+      ],
+      &quot;decision&quot;: &quot;blocked&quot;,
+      &quot;evidence_type&quot;: &quot;derived_analysis&quot;,
+      &quot;refs&quot;: [
+        &quot;07adca3eba809ffd87d33bac&quot;
+      ],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;c5de8381e68ce3074c6381428a4cc710f4472d4b83089035cbb48a5921e48a59&quot;,
+      &quot;entry_sha256&quot;: &quot;4c78545e9043d52f19b10840b58d9bc3d8fd492a74360a3ae66affea650bb45d&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;4c78545e9043d52f19b10840b58d9bc3d8fd492a74360a3ae66affea650bb45d&quot;,
+      &quot;record_id&quot;: &quot;dd1aa891d45bafec391af120&quot;,
+      &quot;raw_sha256&quot;: &quot;2bc0b61250977e59c0c7000113772015c317b3dd76a35c05f7aae6ab6cfb6697&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [],
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;evidence_type&quot;: &quot;subject_analysis&quot;,
+      &quot;refs&quot;: [],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;ec0a17bd9f6fcb1dedc00dfa97c2dbdba95a15ec4a6bfc2edc902f9c1e259ce4&quot;,
+      &quot;entry_sha256&quot;: &quot;c80c7474354685b5c3250a388fb24c52f9ae57d8efa3d7595e009ab53e94cc3f&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;c80c7474354685b5c3250a388fb24c52f9ae57d8efa3d7595e009ab53e94cc3f&quot;,
+      &quot;record_id&quot;: &quot;53ebac3ea3c7f881c43d1f31&quot;,
+      &quot;raw_sha256&quot;: &quot;2bc0b61250977e59c0c7000113772015c317b3dd76a35c05f7aae6ab6cfb6697&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [],
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;evidence_type&quot;: &quot;subject_analysis&quot;,
+      &quot;refs&quot;: [],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;ec0a17bd9f6fcb1dedc00dfa97c2dbdba95a15ec4a6bfc2edc902f9c1e259ce4&quot;,
+      &quot;entry_sha256&quot;: &quot;ef91937993a2bb05cfc8a2b6d80fea26b9919a06ddfaddbf6c195a99c5b1f7e9&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;ef91937993a2bb05cfc8a2b6d80fea26b9919a06ddfaddbf6c195a99c5b1f7e9&quot;,
+      &quot;record_id&quot;: &quot;b79d71e850c80a4a53fe2460&quot;,
+      &quot;raw_sha256&quot;: &quot;2bc0b61250977e59c0c7000113772015c317b3dd76a35c05f7aae6ab6cfb6697&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [],
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;evidence_type&quot;: &quot;subject_analysis&quot;,
+      &quot;refs&quot;: [],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;ec0a17bd9f6fcb1dedc00dfa97c2dbdba95a15ec4a6bfc2edc902f9c1e259ce4&quot;,
+      &quot;entry_sha256&quot;: &quot;a1a58ca35dffb208d4afc0e009f05b8d9b913fb01fc5b2d60fa57214fa12750e&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;a1a58ca35dffb208d4afc0e009f05b8d9b913fb01fc5b2d60fa57214fa12750e&quot;,
+      &quot;record_id&quot;: &quot;fe8af25ebf662e6db67dda38&quot;,
+      &quot;raw_sha256&quot;: &quot;2bc0b61250977e59c0c7000113772015c317b3dd76a35c05f7aae6ab6cfb6697&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [],
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;evidence_type&quot;: &quot;subject_analysis&quot;,
+      &quot;refs&quot;: [],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;ec0a17bd9f6fcb1dedc00dfa97c2dbdba95a15ec4a6bfc2edc902f9c1e259ce4&quot;,
+      &quot;entry_sha256&quot;: &quot;89834b7404d7d184d9960f9e422128b51510f2841cbf993443f0ee426a3d887c&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;89834b7404d7d184d9960f9e422128b51510f2841cbf993443f0ee426a3d887c&quot;,
+      &quot;record_id&quot;: &quot;aa612c4cecae11f7fb4c8588&quot;,
+      &quot;raw_sha256&quot;: &quot;2bc0b61250977e59c0c7000113772015c317b3dd76a35c05f7aae6ab6cfb6697&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [],
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;evidence_type&quot;: &quot;subject_analysis&quot;,
+      &quot;refs&quot;: [],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;ec0a17bd9f6fcb1dedc00dfa97c2dbdba95a15ec4a6bfc2edc902f9c1e259ce4&quot;,
+      &quot;entry_sha256&quot;: &quot;b565cf176dddbe193c1f245c7f53296dc590c451068e604af91310701c00431f&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;b565cf176dddbe193c1f245c7f53296dc590c451068e604af91310701c00431f&quot;,
+      &quot;record_id&quot;: &quot;4ad86e50a77c175b71c8aef0&quot;,
+      &quot;raw_sha256&quot;: &quot;c30c6262559db8bf6447a7233c311df2e530ba85edb11fd484ab8ba4a85b6fe6&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [
+        &quot;A&quot;,
+        &quot;E&quot;
+      ],
+      &quot;decision&quot;: &quot;blocked&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;refs&quot;: [],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;d7627aca8f190e6a1ad67b2fdc42b41ed1efe169cb60324ce1899c6d97e388e1&quot;,
+      &quot;entry_sha256&quot;: &quot;74487ddddb46e9a18c5dc5134313f28951e4604c7da1242b77320f6cf88010d0&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;74487ddddb46e9a18c5dc5134313f28951e4604c7da1242b77320f6cf88010d0&quot;,
+      &quot;record_id&quot;: &quot;df62a70c5af427ab107ba761&quot;,
+      &quot;raw_sha256&quot;: &quot;ab98f214ddad1e276533079d35976796845df46cbf663948b552ade884fb71ad&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [
+        &quot;A&quot;
+      ],
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;refs&quot;: [],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;430ecd11bb5b3067b4f19c765ef0374ca29c84315e5fd748a69745635289fa19&quot;,
+      &quot;entry_sha256&quot;: &quot;68f1b0c08b1923fd6e5682de105791ed35dbe9b190e95c43a5eb626565c9147c&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;68f1b0c08b1923fd6e5682de105791ed35dbe9b190e95c43a5eb626565c9147c&quot;,
+      &quot;record_id&quot;: &quot;4d4fc7382816fde28b2755d4&quot;,
+      &quot;raw_sha256&quot;: &quot;ab98f214ddad1e276533079d35976796845df46cbf663948b552ade884fb71ad&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [
+        &quot;A&quot;,
+        &quot;B&quot;
+      ],
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;refs&quot;: [],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;d7627aca8f190e6a1ad67b2fdc42b41ed1efe169cb60324ce1899c6d97e388e1&quot;,
+      &quot;entry_sha256&quot;: &quot;771cf1fd74a8993e4db265138fdfad9c53f0bafb15fbcb28eb67632fa67acc6d&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;771cf1fd74a8993e4db265138fdfad9c53f0bafb15fbcb28eb67632fa67acc6d&quot;,
+      &quot;record_id&quot;: &quot;4b6ae265322d3aebfcd59293&quot;,
+      &quot;raw_sha256&quot;: &quot;ab98f214ddad1e276533079d35976796845df46cbf663948b552ade884fb71ad&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [
+        &quot;C&quot;
+      ],
+      &quot;decision&quot;: &quot;pending&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;refs&quot;: [],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;709228e68c186fddad1b0ad23e2bc5f983005e4588e1c2a84dd2abce0002b60c&quot;,
+      &quot;entry_sha256&quot;: &quot;70fe0125be5003d96deaef1b4716d8e2d30fbef8c65373c3ec64bb74f4f61b30&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;70fe0125be5003d96deaef1b4716d8e2d30fbef8c65373c3ec64bb74f4f61b30&quot;,
+      &quot;record_id&quot;: &quot;a35515137872c59d221cb51e&quot;,
+      &quot;raw_sha256&quot;: &quot;ab98f214ddad1e276533079d35976796845df46cbf663948b552ade884fb71ad&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [
+        &quot;D&quot;
+      ],
+      &quot;decision&quot;: &quot;blocked&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;refs&quot;: [],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;2a3fad8e136826e97603ae93e082aaf96f60d0ff0c153885471800af0d47b393&quot;,
+      &quot;entry_sha256&quot;: &quot;a1a7512707a5789568cdfff58dbccfa253fa55ed3e26b65d701f05c37b4428c7&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;a1a7512707a5789568cdfff58dbccfa253fa55ed3e26b65d701f05c37b4428c7&quot;,
+      &quot;record_id&quot;: &quot;ddbdcc1b3caa7cf37a7d9fd8&quot;,
+      &quot;raw_sha256&quot;: &quot;ab98f214ddad1e276533079d35976796845df46cbf663948b552ade884fb71ad&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [
+        &quot;D&quot;
+      ],
+      &quot;decision&quot;: &quot;blocked&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;refs&quot;: [],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;430ecd11bb5b3067b4f19c765ef0374ca29c84315e5fd748a69745635289fa19&quot;,
+      &quot;entry_sha256&quot;: &quot;e61a2782ea33c66c466edac8adac61ec4a0f1bf19b520c92e4ef176e5da23051&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;e61a2782ea33c66c466edac8adac61ec4a0f1bf19b520c92e4ef176e5da23051&quot;,
+      &quot;record_id&quot;: &quot;1174d567616dc23024bfe8bb&quot;,
+      &quot;raw_sha256&quot;: &quot;ab98f214ddad1e276533079d35976796845df46cbf663948b552ade884fb71ad&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [
+        &quot;A&quot;,
+        &quot;D&quot;
+      ],
+      &quot;decision&quot;: &quot;blocked&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;refs&quot;: [],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;d9ab045dbb26ffcdab26ca007ab5625006aece5f04427539342d4e5ee46af8c8&quot;,
+      &quot;entry_sha256&quot;: &quot;37d21fd7b7a335688d27607118a93d48935e1f75fce7bf3e0494b2d1c5341aba&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;37d21fd7b7a335688d27607118a93d48935e1f75fce7bf3e0494b2d1c5341aba&quot;,
+      &quot;record_id&quot;: &quot;ff80510ab6a84e51717e52bc&quot;,
+      &quot;raw_sha256&quot;: &quot;ee20cceb6a95db3a7888761e7f061d6ca819875a03aa25047d536cb6e51f361a&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [
+        &quot;C&quot;
+      ],
+      &quot;decision&quot;: &quot;pending&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;refs&quot;: [],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;0c19754cd2d016794d7eaa6c6b3682e55bd91d33307a21f6b0754b5faa2b6c39&quot;,
+      &quot;entry_sha256&quot;: &quot;5261fd493349fda2655a5d06077965a77f75507cc24735f171bac254ee405c65&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;5261fd493349fda2655a5d06077965a77f75507cc24735f171bac254ee405c65&quot;,
+      &quot;record_id&quot;: &quot;8a85dc6e3b84218ccfec9b7e&quot;,
+      &quot;raw_sha256&quot;: &quot;95b2b641707cd473902670a65c20008282c09b7e71731d1010a3db6ce24fce7f&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [
+        &quot;D&quot;
+      ],
+      &quot;decision&quot;: &quot;blocked&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;refs&quot;: [],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;3de7ec6f46003ed2baf2e931870b332039a18e62bbfff5ca50646edb191101e5&quot;,
+      &quot;entry_sha256&quot;: &quot;826fcd3b1087f4887f60cd23dcbfab6584837d15ad3d8c92c87f5a471eccba47&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;826fcd3b1087f4887f60cd23dcbfab6584837d15ad3d8c92c87f5a471eccba47&quot;,
+      &quot;record_id&quot;: &quot;f30f3ce76e8c3674927502d3&quot;,
+      &quot;raw_sha256&quot;: &quot;806f4e9656a2059da69607bf54168d7907ccaa0c8791dbac1d97afd94a406fca&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [],
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;evidence_type&quot;: &quot;subject&quot;,
+      &quot;refs&quot;: [],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;39ca90ef018b410abc6d8e5142906b9d1535a5bcf311c92683d47dd3b49d553c&quot;,
+      &quot;entry_sha256&quot;: &quot;a0f7a882113483193c79122838190fe6fee7d2d58f53ff318a004176ac3dcce9&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;a0f7a882113483193c79122838190fe6fee7d2d58f53ff318a004176ac3dcce9&quot;,
+      &quot;record_id&quot;: &quot;33eb974a33f213c0401a46c9&quot;,
+      &quot;raw_sha256&quot;: &quot;806f4e9656a2059da69607bf54168d7907ccaa0c8791dbac1d97afd94a406fca&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [],
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;evidence_type&quot;: &quot;subject&quot;,
+      &quot;refs&quot;: [],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;00b45648c1778a3c8faf0199dcb68e7b75a3a5aaa9702e4c44b493690679e24b&quot;,
+      &quot;entry_sha256&quot;: &quot;7bbd4842608767b014b065b20095500c8c5123c2b4be295465c0be39d3068931&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;7bbd4842608767b014b065b20095500c8c5123c2b4be295465c0be39d3068931&quot;,
+      &quot;record_id&quot;: &quot;b59f5b8ed2ec1e1e8ba91fe3&quot;,
+      &quot;raw_sha256&quot;: &quot;806f4e9656a2059da69607bf54168d7907ccaa0c8791dbac1d97afd94a406fca&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [],
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;evidence_type&quot;: &quot;subject&quot;,
+      &quot;refs&quot;: [],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;e76aae648e4dadfea6e524b1fcc1355bcbdd048683302cabcdeb6e652468ebea&quot;,
+      &quot;entry_sha256&quot;: &quot;547c414b0aeb95423320a5c0bf5743d699303ddc8c37b1aed06e854812b2b337&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;547c414b0aeb95423320a5c0bf5743d699303ddc8c37b1aed06e854812b2b337&quot;,
+      &quot;record_id&quot;: &quot;8282c7574bd9840adfa7d813&quot;,
+      &quot;raw_sha256&quot;: &quot;806f4e9656a2059da69607bf54168d7907ccaa0c8791dbac1d97afd94a406fca&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [],
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;evidence_type&quot;: &quot;subject&quot;,
+      &quot;refs&quot;: [],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;deb23a35747a9cdcdb3991271b43d2c7a1ce9bdf40a697d2b2cb4bee15df15ea&quot;,
+      &quot;entry_sha256&quot;: &quot;c49480b6d3181cdb680d5e1eb35a0f289ee7829b2aaab72a1604ba3331160ef1&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;c49480b6d3181cdb680d5e1eb35a0f289ee7829b2aaab72a1604ba3331160ef1&quot;,
+      &quot;record_id&quot;: &quot;452bb0d3f7f3cf31cf494bd8&quot;,
+      &quot;raw_sha256&quot;: &quot;806f4e9656a2059da69607bf54168d7907ccaa0c8791dbac1d97afd94a406fca&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [],
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;evidence_type&quot;: &quot;subject&quot;,
+      &quot;refs&quot;: [],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;1e7b26682211ece32c1a4663c69890704178b7e6d2b9bc5c9f5ae4492e7b9ff7&quot;,
+      &quot;entry_sha256&quot;: &quot;d9d59a7f00e732fd46554da7a2ba179b2c014766a975e5a8fffc7553e8c2e0e1&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;d9d59a7f00e732fd46554da7a2ba179b2c014766a975e5a8fffc7553e8c2e0e1&quot;,
+      &quot;record_id&quot;: &quot;d15cd0d6f40ba3af71018918&quot;,
+      &quot;raw_sha256&quot;: &quot;f847469bbe1be31e040407815a65ad12df1935e2fcc74f710df4469ec56c08f6&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [
+        &quot;A&quot;,
+        &quot;E&quot;
+      ],
+      &quot;decision&quot;: &quot;blocked&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;refs&quot;: [],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;b60b62c6206080c5839193135c5b6b59c9fad3e09e7a919ffff21b0a9964c81b&quot;,
+      &quot;entry_sha256&quot;: &quot;ea35d9fea93b2da323eb0311c7f2faf8b57b9b0da2d5c5a4ab1c60b00befee50&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;ea35d9fea93b2da323eb0311c7f2faf8b57b9b0da2d5c5a4ab1c60b00befee50&quot;,
+      &quot;record_id&quot;: &quot;23b356bded7a2f33f2ce19dc&quot;,
+      &quot;raw_sha256&quot;: &quot;e4b5b1431a63d9962be52e2fa8ced347c413415765d90ea5489783c21cb15ed7&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [
+        &quot;A&quot;
+      ],
+      &quot;decision&quot;: &quot;reference_only&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;refs&quot;: [],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;430ecd11bb5b3067b4f19c765ef0374ca29c84315e5fd748a69745635289fa19&quot;,
+      &quot;entry_sha256&quot;: &quot;611b4fbc4dd3cdf7d3dc78175423ff02bb70a8649a6da230aa3fd52ac28a35b3&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;611b4fbc4dd3cdf7d3dc78175423ff02bb70a8649a6da230aa3fd52ac28a35b3&quot;,
+      &quot;record_id&quot;: &quot;3847c23138c6ae36004d8a84&quot;,
+      &quot;raw_sha256&quot;: &quot;e4b5b1431a63d9962be52e2fa8ced347c413415765d90ea5489783c21cb15ed7&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [
+        &quot;A&quot;,
+        &quot;B&quot;
+      ],
+      &quot;decision&quot;: &quot;reference_only&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;refs&quot;: [],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;d7627aca8f190e6a1ad67b2fdc42b41ed1efe169cb60324ce1899c6d97e388e1&quot;,
+      &quot;entry_sha256&quot;: &quot;738193390d2724c10e4710e02dc0240a438a5102a2c1a6280720cebabe1d8cf3&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;738193390d2724c10e4710e02dc0240a438a5102a2c1a6280720cebabe1d8cf3&quot;,
+      &quot;record_id&quot;: &quot;7f0459ccac792dc29922a20a&quot;,
+      &quot;raw_sha256&quot;: &quot;e4b5b1431a63d9962be52e2fa8ced347c413415765d90ea5489783c21cb15ed7&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [
+        &quot;C&quot;
+      ],
+      &quot;decision&quot;: &quot;pending&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;refs&quot;: [],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;709228e68c186fddad1b0ad23e2bc5f983005e4588e1c2a84dd2abce0002b60c&quot;,
+      &quot;entry_sha256&quot;: &quot;d0cfb113a28e3b603c8e78e7a15a0025122e3d2e6bc5a8fb6b725ea0b3fcb0fc&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;d0cfb113a28e3b603c8e78e7a15a0025122e3d2e6bc5a8fb6b725ea0b3fcb0fc&quot;,
+      &quot;record_id&quot;: &quot;8e3230cd9d12c5ce26cfb8ab&quot;,
+      &quot;raw_sha256&quot;: &quot;e4b5b1431a63d9962be52e2fa8ced347c413415765d90ea5489783c21cb15ed7&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [
+        &quot;D&quot;
+      ],
+      &quot;decision&quot;: &quot;blocked&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;refs&quot;: [],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;2a3fad8e136826e97603ae93e082aaf96f60d0ff0c153885471800af0d47b393&quot;,
+      &quot;entry_sha256&quot;: &quot;7e08f2dd3a217dcf36c7bf893cedbea5e29da74ff0a35dc8d634136ebb58c4d2&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;7e08f2dd3a217dcf36c7bf893cedbea5e29da74ff0a35dc8d634136ebb58c4d2&quot;,
+      &quot;record_id&quot;: &quot;eaeffcd38094179d6648b63b&quot;,
+      &quot;raw_sha256&quot;: &quot;e4b5b1431a63d9962be52e2fa8ced347c413415765d90ea5489783c21cb15ed7&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [
+        &quot;D&quot;
+      ],
+      &quot;decision&quot;: &quot;blocked&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;refs&quot;: [],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;430ecd11bb5b3067b4f19c765ef0374ca29c84315e5fd748a69745635289fa19&quot;,
+      &quot;entry_sha256&quot;: &quot;05a86747735d934810b841e669658a42484d812e93e7854bdc23f03faf55fad4&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;05a86747735d934810b841e669658a42484d812e93e7854bdc23f03faf55fad4&quot;,
+      &quot;record_id&quot;: &quot;f0bfc97b6e47e034abf2fca1&quot;,
+      &quot;raw_sha256&quot;: &quot;e4b5b1431a63d9962be52e2fa8ced347c413415765d90ea5489783c21cb15ed7&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [
+        &quot;A&quot;
+      ],
+      &quot;decision&quot;: &quot;reference_only&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;refs&quot;: [],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;d9ab045dbb26ffcdab26ca007ab5625006aece5f04427539342d4e5ee46af8c8&quot;,
+      &quot;entry_sha256&quot;: &quot;625fda0e43551f7f7fc8a32f1353a1f8a627bf82a130d1e2e2b7cb82b5ef5ffd&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;625fda0e43551f7f7fc8a32f1353a1f8a627bf82a130d1e2e2b7cb82b5ef5ffd&quot;,
+      &quot;record_id&quot;: &quot;caa2cb1030089b75b63d3c4e&quot;,
+      &quot;raw_sha256&quot;: &quot;eb1d4b7ab4315a58ad3e15fd9ccfab7273f82d1c6eb0fd916f32a153168ae831&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [
+        &quot;C&quot;
+      ],
+      &quot;decision&quot;: &quot;pending&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;refs&quot;: [],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;0c19754cd2d016794d7eaa6c6b3682e55bd91d33307a21f6b0754b5faa2b6c39&quot;,
+      &quot;entry_sha256&quot;: &quot;5569fdcf01024c0811c86b99eb5c04ce204d75ece84a7c791d890b0b6deeadb7&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;5569fdcf01024c0811c86b99eb5c04ce204d75ece84a7c791d890b0b6deeadb7&quot;,
+      &quot;record_id&quot;: &quot;9fc2f6dc31e796e1ee875a49&quot;,
+      &quot;raw_sha256&quot;: &quot;4a23a285be4f880921b389a7893b6713a4dac35c4f53be743cc47c1d063fa82d&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [],
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;evidence_type&quot;: &quot;subject&quot;,
+      &quot;refs&quot;: [],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;853adddb8ef7a7f02d1070c8529d04dd35008ecbe17782b194aafe00befaa10c&quot;,
+      &quot;entry_sha256&quot;: &quot;7706048cb55ad7b1fb88caf9ddb358c071904baadf691bb0b5395cbe88da9d86&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;7706048cb55ad7b1fb88caf9ddb358c071904baadf691bb0b5395cbe88da9d86&quot;,
+      &quot;record_id&quot;: &quot;5a1973c450a21879bb2939c8&quot;,
+      &quot;raw_sha256&quot;: &quot;4a23a285be4f880921b389a7893b6713a4dac35c4f53be743cc47c1d063fa82d&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [],
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;evidence_type&quot;: &quot;subject&quot;,
+      &quot;refs&quot;: [],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;b4f63eb53b76cd2d0490c73939fc826f55451d47e97e8bc2a1dce58a56aa5c99&quot;,
+      &quot;entry_sha256&quot;: &quot;bad57aac6f3b382dcbfcc4e5df2a9058a368a44abc3e6e51e18f448caedbf0c0&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;bad57aac6f3b382dcbfcc4e5df2a9058a368a44abc3e6e51e18f448caedbf0c0&quot;,
+      &quot;record_id&quot;: &quot;ea3244698a314eaeff8b0707&quot;,
+      &quot;raw_sha256&quot;: &quot;4a23a285be4f880921b389a7893b6713a4dac35c4f53be743cc47c1d063fa82d&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [],
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;evidence_type&quot;: &quot;subject&quot;,
+      &quot;refs&quot;: [],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;7bc122f849c86eed38e2836629fdd3c48c5425c562da155509933423dae855b4&quot;,
+      &quot;entry_sha256&quot;: &quot;bbc401a0d46a17434a0d0723eaead488aba59093ca0304b16c109217d4e6790e&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;bbc401a0d46a17434a0d0723eaead488aba59093ca0304b16c109217d4e6790e&quot;,
+      &quot;record_id&quot;: &quot;2f7c0e1dbebe5a890c3a205f&quot;,
+      &quot;raw_sha256&quot;: &quot;4a23a285be4f880921b389a7893b6713a4dac35c4f53be743cc47c1d063fa82d&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [],
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;evidence_type&quot;: &quot;subject&quot;,
+      &quot;refs&quot;: [],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;4b8b1ec1f26cef5acadde6324dc4edf3cf7b4e39f0ff86909709a1582953f2df&quot;,
+      &quot;entry_sha256&quot;: &quot;9960329ccab0412ee8c799c80cbe1d80a0de43c4578326d353cddcdd7163857e&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;9960329ccab0412ee8c799c80cbe1d80a0de43c4578326d353cddcdd7163857e&quot;,
+      &quot;record_id&quot;: &quot;d414ec72ebbb03865059ed17&quot;,
+      &quot;raw_sha256&quot;: &quot;4a23a285be4f880921b389a7893b6713a4dac35c4f53be743cc47c1d063fa82d&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [],
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;evidence_type&quot;: &quot;subject&quot;,
+      &quot;refs&quot;: [],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;1beca45f64fb4ec647a6501f2c17945cfe807967540bdfaaf1380801531f5b94&quot;,
+      &quot;entry_sha256&quot;: &quot;3c1ee40b0b4b16bbb6e777cbcc2ec25e29c21775f35530e97a1bf09614f1fc51&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;3c1ee40b0b4b16bbb6e777cbcc2ec25e29c21775f35530e97a1bf09614f1fc51&quot;,
+      &quot;record_id&quot;: &quot;21389b6922a9962e7d4e51e7&quot;,
+      &quot;raw_sha256&quot;: &quot;f5a57a2ac20d0f6419f8ee351b838cc28f19f953ec014412234516032945f287&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [],
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;refs&quot;: [],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;aa9f6e0168ecb73c2a0dc1e755eb37202aaec8b46e9ee1d23c1372414baf6aa5&quot;,
+      &quot;entry_sha256&quot;: &quot;447d16f610a1773f969bd30591b193ffc0ad336a4a9645a10ebc57be402a6f14&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;447d16f610a1773f969bd30591b193ffc0ad336a4a9645a10ebc57be402a6f14&quot;,
+      &quot;record_id&quot;: &quot;2ff863a97d8b5d215deef5f7&quot;,
+      &quot;raw_sha256&quot;: &quot;5eb01a3d349b97237fd5bd0299f4c940db0046f1e3410c2aa6824c83b7517a6d&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [],
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;evidence_type&quot;: &quot;subject&quot;,
+      &quot;refs&quot;: [],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;01889ce68060795b73ce04f4295d5747d52ba29cc1110a0cf4f40800a42d3192&quot;,
+      &quot;entry_sha256&quot;: &quot;3b4c86cc22f465f6d0ad77fd8a92f4eafe7e5677a28052494e87aca3a3658857&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;3b4c86cc22f465f6d0ad77fd8a92f4eafe7e5677a28052494e87aca3a3658857&quot;,
+      &quot;record_id&quot;: &quot;d2c48696810c81f58f9a4925&quot;,
+      &quot;raw_sha256&quot;: &quot;5eb01a3d349b97237fd5bd0299f4c940db0046f1e3410c2aa6824c83b7517a6d&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [],
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;evidence_type&quot;: &quot;subject&quot;,
+      &quot;refs&quot;: [],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;4a98d314b4925e78685c71e7b185b29dc349c42d1e7165e3bb79dcfcf626659b&quot;,
+      &quot;entry_sha256&quot;: &quot;cec9267066ee82a1b59e519d9a444e694fbb1b2d2b3866989b95c0e450801e1f&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;cec9267066ee82a1b59e519d9a444e694fbb1b2d2b3866989b95c0e450801e1f&quot;,
+      &quot;record_id&quot;: &quot;af9fcaa843c39b49b88110ec&quot;,
+      &quot;raw_sha256&quot;: &quot;5eb01a3d349b97237fd5bd0299f4c940db0046f1e3410c2aa6824c83b7517a6d&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [],
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;evidence_type&quot;: &quot;subject&quot;,
+      &quot;refs&quot;: [],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;01889ce68060795b73ce04f4295d5747d52ba29cc1110a0cf4f40800a42d3192&quot;,
+      &quot;entry_sha256&quot;: &quot;8c3d72cdcca581fe1eae5af13b7ce10baf2c8266be763e61707b5e638337a2a3&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;8c3d72cdcca581fe1eae5af13b7ce10baf2c8266be763e61707b5e638337a2a3&quot;,
+      &quot;record_id&quot;: &quot;55fbe2367d4490e209ad7ec1&quot;,
+      &quot;raw_sha256&quot;: &quot;5eb01a3d349b97237fd5bd0299f4c940db0046f1e3410c2aa6824c83b7517a6d&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [],
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;evidence_type&quot;: &quot;subject&quot;,
+      &quot;refs&quot;: [],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;4a98d314b4925e78685c71e7b185b29dc349c42d1e7165e3bb79dcfcf626659b&quot;,
+      &quot;entry_sha256&quot;: &quot;cdbbd2b86d3c79eb79d8e41e8f4af7ffa0282cf38c08aded24919f040b51a48e&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;cdbbd2b86d3c79eb79d8e41e8f4af7ffa0282cf38c08aded24919f040b51a48e&quot;,
+      &quot;record_id&quot;: &quot;d35b2d77ee71a0bb0537c166&quot;,
+      &quot;raw_sha256&quot;: &quot;5eb01a3d349b97237fd5bd0299f4c940db0046f1e3410c2aa6824c83b7517a6d&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [],
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;evidence_type&quot;: &quot;subject&quot;,
+      &quot;refs&quot;: [],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;01889ce68060795b73ce04f4295d5747d52ba29cc1110a0cf4f40800a42d3192&quot;,
+      &quot;entry_sha256&quot;: &quot;e019a1c24434cd1b9e8dbd9b401fedbe842871ef8ac563afbcf1b378751780c0&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;e019a1c24434cd1b9e8dbd9b401fedbe842871ef8ac563afbcf1b378751780c0&quot;,
+      &quot;record_id&quot;: &quot;0dd626cf716523f2a2228927&quot;,
+      &quot;raw_sha256&quot;: &quot;d0c4203b0b326bc254427b613ff1413ac266d1d1c3718163746c254afdc483fe&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [
+        &quot;A&quot;,
+        &quot;E&quot;
+      ],
+      &quot;decision&quot;: &quot;blocked&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;refs&quot;: [],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;83eb4ec1106526e36231a81a2d9e24d0f49d459065b7224fece8e2edc82901f7&quot;,
+      &quot;entry_sha256&quot;: &quot;96b7753da60521b3b61d5f58e4ef0922cb39353a0f9c51391578bec149156b33&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;96b7753da60521b3b61d5f58e4ef0922cb39353a0f9c51391578bec149156b33&quot;,
+      &quot;record_id&quot;: &quot;63a9a544950c68b61b7425d3&quot;,
+      &quot;raw_sha256&quot;: &quot;1f9fae0966811c041c7866aef4f901cb913e24ee550e890a02f323b7e16f916d&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [
+        &quot;A&quot;
+      ],
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;refs&quot;: [],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;430ecd11bb5b3067b4f19c765ef0374ca29c84315e5fd748a69745635289fa19&quot;,
+      &quot;entry_sha256&quot;: &quot;36c032756eeb93b1813e7782724f52e1ca7c06ecc3d0768483e03d4d6959d631&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;36c032756eeb93b1813e7782724f52e1ca7c06ecc3d0768483e03d4d6959d631&quot;,
+      &quot;record_id&quot;: &quot;ce9b97281588041383f7414e&quot;,
+      &quot;raw_sha256&quot;: &quot;1f9fae0966811c041c7866aef4f901cb913e24ee550e890a02f323b7e16f916d&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [
+        &quot;A&quot;,
+        &quot;B&quot;
+      ],
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;refs&quot;: [],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;b60b62c6206080c5839193135c5b6b59c9fad3e09e7a919ffff21b0a9964c81b&quot;,
+      &quot;entry_sha256&quot;: &quot;c04b3d5e900471b1064a7be04f0053b87634b1394eb0177511f96d00d51593cb&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;c04b3d5e900471b1064a7be04f0053b87634b1394eb0177511f96d00d51593cb&quot;,
+      &quot;record_id&quot;: &quot;77fcb8829d74cf203ff2ca78&quot;,
+      &quot;raw_sha256&quot;: &quot;1f9fae0966811c041c7866aef4f901cb913e24ee550e890a02f323b7e16f916d&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [
+        &quot;C&quot;
+      ],
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;refs&quot;: [],
+      &quot;arbitration&quot;: &quot;accepted_demo&quot;,
+      &quot;normalized_sha256&quot;: &quot;709228e68c186fddad1b0ad23e2bc5f983005e4588e1c2a84dd2abce0002b60c&quot;,
+      &quot;entry_sha256&quot;: &quot;8029511f409605b1a38ff8e2b22f391c4ea5c53d94290f9b1b88b721c1b21f8a&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;8029511f409605b1a38ff8e2b22f391c4ea5c53d94290f9b1b88b721c1b21f8a&quot;,
+      &quot;record_id&quot;: &quot;d7d40e46414957dc5f2d855c&quot;,
+      &quot;raw_sha256&quot;: &quot;1f9fae0966811c041c7866aef4f901cb913e24ee550e890a02f323b7e16f916d&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [],
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;refs&quot;: [],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;e46e1ef2945f39ab4de716fb24d98a482a5b71056a67ec66eb4d4b8d8d1052e7&quot;,
+      &quot;entry_sha256&quot;: &quot;73ee27b067af3e5e5f13d2e0ec688115459e00e3f248cf21d6022d37b90a1f69&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;73ee27b067af3e5e5f13d2e0ec688115459e00e3f248cf21d6022d37b90a1f69&quot;,
+      &quot;record_id&quot;: &quot;07adca3eba809ffd87d33bac&quot;,
+      &quot;raw_sha256&quot;: &quot;1f9fae0966811c041c7866aef4f901cb913e24ee550e890a02f323b7e16f916d&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [
+        &quot;A&quot;,
+        &quot;D&quot;
+      ],
+      &quot;decision&quot;: &quot;blocked&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;refs&quot;: [],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;2a3fad8e136826e97603ae93e082aaf96f60d0ff0c153885471800af0d47b393&quot;,
+      &quot;entry_sha256&quot;: &quot;a27e0b9f9cd7e2747b31b2ca3ec9933b169df2a7f338b6706f619a7a5c3066a4&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;a27e0b9f9cd7e2747b31b2ca3ec9933b169df2a7f338b6706f619a7a5c3066a4&quot;,
+      &quot;record_id&quot;: &quot;8cdc50681ef6efa517d0aa15&quot;,
+      &quot;raw_sha256&quot;: &quot;1f9fae0966811c041c7866aef4f901cb913e24ee550e890a02f323b7e16f916d&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [
+        &quot;D&quot;
+      ],
+      &quot;decision&quot;: &quot;blocked&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;refs&quot;: [],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;7076369f21679fc9051ae4a1fa2140b4e89b1eba94cdc61e882209204ea447e3&quot;,
+      &quot;entry_sha256&quot;: &quot;a2384bbf35d44c743a9834ef8d3b717b02337af35afb51c663758825368bee56&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;a2384bbf35d44c743a9834ef8d3b717b02337af35afb51c663758825368bee56&quot;,
+      &quot;record_id&quot;: &quot;a7a817ef67419751b41ebde6&quot;,
+      &quot;raw_sha256&quot;: &quot;1f9fae0966811c041c7866aef4f901cb913e24ee550e890a02f323b7e16f916d&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [
+        &quot;A&quot;
+      ],
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;refs&quot;: [],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;d9ab045dbb26ffcdab26ca007ab5625006aece5f04427539342d4e5ee46af8c8&quot;,
+      &quot;entry_sha256&quot;: &quot;6bf1ee467da708fb9f3a70470a1854f4042019e40f4d7426e7cd33cb7f6b3484&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;6bf1ee467da708fb9f3a70470a1854f4042019e40f4d7426e7cd33cb7f6b3484&quot;,
+      &quot;record_id&quot;: &quot;d4a08425e5f3720aee814e3d&quot;,
+      &quot;raw_sha256&quot;: &quot;1f9fae0966811c041c7866aef4f901cb913e24ee550e890a02f323b7e16f916d&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [
+        &quot;A&quot;
+      ],
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;refs&quot;: [],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;d7627aca8f190e6a1ad67b2fdc42b41ed1efe169cb60324ce1899c6d97e388e1&quot;,
+      &quot;entry_sha256&quot;: &quot;bdb6b567da1d497a5b2b684c8344a85788bc737b6e10988de1f078e65ab29ef6&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;bdb6b567da1d497a5b2b684c8344a85788bc737b6e10988de1f078e65ab29ef6&quot;,
+      &quot;record_id&quot;: &quot;1ab66b81ac29aa54ad254235&quot;,
+      &quot;raw_sha256&quot;: &quot;80ac0568cb3b68db1c99ea2b120d9a651ea8c394b5355f00ec887a82217cd4c8&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [
+        &quot;C&quot;
+      ],
+      &quot;decision&quot;: &quot;rejected&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;refs&quot;: [],
+      &quot;arbitration&quot;: &quot;rejected_demo&quot;,
+      &quot;normalized_sha256&quot;: &quot;0c19754cd2d016794d7eaa6c6b3682e55bd91d33307a21f6b0754b5faa2b6c39&quot;,
+      &quot;entry_sha256&quot;: &quot;8c5cb84c8c28bb8a41c2f811ceada7f37123bd268064c48dbadaeda56336144b&quot;
+    },
+    {
+      &quot;prev_sha256&quot;: &quot;8c5cb84c8c28bb8a41c2f811ceada7f37123bd268064c48dbadaeda56336144b&quot;,
+      &quot;record_id&quot;: &quot;0508d0dda9d588ec70fec48d&quot;,
+      &quot;raw_sha256&quot;: &quot;7cd186ac008a1ba19a8e3efddb5765d74726188e91d920d6c5d06e86f26885fb&quot;,
+      &quot;rule_version&quot;: &quot;poc0-2026-12-23-v1&quot;,
+      &quot;flags&quot;: [],
+      &quot;decision&quot;: &quot;demo_eligible&quot;,
+      &quot;evidence_type&quot;: &quot;source_observation&quot;,
+      &quot;refs&quot;: [],
+      &quot;arbitration&quot;: &quot;&quot;,
+      &quot;normalized_sha256&quot;: &quot;b53ced435f9d46b4ef4984ca985b7ccc24a7be742895eb3fae0f68d78edf533d&quot;,
+      &quot;entry_sha256&quot;: &quot;5ae3787ca8a2182afdc9ab3955d451bedfd6b14e0115a1e7b837dd09facb79f9&quot;
+    }
+  ],
+  &quot;audit_head&quot;: &quot;5ae3787ca8a2182afdc9ab3955d451bedfd6b14e0115a1e7b837dd09facb79f9&quot;,
+  &quot;snapshot_sha256&quot;: &quot;ce355c714a9153e5c5f1fb53c6016c38f362800d18fd531cfa309c3fa8e1c6cc&quot;,
+  &quot;note&quot;: &quot;All gates are demonstration only; zero clinical or training release.&quot;
+}</pre><script>if(location.hash){const q=document.getElementById(location.hash.slice(1));if(q&&q.tagName==="DETAILS")q.open=true;}</script><p><a href="../reviewed/report.json" download>另行下载原文件</a></p><footer>MODM POC0 v0.3 · 公开样例与治理试验展示。未进行全面标准合规验证、临床判定或训练授权。HL7®、FHIR® 为 Health Level Seven International 注册商标，不代表其背书。</footer></main></body></html>

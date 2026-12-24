@@ -1,0 +1,206 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>public-evidence.json</title><link rel="stylesheet" href="../style.css"></head><body><header><nav><strong>MODM / POC0</strong><a href="../">总览</a><a href="../sdtm/">SDTM</a><a href="../adam/">ADaM</a><a href="../omop/">OMOP</a><a href="../fhir/">FHIR</a></nav></header><main><p><a href="../">返回总览</a></p><div class="eyebrow">SOURCE / 在线数据检视</div><h1>public-evidence.json</h1><div class="notice">本次补充的官方来源核查结果、最小字段事实节选与计算统计。不是完整标准词表或原始数据包。<br>SHA-256: <code>7a576c4932358aa40843c22a436dfe5ab13be32e6694f29600f5caae4dfaf6c7</code></div><pre class="codeblock">{
+  &quot;SDTM&quot;: {
+    &quot;source_url&quot;: &quot;https://evs.nci.nih.gov/ftp1/CDISC/SDTM/&quot;,
+    &quot;source_file&quot;: &quot;SDTM Terminology.txt&quot;,
+    &quot;sha256&quot;: &quot;9e8117a90e28e5aade3ac2d52fe1b60adfcccc92a8894891f04ad05c7cf1f88d&quot;,
+    &quot;terminology&quot;: {
+      &quot;GLUC&quot;: &quot;C105585&quot;,
+      &quot;GLUCPE&quot;: &quot;C163446&quot;,
+      &quot;GLUCWBE&quot;: &quot;C176296&quot;
+    },
+    &quot;authored_candidate_mapping_cases&quot;: [
+      {
+        &quot;raw&quot;: &quot;血糖 / GLU&quot;,
+        &quot;context&quot;: &quot;血清；普通生化测量&quot;,
+        &quot;candidate&quot;: &quot;GLUC&quot;,
+        &quot;nci_code&quot;: &quot;C105585&quot;,
+        &quot;disposition&quot;: &quot;候选映射，待业务规则确认&quot;,
+        &quot;preserve&quot;: &quot;保留 LBSPEC、检测方法、时间及原始名称&quot;,
+        &quot;origin&quot;: &quot;合成场景：明确通用葡萄糖测量&quot;
+      },
+      {
+        &quot;raw&quot;: &quot;CGM estimated glucose&quot;,
+        &quot;context&quot;: &quot;组织液；算法给出血浆等效值&quot;,
+        &quot;candidate&quot;: &quot;GLUCPE&quot;,
+        &quot;nci_code&quot;: &quot;C163446&quot;,
+        &quot;disposition&quot;: &quot;候选映射，待业务规则确认&quot;,
+        &quot;preserve&quot;: &quot;保留设备、算法、时间、标本&quot;,
+        &quot;origin&quot;: &quot;基于 CDISC 公开 CGM 实例设计的测试&quot;
+      },
+      {
+        &quot;raw&quot;: &quot;Whole blood equivalent glucose&quot;,
+        &quot;context&quot;: &quot;明确全血等效结果&quot;,
+        &quot;candidate&quot;: &quot;GLUCWBE&quot;,
+        &quot;nci_code&quot;: &quot;C176296&quot;,
+        &quot;disposition&quot;: &quot;候选映射，待业务规则确认&quot;,
+        &quot;preserve&quot;: &quot;保留等效口径，不与血浆等效值自动合并&quot;,
+        &quot;origin&quot;: &quot;合成场景：明确全血等效量&quot;
+      },
+      {
+        &quot;raw&quot;: &quot;血糖&quot;,
+        &quot;context&quot;: &quot;标本、检测方法、口径未提供&quot;,
+        &quot;candidate&quot;: null,
+        &quot;nci_code&quot;: null,
+        &quot;disposition&quot;: &quot;待专家复核&quot;,
+        &quot;preserve&quot;: &quot;不自行推断；请求原报告、设备或方法&quot;,
+        &quot;origin&quot;: &quot;合成场景：术语歧义&quot;
+      }
+    ],
+    &quot;official_cgm_reference&quot;: &quot;https://www.cdisc.org/kb/examples/adam-bds-average-glucose-measurements-113590324&quot;,
+    &quot;notes&quot;: &quot;术语来自实际下载 NCI 表；映射场景由项目构造，非正式自动术语模型或 CDISC 数据集转换。&quot;
+  },
+  &quot;ADaM&quot;: {
+    &quot;source_url&quot;: &quot;https://www.cdisc.org/kb/examples/adam-bds-average-glucose-measurements-113590324&quot;,
+    &quot;printed_example_arithmetic_checks&quot;: [
+      {
+        &quot;parameter&quot;: &quot;AVGGL24H&quot;,
+        &quot;AVAL&quot;: &quot;107.7&quot;,
+        &quot;BASE&quot;: &quot;113.7&quot;,
+        &quot;published_CHG&quot;: &quot;-6.2&quot;,
+        &quot;recomputed_CHG&quot;: &quot;-6.0&quot;,
+        &quot;difference&quot;: &quot;0.2&quot;,
+        &quot;status&quot;: &quot;显示值不一致：待核查&quot;
+      },
+      {
+        &quot;parameter&quot;: &quot;AVGGL4H&quot;,
+        &quot;AVAL&quot;: &quot;107.8&quot;,
+        &quot;BASE&quot;: &quot;112.5&quot;,
+        &quot;published_CHG&quot;: &quot;-4.7&quot;,
+        &quot;recomputed_CHG&quot;: &quot;-4.7&quot;,
+        &quot;difference&quot;: &quot;0.0&quot;,
+        &quot;status&quot;: &quot;显示值一致&quot;
+      },
+      {
+        &quot;parameter&quot;: &quot;AVGGL2W&quot;,
+        &quot;AVAL&quot;: &quot;101.6&quot;,
+        &quot;BASE&quot;: &quot;104.0&quot;,
+        &quot;published_CHG&quot;: &quot;-2.4&quot;,
+        &quot;recomputed_CHG&quot;: &quot;-2.4&quot;,
+        &quot;difference&quot;: &quot;0.0&quot;,
+        &quot;status&quot;: &quot;显示值一致&quot;
+      }
+    ],
+    &quot;source_scope&quot;: &quot;CDISC网页公开示例中的3个事实数字组合，仅核对显示值；没有完整CGM输入、分析程序或更高精度数据；不判定源数据错误。&quot;
+  },
+  &quot;OMOP&quot;: {
+    &quot;source_url&quot;: &quot;https://github.com/OHDSI/EunomiaDatasets/tree/main/datasets/Synthea27Nj&quot;,
+    &quot;file&quot;: &quot;Synthea27Nj_5.4.zip&quot;,
+    &quot;sha256&quot;: &quot;cdd3971be325e17b0e872bf4560711ab4c346917ecb079e2faf32badb55cb693&quot;,
+    &quot;cdm_version&quot;: &quot;5.4&quot;,
+    &quot;vocabulary_version&quot;: &quot;v5.0 09-APR-22* (shard)&quot;,
+    &quot;counts&quot;: {
+      &quot;persons&quot;: 28,
+      &quot;measurements&quot;: 10040,
+      &quot;visit_records&quot;: 1791,
+      &quot;measurement_concept_link&quot;: 10040,
+      &quot;standard_measurement_concept&quot;: 10040,
+      &quot;person_link&quot;: 10040,
+      &quot;visit_link&quot;: 10040,
+      &quot;unit_zero&quot;: 1637,
+      &quot;unit_zero_with_source&quot;: 736,
+      &quot;unit_zero_no_source&quot;: 901
+    },
+    &quot;selected_measurement_field_extracts&quot;: [
+      {
+        &quot;measurement_id&quot;: &quot;1&quot;,
+        &quot;person_id&quot;: &quot;1&quot;,
+        &quot;measurement_date&quot;: &quot;2013-05-17&quot;,
+        &quot;measurement_source_value&quot;: &quot;29463-7&quot;,
+        &quot;measurement_concept_id&quot;: &quot;3025315&quot;,
+        &quot;value_as_number&quot;: &quot;48.1&quot;,
+        &quot;unit_source_value&quot;: &quot;kg&quot;,
+        &quot;unit_concept_id&quot;: &quot;9529&quot;,
+        &quot;visit_occurrence_id&quot;: &quot;38&quot;
+      },
+      {
+        &quot;measurement_id&quot;: &quot;1229&quot;,
+        &quot;person_id&quot;: &quot;7&quot;,
+        &quot;measurement_date&quot;: &quot;2018-04-13&quot;,
+        &quot;measurement_source_value&quot;: &quot;1920-8&quot;,
+        &quot;measurement_concept_id&quot;: &quot;3013721&quot;,
+        &quot;value_as_number&quot;: &quot;26.4&quot;,
+        &quot;unit_source_value&quot;: &quot;U/L&quot;,
+        &quot;unit_concept_id&quot;: &quot;0&quot;,
+        &quot;visit_occurrence_id&quot;: &quot;203&quot;
+      },
+      {
+        &quot;measurement_id&quot;: &quot;2&quot;,
+        &quot;person_id&quot;: &quot;1&quot;,
+        &quot;measurement_date&quot;: &quot;2015-05-29&quot;,
+        &quot;measurement_source_value&quot;: &quot;72514-3&quot;,
+        &quot;measurement_concept_id&quot;: &quot;43055141&quot;,
+        &quot;value_as_number&quot;: &quot;1.0&quot;,
+        &quot;unit_source_value&quot;: &quot;{score}&quot;,
+        &quot;unit_concept_id&quot;: &quot;0&quot;,
+        &quot;visit_occurrence_id&quot;: &quot;31&quot;
+      },
+      {
+        &quot;measurement_id&quot;: &quot;62&quot;,
+        &quot;person_id&quot;: &quot;1&quot;,
+        &quot;measurement_date&quot;: &quot;2005-05-07&quot;,
+        &quot;measurement_source_value&quot;: &quot;117015009&quot;,
+        &quot;measurement_concept_id&quot;: &quot;4024958&quot;,
+        &quot;value_as_number&quot;: &quot;&quot;,
+        &quot;unit_source_value&quot;: &quot;&quot;,
+        &quot;unit_concept_id&quot;: &quot;0&quot;,
+        &quot;visit_occurrence_id&quot;: &quot;16&quot;
+      }
+    ],
+    &quot;unit_zero_source_categories&quot;: {
+      &quot;{score}&quot;: 471,
+      &quot;n/a&quot;: 7,
+      &quot;（空）&quot;: 901,
+      &quot;kU/L&quot;: 75,
+      &quot;U/L&quot;: 156,
+      &quot;{T-score}&quot;: 3,
+      &quot;{nominal}&quot;: 24
+    },
+    &quot;notes&quot;: &quot;OHDSI 自带的 Synthea 公开合成人群，不是实际患者。只在本地检查归档，不转载整包或标准词表。0 不等于错误。&quot;
+  },
+  &quot;FHIR&quot;: {
+    &quot;source_url&quot;: &quot;https://hl7.org/fhir/R4/observation-example-bloodpressure.json.html&quot;,
+    &quot;file&quot;: &quot;observation-example-bloodpressure.json&quot;,
+    &quot;sha256&quot;: &quot;458ed58f88940fd4479bc7e9a2b8340f7353549ae40ac8c9146eef77b500e06c&quot;,
+    &quot;panel_code&quot;: &quot;85354-9&quot;,
+    &quot;subject_ref&quot;: &quot;Patient/example&quot;,
+    &quot;performer_ref&quot;: &quot;Practitioner/example&quot;,
+    &quot;body_site_code&quot;: &quot;368209003&quot;,
+    &quot;components&quot;: [
+      {
+        &quot;parent_resource&quot;: &quot;blood-pressure&quot;,
+        &quot;subject_ref&quot;: &quot;Patient/example&quot;,
+        &quot;effective&quot;: &quot;2012-09-17&quot;,
+        &quot;status&quot;: &quot;final&quot;,
+        &quot;loinc&quot;: &quot;8480-6&quot;,
+        &quot;value&quot;: 107,
+        &quot;unit&quot;: &quot;mmHg&quot;,
+        &quot;unit_code&quot;: &quot;mm[Hg]&quot;,
+        &quot;unit_system&quot;: &quot;http://unitsofmeasure.org&quot;,
+        &quot;coding_systems&quot;: [
+          &quot;http://loinc.org&quot;,
+          &quot;http://snomed.info/sct&quot;,
+          &quot;http://acme.org/devices/clinical-codes&quot;
+        ],
+        &quot;interpretation_code&quot;: &quot;N&quot;,
+        &quot;source_path&quot;: &quot;Observation.component[0]&quot;
+      },
+      {
+        &quot;parent_resource&quot;: &quot;blood-pressure&quot;,
+        &quot;subject_ref&quot;: &quot;Patient/example&quot;,
+        &quot;effective&quot;: &quot;2012-09-17&quot;,
+        &quot;status&quot;: &quot;final&quot;,
+        &quot;loinc&quot;: &quot;8462-4&quot;,
+        &quot;value&quot;: 60,
+        &quot;unit&quot;: &quot;mmHg&quot;,
+        &quot;unit_code&quot;: &quot;mm[Hg]&quot;,
+        &quot;unit_system&quot;: &quot;http://unitsofmeasure.org&quot;,
+        &quot;coding_systems&quot;: [
+          &quot;http://loinc.org&quot;
+        ],
+        &quot;interpretation_code&quot;: &quot;L&quot;,
+        &quot;source_path&quot;: &quot;Observation.component[1]&quot;
+      }
+    ],
+    &quot;notes&quot;: &quot;官方说明性示例，提取组件并保留父资源与编码系统，未加载独立 Patient/Practitioner 资源；仅参考，不释放训练。&quot;
+  }
+}</pre><script>if(location.hash){const q=document.getElementById(location.hash.slice(1));if(q&&q.tagName==="DETAILS")q.open=true;}</script><p><a href="../public-evidence.json" download>另行下载原文件</a></p><footer>MODM POC0 v0.3 · 公开样例与治理试验展示。未进行全面标准合规验证、临床判定或训练授权。HL7®、FHIR® 为 Health Level Seven International 注册商标，不代表其背书。</footer></main></body></html>
