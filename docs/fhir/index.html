@@ -1,0 +1,666 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FHIR | 医疗数据交换资源</title><link rel="stylesheet" href="../style.css"></head><body><header><nav><strong>MODM / POC0</strong><a href="../">总览</a><a href="../sdtm/">SDTM</a><a href="../adam/">ADaM</a><a href="../omop/">OMOP</a><a aria-current="page" href="../fhir/">FHIR</a></nav></header><main><div class="eyebrow">HL7 FHIR R4 4.0.1</div><h1>FHIR · 医疗数据交换资源</h1><p class="muted">Fast Healthcare Interoperability Resources</p><p class="lead">以结构化资源和接口交换临床信息，例如将 Patient 与检验、生命体征 Observation 关联。</p><p><b>典型使用者：</b>医疗机构、医疗软件、科研数据平台</p><section class="section"><h2>应用场景与本次验证</h2><div class="box">检查资源引用、状态、时间、数量和单位；保留官方示例与模拟数据的区别。</div></section><section class="section"><h2>数据从哪里来</h2><div class="box"><p>自建模拟输入 13 条，另有 HL7 官方公开 Observation JSON 示例 1 条（并非真实患者数据）。</p><p>标准参考：<a href="https://hl7.org/fhir/R4/observation.html">HL7 FHIR R4 4.0.1 官方规范</a>。 <a href="https://hl7.org/fhir/R4/observation-example.json">HL7 官方样例原址</a> · <a href="https://hl7.org/fhir/R4/license.html">许可说明</a></p><p>本次输入文件（可逐一打开）：</p><ul><li><a href="../raw/fhir_observation_low_conf.json">fhir_observation_low_conf.json</a></li><li><a href="../raw/fhir_observation_v1.json">fhir_observation_v1.json</a></li><li><a href="../raw/fhir_observation_v2.json">fhir_observation_v2.json</a></li><li><a href="../raw/fhir_patient.json">fhir_patient.json</a></li><li><a href="../raw/hl7_r4_observation_example.json">hl7_r4_observation_example.json</a></li></ul><p><a href="../raw/manifest.json">输入文件清单与校验哈希</a></p></div></section><div class="proof" id="comparison"><div class="eyebrow">FHIR / 本次真实运行的演示输入与输出</div><h2>原始数据 → 治理结果</h2><p><b>样例来源：</b><a href="../raw/fhir_observation_v1.json">fhir_observation_v1.json</a>　#2（自建模拟输入，原始文件可打开核对）</p><div class="pairs"><div class="pane"><h3>治理前 · 原始字段</h3><pre>{
+  &quot;resourceType&quot;: &quot;Observation&quot;,
+  &quot;id&quot;: &quot;obs2&quot;,
+  &quot;meta&quot;: {
+    &quot;versionId&quot;: &quot;1&quot;
+  },
+  &quot;status&quot;: &quot;final&quot;,
+  &quot;code&quot;: {
+    &quot;coding&quot;: [
+      {
+        &quot;system&quot;: &quot;urn:synthetic:local&quot;,
+        &quot;code&quot;: &quot;GLUC&quot;
+      }
+    ]
+  },
+  &quot;subject&quot;: {
+    &quot;reference&quot;: &quot;Patient/syn-1&quot;
+  },
+  &quot;effectiveDateTime&quot;: &quot;2026-01-02&quot;,
+  &quot;valueQuantity&quot;: {
+    &quot;value&quot;: 95,
+    &quot;unit&quot;: &quot;mg/dl&quot;,
+    &quot;system&quot;: &quot;http://unitsofmeasure.org&quot;,
+    &quot;code&quot;: &quot;mg/dl&quot;
+  }
+}</pre></div><div class="pane"><h3>治理后 · MODM 治理记录（字段节选）</h3><pre>{
+  &quot;normal_value&quot;: &quot;95&quot;,
+  &quot;normal_unit&quot;: &quot;mg/dL&quot;,
+  &quot;decision&quot;: &quot;demo_eligible&quot;,
+  &quot;source_file&quot;: &quot;fhir_observation_v1.json&quot;,
+  &quot;source_row&quot;: 2,
+  &quot;refs&quot;: [],
+  &quot;training_release&quot;: false
+}</pre></div></div><div class="scroll"><table><thead><tr><th>对象 / 观测</th><th>原始值</th><th>规范值</th><th>初始 → 复核后</th><th>原始文件 / 记录</th></tr></thead><tbody><tr><td>Patient/syn-1<br><small>Observation · urn:synthetic:local|GLUC</small></td><td>95 mg/dl</td><td>95 mg/dL</td><td><span class="status demo_eligible">演示通过</span> → <span class="status demo_eligible">演示通过</span></td><td><a href="../raw/fhir_observation_v1.json">fhir_observation_v1.json</a>　#2</td></tr><tr><td>Patient/syn-2<br><small>Observation · urn:synthetic:local|GLUC</small></td><td>92 mg/dL</td><td>92 mg/dL</td><td><span class="status pending">待复核</span> → <span class="status pending">待复核</span></td><td><a href="../raw/fhir_observation_v1.json">fhir_observation_v1.json</a>　#3</td></tr><tr><td>Patient/syn-2<br><small>Observation · urn:synthetic:local|GLUC</small></td><td>112 mg/dL</td><td>112 mg/dL</td><td><span class="status pending">待复核</span> → <span class="status pending">待复核</span></td><td><a href="../raw/fhir_observation_v2.json">fhir_observation_v2.json</a>　#1</td></tr><tr><td>Patient/example<br><small>Observation · http://loinc.org|29463-7</small></td><td>185 [lb_av]</td><td>185 [lb_av]</td><td><span class="status blocked">阻断</span> → <span class="status blocked">阻断</span></td><td><a href="../raw/hl7_r4_observation_example.json">hl7_r4_observation_example.json</a>　#1</td></tr></tbody></table></div><p>单位规范化后可过演示门禁；冲突仍待复核。HL7 官方体重示例 185 [lb_av]，因关联 Patient 未加载而阻断，仅作参考。</p></div><section class="section"><h2>官方公开样例：体重 Observation</h2><div class="pairs"><div class="pane"><h3>原始 JSON（节选）</h3><pre>{
+  &quot;resourceType&quot;: &quot;Observation&quot;,
+  &quot;id&quot;: &quot;example&quot;,
+  &quot;status&quot;: &quot;final&quot;,
+  &quot;subject&quot;: {
+    &quot;reference&quot;: &quot;Patient/example&quot;
+  },
+  &quot;valueQuantity&quot;: {
+    &quot;value&quot;: 185,
+    &quot;unit&quot;: &quot;lbs&quot;,
+    &quot;system&quot;: &quot;http://unitsofmeasure.org&quot;,
+    &quot;code&quot;: &quot;[lb_av]&quot;
+  }
+}</pre><a href="../raw/hl7_r4_observation_example.json">完整原文件</a></div><div class="pane"><h3>治理结果</h3><pre>{
+  &quot;record_id&quot;: &quot;8a85dc6e3b84218ccfec9b7e&quot;,
+  &quot;model&quot;: &quot;FHIR&quot;,
+  &quot;domain&quot;: &quot;Observation&quot;,
+  &quot;subject&quot;: &quot;Patient/example&quot;,
+  &quot;normal_value&quot;: &quot;185&quot;,
+  &quot;normal_unit&quot;: &quot;[lb_av]&quot;,
+  &quot;flags&quot;: [
+    &quot;D&quot;
+  ],
+  &quot;decision&quot;: &quot;blocked&quot;,
+  &quot;source_file&quot;: &quot;hl7_r4_observation_example.json&quot;,
+  &quot;source_row&quot;: 1,
+  &quot;source_sha&quot;: &quot;95b2b641707cd473902670a65c20008282c09b7e71731d1010a3db6ce24fce7f&quot;,
+  &quot;refs&quot;: [],
+  &quot;issues&quot;: [
+    &quot;Patient reference unresolved&quot;
+  ],
+  &quot;training_release&quot;: false
+}</pre></div></div></section><section class="section"><h2>治理前后截图</h2><p class="muted">从上述实际输入与输出对照页面直接截取，点击可放大。</p><a href="comparison.png"><img class="shot" src="comparison.png" alt="FHIR 原始数据与治理后记录对照截图"></a></section><section class="section"><h2>本类治理结果</h2><div class="stats"><div class="stat"><strong>14</strong>输入记录（含主体）</div><div class="stat"><strong>7 → 7</strong>初始 → 复核后演示通过</div><div class="stat"><strong>2</strong>复核后仍待复核</div></div><div class="scroll"><table><thead><tr><th>状态</th><th>初始质量分流</th><th>模拟复核后</th></tr></thead><tbody><tr><td><span class="status demo_eligible">演示通过</span></td><td>7</td><td>7</td></tr><tr><td><span class="status blocked">阻断</span></td><td>5</td><td>5</td></tr><tr><td><span class="status pending">待复核</span></td><td>2</td><td>2</td></tr></tbody></table></div><p class="muted">通过仅表示满足当前演示规则，真实训练释放为 0。状态互斥，标签可重叠。</p></section><section class="section"><h2>逐条证据（仅 FHIR）</h2><div class="scroll"><table><thead><tr><th>对象 / 域</th><th>输入来源</th><th>原始 → 规范值</th><th>门禁 前 → 后</th><th>证据与规则</th></tr></thead><tbody><tr><td>Patient/syn-5<br><small>Observation</small></td><td><a href="../raw/fhir_observation_low_conf.json">fhir_observation_low_conf.json</a>　#1</td><td>95 mg/dL → 95 mg/dL</td><td><span class="status blocked">阻断</span> → <span class="status blocked">阻断</span></td><td><details><summary>查看详情</summary><pre>{
+  &quot;raw&quot;: {
+    &quot;resourceType&quot;: &quot;Observation&quot;,
+    &quot;id&quot;: &quot;obs7&quot;,
+    &quot;meta&quot;: {
+      &quot;versionId&quot;: &quot;1&quot;
+    },
+    &quot;status&quot;: &quot;final&quot;,
+    &quot;code&quot;: {
+      &quot;coding&quot;: [
+        {
+          &quot;system&quot;: &quot;urn:synthetic:local&quot;,
+          &quot;code&quot;: &quot;GLUC&quot;
+        }
+      ]
+    },
+    &quot;subject&quot;: {
+      &quot;reference&quot;: &quot;Patient/syn-5&quot;
+    },
+    &quot;effectiveDateTime&quot;: &quot;2026-01-03&quot;,
+    &quot;valueQuantity&quot;: {
+      &quot;value&quot;: 95,
+      &quot;unit&quot;: &quot;mg/dL&quot;,
+      &quot;system&quot;: &quot;http://unitsofmeasure.org&quot;,
+      &quot;code&quot;: &quot;mg/dL&quot;
+    }
+  },
+  &quot;baseline&quot;: [
+    &quot;extraction confidence below demonstrator threshold&quot;,
+    &quot;same subject/test, different observation conditions; retain separately&quot;
+  ],
+  &quot;reviewed&quot;: {
+    &quot;record_id&quot;: &quot;4ad86e50a77c175b71c8aef0&quot;,
+    &quot;model&quot;: &quot;FHIR&quot;,
+    &quot;domain&quot;: &quot;Observation&quot;,
+    &quot;subject&quot;: &quot;Patient/syn-5&quot;,
+    &quot;normal_value&quot;: &quot;95&quot;,
+    &quot;normal_unit&quot;: &quot;mg/dL&quot;,
+    &quot;flags&quot;: [
+      &quot;E&quot;,
+      &quot;A&quot;
+    ],
+    &quot;decision&quot;: &quot;blocked&quot;,
+    &quot;source_file&quot;: &quot;fhir_observation_low_conf.json&quot;,
+    &quot;source_row&quot;: 1,
+    &quot;source_sha&quot;: &quot;c30c6262559db8bf6447a7233c311df2e530ba85edb11fd484ab8ba4a85b6fe6&quot;,
+    &quot;refs&quot;: [],
+    &quot;issues&quot;: [
+      &quot;extraction confidence below demonstrator threshold&quot;,
+      &quot;same subject/test, different observation conditions; retain separately&quot;
+    ],
+    &quot;training_release&quot;: false
+  }
+}</pre></details></td></tr><tr><td>Patient/syn-1<br><small>Observation</small></td><td><a href="../raw/fhir_observation_v1.json">fhir_observation_v1.json</a>　#1</td><td>90 mg/dL → 9E+1 mg/dL</td><td><span class="status demo_eligible">演示通过</span> → <span class="status demo_eligible">演示通过</span></td><td><details><summary>查看详情</summary><pre>{
+  &quot;raw&quot;: {
+    &quot;resourceType&quot;: &quot;Observation&quot;,
+    &quot;id&quot;: &quot;obs1&quot;,
+    &quot;meta&quot;: {
+      &quot;versionId&quot;: &quot;1&quot;
+    },
+    &quot;status&quot;: &quot;final&quot;,
+    &quot;code&quot;: {
+      &quot;coding&quot;: [
+        {
+          &quot;system&quot;: &quot;urn:synthetic:local&quot;,
+          &quot;code&quot;: &quot;GLUC&quot;
+        }
+      ]
+    },
+    &quot;subject&quot;: {
+      &quot;reference&quot;: &quot;Patient/syn-1&quot;
+    },
+    &quot;effectiveDateTime&quot;: &quot;2026-01-01&quot;,
+    &quot;valueQuantity&quot;: {
+      &quot;value&quot;: 90,
+      &quot;unit&quot;: &quot;mg/dL&quot;,
+      &quot;system&quot;: &quot;http://unitsofmeasure.org&quot;,
+      &quot;code&quot;: &quot;mg/dL&quot;
+    }
+  },
+  &quot;baseline&quot;: [
+    &quot;same subject/test, different observation conditions; retain separately&quot;
+  ],
+  &quot;reviewed&quot;: {
+    &quot;record_id&quot;: &quot;df62a70c5af427ab107ba761&quot;,
+    &quot;model&quot;: &quot;FHIR&quot;,
+    &quot;domain&quot;: &quot;Observation&quot;,
+    &quot;subject&quot;: &quot;Patient/syn-1&quot;,
+    &quot;normal_value&quot;: &quot;9E+1&quot;,
+    &quot;normal_unit&quot;: &quot;mg/dL&quot;,
+    &quot;flags&quot;: [
+      &quot;A&quot;
+    ],
+    &quot;decision&quot;: &quot;demo_eligible&quot;,
+    &quot;source_file&quot;: &quot;fhir_observation_v1.json&quot;,
+    &quot;source_row&quot;: 1,
+    &quot;source_sha&quot;: &quot;ab98f214ddad1e276533079d35976796845df46cbf663948b552ade884fb71ad&quot;,
+    &quot;refs&quot;: [],
+    &quot;issues&quot;: [
+      &quot;same subject/test, different observation conditions; retain separately&quot;
+    ],
+    &quot;training_release&quot;: false
+  }
+}</pre></details></td></tr><tr><td>Patient/syn-1<br><small>Observation</small></td><td><a href="../raw/fhir_observation_v1.json">fhir_observation_v1.json</a>　#2</td><td>95 mg/dl → 95 mg/dL</td><td><span class="status demo_eligible">演示通过</span> → <span class="status demo_eligible">演示通过</span></td><td><details><summary>查看详情</summary><pre>{
+  &quot;raw&quot;: {
+    &quot;resourceType&quot;: &quot;Observation&quot;,
+    &quot;id&quot;: &quot;obs2&quot;,
+    &quot;meta&quot;: {
+      &quot;versionId&quot;: &quot;1&quot;
+    },
+    &quot;status&quot;: &quot;final&quot;,
+    &quot;code&quot;: {
+      &quot;coding&quot;: [
+        {
+          &quot;system&quot;: &quot;urn:synthetic:local&quot;,
+          &quot;code&quot;: &quot;GLUC&quot;
+        }
+      ]
+    },
+    &quot;subject&quot;: {
+      &quot;reference&quot;: &quot;Patient/syn-1&quot;
+    },
+    &quot;effectiveDateTime&quot;: &quot;2026-01-02&quot;,
+    &quot;valueQuantity&quot;: {
+      &quot;value&quot;: 95,
+      &quot;unit&quot;: &quot;mg/dl&quot;,
+      &quot;system&quot;: &quot;http://unitsofmeasure.org&quot;,
+      &quot;code&quot;: &quot;mg/dl&quot;
+    }
+  },
+  &quot;baseline&quot;: [
+    &quot;explicit lexical unit alias; original retained&quot;,
+    &quot;same subject/test, different observation conditions; retain separately&quot;
+  ],
+  &quot;reviewed&quot;: {
+    &quot;record_id&quot;: &quot;4d4fc7382816fde28b2755d4&quot;,
+    &quot;model&quot;: &quot;FHIR&quot;,
+    &quot;domain&quot;: &quot;Observation&quot;,
+    &quot;subject&quot;: &quot;Patient/syn-1&quot;,
+    &quot;normal_value&quot;: &quot;95&quot;,
+    &quot;normal_unit&quot;: &quot;mg/dL&quot;,
+    &quot;flags&quot;: [
+      &quot;B&quot;,
+      &quot;A&quot;
+    ],
+    &quot;decision&quot;: &quot;demo_eligible&quot;,
+    &quot;source_file&quot;: &quot;fhir_observation_v1.json&quot;,
+    &quot;source_row&quot;: 2,
+    &quot;source_sha&quot;: &quot;ab98f214ddad1e276533079d35976796845df46cbf663948b552ade884fb71ad&quot;,
+    &quot;refs&quot;: [],
+    &quot;issues&quot;: [
+      &quot;explicit lexical unit alias; original retained&quot;,
+      &quot;same subject/test, different observation conditions; retain separately&quot;
+    ],
+    &quot;training_release&quot;: false
+  }
+}</pre></details></td></tr><tr><td>Patient/syn-2<br><small>Observation</small></td><td><a href="../raw/fhir_observation_v1.json">fhir_observation_v1.json</a>　#3</td><td>92 mg/dL → 92 mg/dL</td><td><span class="status pending">待复核</span> → <span class="status pending">待复核</span></td><td><details><summary>查看详情</summary><pre>{
+  &quot;raw&quot;: {
+    &quot;resourceType&quot;: &quot;Observation&quot;,
+    &quot;id&quot;: &quot;obs3&quot;,
+    &quot;meta&quot;: {
+      &quot;versionId&quot;: &quot;1&quot;
+    },
+    &quot;status&quot;: &quot;final&quot;,
+    &quot;code&quot;: {
+      &quot;coding&quot;: [
+        {
+          &quot;system&quot;: &quot;urn:synthetic:local&quot;,
+          &quot;code&quot;: &quot;GLUC&quot;
+        }
+      ]
+    },
+    &quot;subject&quot;: {
+      &quot;reference&quot;: &quot;Patient/syn-2&quot;
+    },
+    &quot;effectiveDateTime&quot;: &quot;2026-01-01&quot;,
+    &quot;valueQuantity&quot;: {
+      &quot;value&quot;: 92,
+      &quot;unit&quot;: &quot;mg/dL&quot;,
+      &quot;system&quot;: &quot;http://unitsofmeasure.org&quot;,
+      &quot;code&quot;: &quot;mg/dL&quot;
+    }
+  },
+  &quot;baseline&quot;: [
+    &quot;same event, differing value/unit; expert review required&quot;
+  ],
+  &quot;reviewed&quot;: {
+    &quot;record_id&quot;: &quot;4b6ae265322d3aebfcd59293&quot;,
+    &quot;model&quot;: &quot;FHIR&quot;,
+    &quot;domain&quot;: &quot;Observation&quot;,
+    &quot;subject&quot;: &quot;Patient/syn-2&quot;,
+    &quot;normal_value&quot;: &quot;92&quot;,
+    &quot;normal_unit&quot;: &quot;mg/dL&quot;,
+    &quot;flags&quot;: [
+      &quot;C&quot;
+    ],
+    &quot;decision&quot;: &quot;pending&quot;,
+    &quot;source_file&quot;: &quot;fhir_observation_v1.json&quot;,
+    &quot;source_row&quot;: 3,
+    &quot;source_sha&quot;: &quot;ab98f214ddad1e276533079d35976796845df46cbf663948b552ade884fb71ad&quot;,
+    &quot;refs&quot;: [],
+    &quot;issues&quot;: [
+      &quot;same event, differing value/unit; expert review required&quot;
+    ],
+    &quot;training_release&quot;: false
+  }
+}</pre></details></td></tr><tr><td>Patient/syn-3<br><small>Observation</small></td><td><a href="../raw/fhir_observation_v1.json">fhir_observation_v1.json</a>　#4</td><td>80 （缺单位） → 8E+1 （缺单位）</td><td><span class="status blocked">阻断</span> → <span class="status blocked">阻断</span></td><td><details><summary>查看详情</summary><pre>{
+  &quot;raw&quot;: {
+    &quot;resourceType&quot;: &quot;Observation&quot;,
+    &quot;id&quot;: &quot;obs4&quot;,
+    &quot;meta&quot;: {
+      &quot;versionId&quot;: &quot;1&quot;
+    },
+    &quot;status&quot;: &quot;final&quot;,
+    &quot;code&quot;: {
+      &quot;coding&quot;: [
+        {
+          &quot;system&quot;: &quot;urn:synthetic:local&quot;,
+          &quot;code&quot;: &quot;GLUC&quot;
+        }
+      ]
+    },
+    &quot;subject&quot;: {
+      &quot;reference&quot;: &quot;Patient/syn-3&quot;
+    },
+    &quot;effectiveDateTime&quot;: &quot;2026-01-01&quot;,
+    &quot;valueQuantity&quot;: {
+      &quot;value&quot;: 80,
+      &quot;unit&quot;: &quot;&quot;,
+      &quot;system&quot;: &quot;http://unitsofmeasure.org&quot;,
+      &quot;code&quot;: &quot;&quot;
+    }
+  },
+  &quot;baseline&quot;: [
+    &quot;missing time/code/value/unit&quot;
+  ],
+  &quot;reviewed&quot;: {
+    &quot;record_id&quot;: &quot;a35515137872c59d221cb51e&quot;,
+    &quot;model&quot;: &quot;FHIR&quot;,
+    &quot;domain&quot;: &quot;Observation&quot;,
+    &quot;subject&quot;: &quot;Patient/syn-3&quot;,
+    &quot;normal_value&quot;: &quot;8E+1&quot;,
+    &quot;normal_unit&quot;: &quot;&quot;,
+    &quot;flags&quot;: [
+      &quot;D&quot;
+    ],
+    &quot;decision&quot;: &quot;blocked&quot;,
+    &quot;source_file&quot;: &quot;fhir_observation_v1.json&quot;,
+    &quot;source_row&quot;: 4,
+    &quot;source_sha&quot;: &quot;ab98f214ddad1e276533079d35976796845df46cbf663948b552ade884fb71ad&quot;,
+    &quot;refs&quot;: [],
+    &quot;issues&quot;: [
+      &quot;missing time/code/value/unit&quot;
+    ],
+    &quot;training_release&quot;: false
+  }
+}</pre></details></td></tr><tr><td>Patient/unknown<br><small>Observation</small></td><td><a href="../raw/fhir_observation_v1.json">fhir_observation_v1.json</a>　#5</td><td>90 mg/dL → 9E+1 mg/dL</td><td><span class="status blocked">阻断</span> → <span class="status blocked">阻断</span></td><td><details><summary>查看详情</summary><pre>{
+  &quot;raw&quot;: {
+    &quot;resourceType&quot;: &quot;Observation&quot;,
+    &quot;id&quot;: &quot;obs5&quot;,
+    &quot;meta&quot;: {
+      &quot;versionId&quot;: &quot;1&quot;
+    },
+    &quot;status&quot;: &quot;final&quot;,
+    &quot;code&quot;: {
+      &quot;coding&quot;: [
+        {
+          &quot;system&quot;: &quot;urn:synthetic:local&quot;,
+          &quot;code&quot;: &quot;GLUC&quot;
+        }
+      ]
+    },
+    &quot;subject&quot;: {
+      &quot;reference&quot;: &quot;Patient/unknown&quot;
+    },
+    &quot;effectiveDateTime&quot;: &quot;2026-01-01&quot;,
+    &quot;valueQuantity&quot;: {
+      &quot;value&quot;: 90,
+      &quot;unit&quot;: &quot;mg/dL&quot;,
+      &quot;system&quot;: &quot;http://unitsofmeasure.org&quot;,
+      &quot;code&quot;: &quot;mg/dL&quot;
+    }
+  },
+  &quot;baseline&quot;: [
+    &quot;Patient reference unresolved&quot;
+  ],
+  &quot;reviewed&quot;: {
+    &quot;record_id&quot;: &quot;ddbdcc1b3caa7cf37a7d9fd8&quot;,
+    &quot;model&quot;: &quot;FHIR&quot;,
+    &quot;domain&quot;: &quot;Observation&quot;,
+    &quot;subject&quot;: &quot;Patient/unknown&quot;,
+    &quot;normal_value&quot;: &quot;9E+1&quot;,
+    &quot;normal_unit&quot;: &quot;mg/dL&quot;,
+    &quot;flags&quot;: [
+      &quot;D&quot;
+    ],
+    &quot;decision&quot;: &quot;blocked&quot;,
+    &quot;source_file&quot;: &quot;fhir_observation_v1.json&quot;,
+    &quot;source_row&quot;: 5,
+    &quot;source_sha&quot;: &quot;ab98f214ddad1e276533079d35976796845df46cbf663948b552ade884fb71ad&quot;,
+    &quot;refs&quot;: [],
+    &quot;issues&quot;: [
+      &quot;Patient reference unresolved&quot;
+    ],
+    &quot;training_release&quot;: false
+  }
+}</pre></details></td></tr><tr><td>Patient/syn-5<br><small>Observation</small></td><td><a href="../raw/fhir_observation_v1.json">fhir_observation_v1.json</a>　#6</td><td>94 mg/dL → 94 mg/dL</td><td><span class="status blocked">阻断</span> → <span class="status blocked">阻断</span></td><td><details><summary>查看详情</summary><pre>{
+  &quot;raw&quot;: {
+    &quot;resourceType&quot;: &quot;Observation&quot;,
+    &quot;id&quot;: &quot;obs6&quot;,
+    &quot;meta&quot;: {
+      &quot;versionId&quot;: &quot;1&quot;
+    },
+    &quot;status&quot;: &quot;preliminary&quot;,
+    &quot;code&quot;: {
+      &quot;coding&quot;: [
+        {
+          &quot;system&quot;: &quot;urn:synthetic:local&quot;,
+          &quot;code&quot;: &quot;GLUC&quot;
+        }
+      ]
+    },
+    &quot;subject&quot;: {
+      &quot;reference&quot;: &quot;Patient/syn-5&quot;
+    },
+    &quot;effectiveDateTime&quot;: &quot;2026-01-02&quot;,
+    &quot;valueQuantity&quot;: {
+      &quot;value&quot;: 94,
+      &quot;unit&quot;: &quot;mg/dL&quot;,
+      &quot;system&quot;: &quot;http://unitsofmeasure.org&quot;,
+      &quot;code&quot;: &quot;mg/dL&quot;
+    }
+  },
+  &quot;baseline&quot;: [
+    &quot;preliminary or invalid status&quot;,
+    &quot;same subject/test, different observation conditions; retain separately&quot;
+  ],
+  &quot;reviewed&quot;: {
+    &quot;record_id&quot;: &quot;1174d567616dc23024bfe8bb&quot;,
+    &quot;model&quot;: &quot;FHIR&quot;,
+    &quot;domain&quot;: &quot;Observation&quot;,
+    &quot;subject&quot;: &quot;Patient/syn-5&quot;,
+    &quot;normal_value&quot;: &quot;94&quot;,
+    &quot;normal_unit&quot;: &quot;mg/dL&quot;,
+    &quot;flags&quot;: [
+      &quot;D&quot;,
+      &quot;A&quot;
+    ],
+    &quot;decision&quot;: &quot;blocked&quot;,
+    &quot;source_file&quot;: &quot;fhir_observation_v1.json&quot;,
+    &quot;source_row&quot;: 6,
+    &quot;source_sha&quot;: &quot;ab98f214ddad1e276533079d35976796845df46cbf663948b552ade884fb71ad&quot;,
+    &quot;refs&quot;: [],
+    &quot;issues&quot;: [
+      &quot;preliminary or invalid status&quot;,
+      &quot;same subject/test, different observation conditions; retain separately&quot;
+    ],
+    &quot;training_release&quot;: false
+  }
+}</pre></details></td></tr><tr><td>Patient/syn-2<br><small>Observation</small></td><td><a href="../raw/fhir_observation_v2.json">fhir_observation_v2.json</a>　#1</td><td>112 mg/dL → 112 mg/dL</td><td><span class="status pending">待复核</span> → <span class="status pending">待复核</span></td><td><details><summary>查看详情</summary><pre>{
+  &quot;raw&quot;: {
+    &quot;resourceType&quot;: &quot;Observation&quot;,
+    &quot;id&quot;: &quot;obs3&quot;,
+    &quot;meta&quot;: {
+      &quot;versionId&quot;: &quot;2&quot;
+    },
+    &quot;status&quot;: &quot;final&quot;,
+    &quot;code&quot;: {
+      &quot;coding&quot;: [
+        {
+          &quot;system&quot;: &quot;urn:synthetic:local&quot;,
+          &quot;code&quot;: &quot;GLUC&quot;
+        }
+      ]
+    },
+    &quot;subject&quot;: {
+      &quot;reference&quot;: &quot;Patient/syn-2&quot;
+    },
+    &quot;effectiveDateTime&quot;: &quot;2026-01-01&quot;,
+    &quot;valueQuantity&quot;: {
+      &quot;value&quot;: 112,
+      &quot;unit&quot;: &quot;mg/dL&quot;,
+      &quot;system&quot;: &quot;http://unitsofmeasure.org&quot;,
+      &quot;code&quot;: &quot;mg/dL&quot;
+    }
+  },
+  &quot;baseline&quot;: [
+    &quot;same event, differing value/unit; expert review required&quot;
+  ],
+  &quot;reviewed&quot;: {
+    &quot;record_id&quot;: &quot;ff80510ab6a84e51717e52bc&quot;,
+    &quot;model&quot;: &quot;FHIR&quot;,
+    &quot;domain&quot;: &quot;Observation&quot;,
+    &quot;subject&quot;: &quot;Patient/syn-2&quot;,
+    &quot;normal_value&quot;: &quot;112&quot;,
+    &quot;normal_unit&quot;: &quot;mg/dL&quot;,
+    &quot;flags&quot;: [
+      &quot;C&quot;
+    ],
+    &quot;decision&quot;: &quot;pending&quot;,
+    &quot;source_file&quot;: &quot;fhir_observation_v2.json&quot;,
+    &quot;source_row&quot;: 1,
+    &quot;source_sha&quot;: &quot;ee20cceb6a95db3a7888761e7f061d6ca819875a03aa25047d536cb6e51f361a&quot;,
+    &quot;refs&quot;: [],
+    &quot;issues&quot;: [
+      &quot;same event, differing value/unit; expert review required&quot;
+    ],
+    &quot;training_release&quot;: false
+  }
+}</pre></details></td></tr><tr><td>Patient/example<br><small>Observation</small></td><td><a href="../raw/hl7_r4_observation_example.json">hl7_r4_observation_example.json</a>　#1</td><td>185 [lb_av] → 185 [lb_av]</td><td><span class="status blocked">阻断</span> → <span class="status blocked">阻断</span></td><td><details><summary>查看详情</summary><pre>{
+  &quot;raw&quot;: {
+    &quot;resourceType&quot;: &quot;Observation&quot;,
+    &quot;id&quot;: &quot;example&quot;,
+    &quot;text&quot;: {
+      &quot;status&quot;: &quot;generated&quot;,
+      &quot;div&quot;: &quot;&lt;div xmlns=\&quot;http://www.w3.org/1999/xhtml\&quot;&gt;&lt;p&gt;&lt;b&gt;Generated Narrative with Details&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;id&lt;/b&gt;: example&lt;/p&gt;&lt;p&gt;&lt;b&gt;status&lt;/b&gt;: final&lt;/p&gt;&lt;p&gt;&lt;b&gt;category&lt;/b&gt;: Vital Signs &lt;span&gt;(Details : {http://terminology.hl7.org/CodeSystem/observation-category code &#x27;vital-signs&#x27; = &#x27;Vital Signs&#x27;, given as &#x27;Vital Signs&#x27;})&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;code&lt;/b&gt;: Body Weight &lt;span&gt;(Details : {LOINC code &#x27;29463-7&#x27; = &#x27;Body weight&#x27;, given as &#x27;Body Weight&#x27;}; {LOINC code &#x27;3141-9&#x27; = &#x27;Body weight Measured&#x27;, given as &#x27;Body weight Measured&#x27;}; {SNOMED CT code &#x27;27113001&#x27; = &#x27;Body weight&#x27;, given as &#x27;Body weight&#x27;}; {http://acme.org/devices/clinical-codes code &#x27;body-weight&#x27; = &#x27;body-weight&#x27;, given as &#x27;Body Weight&#x27;})&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;subject&lt;/b&gt;: &lt;a&gt;Patient/example&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;encounter&lt;/b&gt;: &lt;a&gt;Encounter/example&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;effective&lt;/b&gt;: 28/03/2016&lt;/p&gt;&lt;p&gt;&lt;b&gt;value&lt;/b&gt;: 185 lbs&lt;span&gt; (Details: UCUM code [lb_av] = &#x27;lb_av&#x27;)&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&quot;
+    },
+    &quot;status&quot;: &quot;final&quot;,
+    &quot;category&quot;: [
+      {
+        &quot;coding&quot;: [
+          {
+            &quot;system&quot;: &quot;http://terminology.hl7.org/CodeSystem/observation-category&quot;,
+            &quot;code&quot;: &quot;vital-signs&quot;,
+            &quot;display&quot;: &quot;Vital Signs&quot;
+          }
+        ]
+      }
+    ],
+    &quot;code&quot;: {
+      &quot;coding&quot;: [
+        {
+          &quot;system&quot;: &quot;http://loinc.org&quot;,
+          &quot;code&quot;: &quot;29463-7&quot;,
+          &quot;display&quot;: &quot;Body Weight&quot;
+        },
+        {
+          &quot;system&quot;: &quot;http://loinc.org&quot;,
+          &quot;code&quot;: &quot;3141-9&quot;,
+          &quot;display&quot;: &quot;Body weight Measured&quot;
+        },
+        {
+          &quot;system&quot;: &quot;http://snomed.info/sct&quot;,
+          &quot;code&quot;: &quot;27113001&quot;,
+          &quot;display&quot;: &quot;Body weight&quot;
+        },
+        {
+          &quot;system&quot;: &quot;http://acme.org/devices/clinical-codes&quot;,
+          &quot;code&quot;: &quot;body-weight&quot;,
+          &quot;display&quot;: &quot;Body Weight&quot;
+        }
+      ]
+    },
+    &quot;subject&quot;: {
+      &quot;reference&quot;: &quot;Patient/example&quot;
+    },
+    &quot;encounter&quot;: {
+      &quot;reference&quot;: &quot;Encounter/example&quot;
+    },
+    &quot;effectiveDateTime&quot;: &quot;2016-03-28&quot;,
+    &quot;valueQuantity&quot;: {
+      &quot;value&quot;: 185,
+      &quot;unit&quot;: &quot;lbs&quot;,
+      &quot;system&quot;: &quot;http://unitsofmeasure.org&quot;,
+      &quot;code&quot;: &quot;[lb_av]&quot;
+    }
+  },
+  &quot;baseline&quot;: [
+    &quot;Patient reference unresolved&quot;
+  ],
+  &quot;reviewed&quot;: {
+    &quot;record_id&quot;: &quot;8a85dc6e3b84218ccfec9b7e&quot;,
+    &quot;model&quot;: &quot;FHIR&quot;,
+    &quot;domain&quot;: &quot;Observation&quot;,
+    &quot;subject&quot;: &quot;Patient/example&quot;,
+    &quot;normal_value&quot;: &quot;185&quot;,
+    &quot;normal_unit&quot;: &quot;[lb_av]&quot;,
+    &quot;flags&quot;: [
+      &quot;D&quot;
+    ],
+    &quot;decision&quot;: &quot;blocked&quot;,
+    &quot;source_file&quot;: &quot;hl7_r4_observation_example.json&quot;,
+    &quot;source_row&quot;: 1,
+    &quot;source_sha&quot;: &quot;95b2b641707cd473902670a65c20008282c09b7e71731d1010a3db6ce24fce7f&quot;,
+    &quot;refs&quot;: [],
+    &quot;issues&quot;: [
+      &quot;Patient reference unresolved&quot;
+    ],
+    &quot;training_release&quot;: false
+  }
+}</pre></details></td></tr><tr><td>Patient/syn-1<br><small>Patient</small></td><td><a href="../raw/fhir_patient.json">fhir_patient.json</a>　#1</td><td>syn-1 （缺单位） → syn-1 （缺单位）</td><td><span class="status demo_eligible">演示通过</span> → <span class="status demo_eligible">演示通过</span></td><td><details><summary>查看详情</summary><pre>{
+  &quot;raw&quot;: {
+    &quot;resourceType&quot;: &quot;Patient&quot;,
+    &quot;id&quot;: &quot;syn-1&quot;
+  },
+  &quot;baseline&quot;: [],
+  &quot;reviewed&quot;: {
+    &quot;record_id&quot;: &quot;f30f3ce76e8c3674927502d3&quot;,
+    &quot;model&quot;: &quot;FHIR&quot;,
+    &quot;domain&quot;: &quot;Patient&quot;,
+    &quot;subject&quot;: &quot;Patient/syn-1&quot;,
+    &quot;normal_value&quot;: &quot;syn-1&quot;,
+    &quot;normal_unit&quot;: &quot;&quot;,
+    &quot;flags&quot;: [],
+    &quot;decision&quot;: &quot;demo_eligible&quot;,
+    &quot;source_file&quot;: &quot;fhir_patient.json&quot;,
+    &quot;source_row&quot;: 1,
+    &quot;source_sha&quot;: &quot;806f4e9656a2059da69607bf54168d7907ccaa0c8791dbac1d97afd94a406fca&quot;,
+    &quot;refs&quot;: [],
+    &quot;issues&quot;: [],
+    &quot;training_release&quot;: false
+  }
+}</pre></details></td></tr><tr><td>Patient/syn-2<br><small>Patient</small></td><td><a href="../raw/fhir_patient.json">fhir_patient.json</a>　#2</td><td>syn-2 （缺单位） → syn-2 （缺单位）</td><td><span class="status demo_eligible">演示通过</span> → <span class="status demo_eligible">演示通过</span></td><td><details><summary>查看详情</summary><pre>{
+  &quot;raw&quot;: {
+    &quot;resourceType&quot;: &quot;Patient&quot;,
+    &quot;id&quot;: &quot;syn-2&quot;
+  },
+  &quot;baseline&quot;: [],
+  &quot;reviewed&quot;: {
+    &quot;record_id&quot;: &quot;33eb974a33f213c0401a46c9&quot;,
+    &quot;model&quot;: &quot;FHIR&quot;,
+    &quot;domain&quot;: &quot;Patient&quot;,
+    &quot;subject&quot;: &quot;Patient/syn-2&quot;,
+    &quot;normal_value&quot;: &quot;syn-2&quot;,
+    &quot;normal_unit&quot;: &quot;&quot;,
+    &quot;flags&quot;: [],
+    &quot;decision&quot;: &quot;demo_eligible&quot;,
+    &quot;source_file&quot;: &quot;fhir_patient.json&quot;,
+    &quot;source_row&quot;: 2,
+    &quot;source_sha&quot;: &quot;806f4e9656a2059da69607bf54168d7907ccaa0c8791dbac1d97afd94a406fca&quot;,
+    &quot;refs&quot;: [],
+    &quot;issues&quot;: [],
+    &quot;training_release&quot;: false
+  }
+}</pre></details></td></tr><tr><td>Patient/syn-3<br><small>Patient</small></td><td><a href="../raw/fhir_patient.json">fhir_patient.json</a>　#3</td><td>syn-3 （缺单位） → syn-3 （缺单位）</td><td><span class="status demo_eligible">演示通过</span> → <span class="status demo_eligible">演示通过</span></td><td><details><summary>查看详情</summary><pre>{
+  &quot;raw&quot;: {
+    &quot;resourceType&quot;: &quot;Patient&quot;,
+    &quot;id&quot;: &quot;syn-3&quot;
+  },
+  &quot;baseline&quot;: [],
+  &quot;reviewed&quot;: {
+    &quot;record_id&quot;: &quot;b59f5b8ed2ec1e1e8ba91fe3&quot;,
+    &quot;model&quot;: &quot;FHIR&quot;,
+    &quot;domain&quot;: &quot;Patient&quot;,
+    &quot;subject&quot;: &quot;Patient/syn-3&quot;,
+    &quot;normal_value&quot;: &quot;syn-3&quot;,
+    &quot;normal_unit&quot;: &quot;&quot;,
+    &quot;flags&quot;: [],
+    &quot;decision&quot;: &quot;demo_eligible&quot;,
+    &quot;source_file&quot;: &quot;fhir_patient.json&quot;,
+    &quot;source_row&quot;: 3,
+    &quot;source_sha&quot;: &quot;806f4e9656a2059da69607bf54168d7907ccaa0c8791dbac1d97afd94a406fca&quot;,
+    &quot;refs&quot;: [],
+    &quot;issues&quot;: [],
+    &quot;training_release&quot;: false
+  }
+}</pre></details></td></tr><tr><td>Patient/syn-4<br><small>Patient</small></td><td><a href="../raw/fhir_patient.json">fhir_patient.json</a>　#4</td><td>syn-4 （缺单位） → syn-4 （缺单位）</td><td><span class="status demo_eligible">演示通过</span> → <span class="status demo_eligible">演示通过</span></td><td><details><summary>查看详情</summary><pre>{
+  &quot;raw&quot;: {
+    &quot;resourceType&quot;: &quot;Patient&quot;,
+    &quot;id&quot;: &quot;syn-4&quot;
+  },
+  &quot;baseline&quot;: [],
+  &quot;reviewed&quot;: {
+    &quot;record_id&quot;: &quot;8282c7574bd9840adfa7d813&quot;,
+    &quot;model&quot;: &quot;FHIR&quot;,
+    &quot;domain&quot;: &quot;Patient&quot;,
+    &quot;subject&quot;: &quot;Patient/syn-4&quot;,
+    &quot;normal_value&quot;: &quot;syn-4&quot;,
+    &quot;normal_unit&quot;: &quot;&quot;,
+    &quot;flags&quot;: [],
+    &quot;decision&quot;: &quot;demo_eligible&quot;,
+    &quot;source_file&quot;: &quot;fhir_patient.json&quot;,
+    &quot;source_row&quot;: 4,
+    &quot;source_sha&quot;: &quot;806f4e9656a2059da69607bf54168d7907ccaa0c8791dbac1d97afd94a406fca&quot;,
+    &quot;refs&quot;: [],
+    &quot;issues&quot;: [],
+    &quot;training_release&quot;: false
+  }
+}</pre></details></td></tr><tr><td>Patient/syn-5<br><small>Patient</small></td><td><a href="../raw/fhir_patient.json">fhir_patient.json</a>　#5</td><td>syn-5 （缺单位） → syn-5 （缺单位）</td><td><span class="status demo_eligible">演示通过</span> → <span class="status demo_eligible">演示通过</span></td><td><details><summary>查看详情</summary><pre>{
+  &quot;raw&quot;: {
+    &quot;resourceType&quot;: &quot;Patient&quot;,
+    &quot;id&quot;: &quot;syn-5&quot;
+  },
+  &quot;baseline&quot;: [],
+  &quot;reviewed&quot;: {
+    &quot;record_id&quot;: &quot;452bb0d3f7f3cf31cf494bd8&quot;,
+    &quot;model&quot;: &quot;FHIR&quot;,
+    &quot;domain&quot;: &quot;Patient&quot;,
+    &quot;subject&quot;: &quot;Patient/syn-5&quot;,
+    &quot;normal_value&quot;: &quot;syn-5&quot;,
+    &quot;normal_unit&quot;: &quot;&quot;,
+    &quot;flags&quot;: [],
+    &quot;decision&quot;: &quot;demo_eligible&quot;,
+    &quot;source_file&quot;: &quot;fhir_patient.json&quot;,
+    &quot;source_row&quot;: 5,
+    &quot;source_sha&quot;: &quot;806f4e9656a2059da69607bf54168d7907ccaa0c8791dbac1d97afd94a406fca&quot;,
+    &quot;refs&quot;: [],
+    &quot;issues&quot;: [],
+    &quot;training_release&quot;: false
+  }
+}</pre></details></td></tr></tbody></table></div><p><a href="../baseline/report.json">完整初始报告（JSON）</a> · <a href="../reviewed/report.json">完整复核后报告（JSON）</a> · <a href="../reviewed/audit.json">完整审计链</a></p></section><footer>MODM · POC0 展示改版 v0.2 | 不代表标准组织认证、临床判定或监管合规。真实训练释放为 0。</footer></main></body></html>
